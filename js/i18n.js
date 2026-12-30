@@ -107,6 +107,21 @@
       if (lang === 'it') return null;
       return (lang === 'nl' ? 'Idee 0' : 'Idea 0') + m[1] + (m[2] !== undefined ? ': ' + m[2] : '');
     }
+    if (lang !== 'it') {
+      if ((m = /^PDF scaricato:\s*(.+)$/.exec(s))) return tr('PDF scaricato') + ': ' + m[1];
+      if ((m = /^Segr\. (.+)$/.exec(s))) return tr('Segr.') + ' ' + m[1];
+      if ((m = /^\[(.+)\]$/.exec(s))) { var br = lookup(m[1]); if (br !== null) return '[' + br + ']'; }
+      if ((m = /^(.+?) \((repertorio: .+|sezione: .+|rep\. .+)\)$/.exec(s))) {
+        var inner = m[2].replace(/^repertorio:/, lang === 'nl' ? 'registratienummer:' : 'registration no.:')
+          .replace(/^rep\./, lang === 'nl' ? 'reg.' : 'reg.')
+          .replace(/; sezione:/, lang === 'nl' ? '; sectie:' : '; section:');
+        inner = inner.replace(/^sezione:/, lang === 'nl' ? 'sectie:' : 'section:');
+        return tr(m[1]) + ' (' + inner + ')';
+      }
+      if ((m = /^(.+?) \(([^()]+)\)$/.exec(s)) && lookup(m[2]) !== null && lookup(m[1]) === null) {
+        return m[1] + ' (' + lookup(m[2]) + ')';
+      }
+    }
     if ((m = /^Filter:\s*(.+)$/.exec(s))) return tr('Filter:') + ' ' + list(m[1]);
     if ((m = /^View project: (.+)$/.exec(s))) return tr('View project') + ': ' + m[1];
     if ((m = /^Open (.+)$/.exec(s)) && lookup(m[1]) === null && /^(Tomorrowland|Eurovision|A State of Trance|AMF|Dutch Grand Prix|TCS Amsterdam Marathon|Loreen|Samsung)$/.test(m[1])) return tr('Open') + ' ' + m[1];
@@ -209,6 +224,14 @@
   function translateTextNode(node) {
     var parent = node.parentNode;
     if (!parent || SKIP[parent.nodeName] || (parent.closest && parent.closest('[data-no-i18n], svg'))) return;
+    // Split titles are translated as a whole; translating their individual words
+    // would undo that translation and create an observer loop.
+    var split = parent.closest && parent.closest('.wl-title[aria-label], .rc-title[aria-label]');
+    if (split && split.children.length) {
+      var allSpans = true;
+      for (var j = 0; j < split.children.length; j++) if (split.children[j].nodeName !== 'SPAN') allSpans = false;
+      if (allSpans) return;
+    }
     var cur = node.nodeValue;
     if (!cur || !/[A-Za-zÀ-ú]/.test(cur)) return;
     var rec = textOrig.get(node);
@@ -244,11 +267,13 @@
     if (root.nodeType === 3) { translateTextNode(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
+      if (root.nodeName === 'TEXTAREA') { translateAttrs(root); return; }
       if (SKIP[root.nodeName]) return;
       translateAttrs(root);
     }
     var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode: function (n) {
+        if (n.nodeType === 1 && n.nodeName === 'TEXTAREA') { translateAttrs(n); return NodeFilter.FILTER_REJECT; }
         if (n.nodeType === 1 && SKIP[n.nodeName]) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -383,8 +408,27 @@
     var dl = pdf.download;
     if (typeof dl === 'function') {
       pdf.download = function (data) {
-        try { data = translateDeep(data); } catch (e) {}
-        return dl.apply(this, [data].concat([].slice.call(arguments, 1)));
+        var args = [].slice.call(arguments, 1);
+        try {
+          data = translateDeep(data);
+          var opts = args[0];
+          if (opts && opts.jsPDF && lang !== 'it') {
+            var Native = opts.jsPDF;
+            var dateLabel = tr('DATA:');
+            var Wrapped = function (o) {
+              var doc = new Native(o);
+              var text = doc.text;
+              doc.text = function (value) {
+                var a = [].slice.call(arguments);
+                if (value === 'DATA:') a[0] = dateLabel;
+                return text.apply(this, a);
+              };
+              return doc;
+            };
+            args[0] = Object.assign({}, opts, { jsPDF: Wrapped });
+          }
+        } catch (e) { console.error(e); }
+        return dl.apply(this, [data].concat(args));
       };
     }
     var dn = pdf.defaultNote;
@@ -580,6 +624,10 @@
   };
 
   wrapPdf();
+  // The redesigned consultation page loads its PDF generator after this script.
+  document.addEventListener('DOMContentLoaded', wrapPdf);
+  window.addEventListener('load', wrapPdf);
+  document.addEventListener('click', wrapPdf, true);
   mountSwitcher();
   applyAll();
   observe();

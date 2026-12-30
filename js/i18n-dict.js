@@ -6379,5 +6379,560 @@ window.CONLER_I18N_DICT = {
 "it": "Idea 03 di 03",
 "nl": "Idee 03 van 03",
 "en": "Idea 03 of 03"
+},
+"Richiesta di": {
+"it": "Richiesta di",
+"nl": "Verzoek van",
+"en": "Request from"
+},
+"Logo esistente": {
+"it": "Logo esistente",
+"nl": "Bestaand logo",
+"en": "Existing logo"
+},
+"Foto/video esistenti": {
+"it": "Foto/video esistenti",
+"nl": "Bestaande foto's/video's",
+"en": "Existing photos/videos"
+},
+"Colori o brand esistenti": {
+"it": "Colori o brand esistenti",
+"nl": "Bestaande kleuren of huisstijl",
+"en": "Existing colours or branding"
+},
+"Sito web esistente": {
+"it": "Sito web esistente",
+"nl": "Bestaande website",
+"en": "Existing website"
+},
+"Ho qualcosa ma voglio cambiarlo o sentire una proposta": {
+"it": "Ho qualcosa ma voglio cambiarlo o sentire una proposta",
+"nl": "Ik heb al iets, maar wil het veranderen of een voorstel horen",
+"en": "I have something but want to change it or hear a proposal"
+},
+"Richiesta prima di confermare": {
+"it": "Richiesta prima di confermare",
+"nl": "Aanvraag vóór bevestiging",
+"en": "Request before confirming"
+},
+"Tipo": {
+"it": "Tipo",
+"nl": "Type",
+"en": "Type"
+},
+"2–3 video": {
+"it": "2–3 video",
+"nl": "2–3 video's",
+"en": "2–3 videos"
+},
+"4–6 video": {
+"it": "4–6 video",
+"nl": "4–6 video's",
+"en": "4–6 videos"
+},
+"Soggetti": {
+"it": "Soggetti",
+"nl": "Onderwerpen",
+"en": "Subjects"
+},
+"Uso": {
+"it": "Uso",
+"nl": "Gebruik",
+"en": "Use"
+},
+"2–3 giornate": {
+"it": "2–3 giornate",
+"nl": "2–3 dagen",
+"en": "2–3 days"
+},
+"Giornate": {
+"it": "Giornate",
+"nl": "Dagen",
+"en": "Days"
+},
+"Scopi": {
+"it": "Scopi",
+"nl": "Doelen",
+"en": "Purposes"
+},
+"Specificare": {
+"it": "Specificare",
+"nl": "Specificeer",
+"en": "Please specify"
+},
+"Gratuite": {
+"it": "Gratuite",
+"nl": "Gratis",
+"en": "Free"
+},
+"Entrambe": {
+"it": "Entrambe",
+"nl": "Beide",
+"en": "Both"
+},
+"Iscrizioni": {
+"it": "Iscrizioni",
+"nl": "Inschrijvingen",
+"en": "Registrations"
+},
+"Tesseramento": {
+"it": "Tesseramento",
+"nl": "Ledenregistratie",
+"en": "Membership registration"
+},
+"Donazioni": {
+"it": "Donazioni",
+"nl": "Donaties",
+"en": "Donations"
+},
+"Gratuiti": {
+"it": "Gratuiti",
+"nl": "Gratis",
+"en": "Free"
+},
+"Entrambi": {
+"it": "Entrambi",
+"nl": "Beide",
+"en": "Both"
+},
+"Biglietteria": {
+"it": "Biglietteria",
+"nl": "Ticketverkoop",
+"en": "Ticketing"
+},
+"Italiano": {
+"it": "Italiano",
+"nl": "Italiaans",
+"en": "Italian"
+},
+"Inglese": {
+"it": "Inglese",
+"nl": "Engels",
+"en": "English"
+},
+"Sardo": {
+"it": "Sardo",
+"nl": "Sardijns",
+"en": "Sardinian"
+},
+"Francese": {
+"it": "Francese",
+"nl": "Frans",
+"en": "French"
+},
+"Tedesco": {
+"it": "Tedesco",
+"nl": "Duits",
+"en": "German"
+},
+"Spagnolo": {
+"it": "Spagnolo",
+"nl": "Spaans",
+"en": "Spanish"
+},
+"Lingue": {
+"it": "Lingue",
+"nl": "Talen",
+"en": "Languages"
+},
+"Aggiornamenti": {
+"it": "Aggiornamenti",
+"nl": "Updates",
+"en": "Updates"
+},
+"Applicazioni": {
+"it": "Applicazioni",
+"nl": "Toepassingen",
+"en": "Applications"
+},
+"Esigenza": {
+"it": "Esigenza",
+"nl": "Behoefte",
+"en": "Need"
+},
+"All'associazione": {
+"it": "All'associazione",
+"nl": "Voor de vereniging",
+"en": "For the association"
+},
+"Utilizzo": {
+"it": "Utilizzo",
+"nl": "Gebruik",
+"en": "Use"
+},
+"Supporto": {
+"it": "Supporto",
+"nl": "Ondersteuning",
+"en": "Support"
+},
+"Piattaforme": {
+"it": "Piattaforme",
+"nl": "Platformen",
+"en": "Platforms"
+},
+"Durata": {
+"it": "Durata",
+"nl": "Duur",
+"en": "Duration"
+},
+"Situazione": {
+"it": "Situazione",
+"nl": "Situatie",
+"en": "Situation"
+},
+"Note": {
+"it": "Note",
+"nl": "Opmerkingen",
+"en": "Notes"
+},
+"Progetti/iniziative": {
+"it": "Progetti/iniziative",
+"nl": "Projecten/initiatieven",
+"en": "Projects/initiatives"
+},
+"Il generatore PDF non è pronto.": {
+"it": "Il generatore PDF non è pronto.",
+"nl": "De pdf-generator is nog niet gereed.",
+"en": "The PDF generator is not ready."
+},
+"PDF scaricato:": {
+"it": "PDF scaricato:",
+"nl": "Pdf gedownload:",
+"en": "PDF downloaded:"
+},
+"PDF scaricato": {
+"it": "PDF scaricato",
+"nl": "Pdf gedownload",
+"en": "PDF downloaded"
+},
+"Non è stato possibile generare il PDF.": {
+"it": "Non è stato possibile generare il PDF.",
+"nl": "De pdf kon niet worden gegenereerd.",
+"en": "The PDF could not be generated."
+},
+"Scegli una categoria per continuare.": {
+"it": "Scegli una categoria per continuare.",
+"nl": "Kies een categorie om verder te gaan.",
+"en": "Choose a category to continue."
+},
+"Scrivi la denominazione per continuare.": {
+"it": "Scrivi la denominazione per continuare.",
+"nl": "Vul de naam van de vereniging in om verder te gaan.",
+"en": "Enter the association's name to continue."
+},
+"Ci serve il codice fiscale.": {
+"it": "Ci serve il codice fiscale.",
+"nl": "We hebben het fiscale identificatienummer nodig.",
+"en": "We need the tax code."
+},
+"Scrivi la sede legale.": {
+"it": "Scrivi la sede legale.",
+"nl": "Vul de statutaire zetel in.",
+"en": "Enter the registered office."
+},
+"Scrivi nome e cognome del rappresentante legale.": {
+"it": "Scrivi nome e cognome del rappresentante legale.",
+"nl": "Vul de voor- en achternaam van de wettelijk vertegenwoordiger in.",
+"en": "Enter the legal representative's full name."
+},
+"Scrivi l'email dell'associazione.": {
+"it": "Scrivi l'email dell'associazione.",
+"nl": "Vul het e-mailadres van de vereniging in.",
+"en": "Enter the association's email."
+},
+"Indica il numero di soci.": {
+"it": "Indica il numero di soci.",
+"nl": "Vul het aantal leden in.",
+"en": "Enter the number of members."
+},
+"Presidente *": {
+"it": "Presidente *",
+"nl": "Voorzitter *",
+"en": "Chair *"
+},
+"Indica il presidente.": {
+"it": "Indica il presidente.",
+"nl": "Vul de voorzitter in.",
+"en": "Enter the chair."
+},
+"Tesoriere *": {
+"it": "Tesoriere *",
+"nl": "Penningmeester *",
+"en": "Treasurer *"
+},
+"Indica il tesoriere.": {
+"it": "Indica il tesoriere.",
+"nl": "Vul de penningmeester in.",
+"en": "Enter the treasurer."
+},
+"Segretario *": {
+"it": "Segretario *",
+"nl": "Secretaris *",
+"en": "Secretary *"
+},
+"Indica il segretario.": {
+"it": "Indica il segretario.",
+"nl": "Vul de secretaris in.",
+"en": "Enter the secretary."
+},
+"Seleziona almeno una voce, anche “Parto da zero”.": {
+"it": "Seleziona almeno una voce, anche “Parto da zero”.",
+"nl": "Selecteer minstens één optie, ook als het “Ik begin bij nul” is.",
+"en": "Select at least one option, even if it is “I'm starting from scratch”."
+},
+"Selezionate almeno una voce, anche “Partiamo da zero”.": {
+"it": "Selezionate almeno una voce, anche “Partiamo da zero”.",
+"nl": "Selecteer minstens één optie, ook als het “We beginnen bij nul” is.",
+"en": "Select at least one option, even if it is “We're starting from scratch”."
+},
+"Scegli almeno un servizio per continuare.": {
+"it": "Scegli almeno un servizio per continuare.",
+"nl": "Kies minstens één dienst om verder te gaan.",
+"en": "Choose at least one service to continue."
+},
+"Scegli un'opzione per continuare.": {
+"it": "Scegli un'opzione per continuare.",
+"nl": "Kies een optie om verder te gaan.",
+"en": "Choose an option to continue."
+},
+"Scegli un obiettivo per continuare.": {
+"it": "Scegli un obiettivo per continuare.",
+"nl": "Kies een doel om verder te gaan.",
+"en": "Choose a goal to continue."
+},
+"Indica un budget, oppure seleziona “Non lo so ancora”.": {
+"it": "Indica un budget, oppure seleziona “Non lo so ancora”.",
+"nl": "Geef een budget aan of selecteer “Ik weet het nog niet”.",
+"en": "Enter a budget, or select “I don't know yet”."
+},
+"Scegli una tempistica per continuare.": {
+"it": "Scegli una tempistica per continuare.",
+"nl": "Kies een planning om verder te gaan.",
+"en": "Choose a timeline to continue."
+},
+"Scrivi il comune o la città.": {
+"it": "Scrivi il comune o la città.",
+"nl": "Vul de gemeente of stad in.",
+"en": "Enter the municipality or city."
+},
+"Instagram / sito": {
+"it": "Instagram / sito",
+"nl": "Instagram / website",
+"en": "Instagram / website"
+},
+"Informativa letta": {
+"it": "Informativa letta",
+"nl": "Privacyverklaring gelezen",
+"en": "Privacy notice read"
+},
+"Nessun problema: ne parliamo insieme durante la consulenza.": {
+"it": "Nessun problema: ne parliamo insieme durante la consulenza.",
+"nl": "Geen probleem: we bespreken het samen tijdens het adviesgesprek.",
+"en": "No problem: we'll discuss it together during the consultation."
+},
+"Completa titolo e descrizione di questa idea.": {
+"it": "Completa titolo e descrizione di questa idea.",
+"nl": "Vul de titel en beschrijving van dit idee in.",
+"en": "Complete the title and description of this idea."
+},
+"Conferma di aver letto l'informativa privacy per continuare.": {
+"it": "Conferma di aver letto l'informativa privacy per continuare.",
+"nl": "Bevestig dat je de privacyverklaring hebt gelezen om verder te gaan.",
+"en": "Confirm that you have read the privacy notice to continue."
+},
+"Completa questo passaggio per continuare.": {
+"it": "Completa questo passaggio per continuare.",
+"nl": "Voltooi deze stap om verder te gaan.",
+"en": "Complete this step to continue."
+},
+"Esci e torna alla copertina": {
+"it": "Esci e torna alla copertina",
+"nl": "Afsluiten en terug naar het beginscherm",
+"en": "Exit and return to the cover"
+},
+"Indirizzo": {
+"it": "Indirizzo",
+"nl": "Adres",
+"en": "Address"
+},
+"Riprese": {
+"it": "Riprese",
+"nl": "Opnames",
+"en": "Filming"
+},
+"Continuativo": {
+"it": "Continuativo",
+"nl": "Doorlopend",
+"en": "Ongoing"
+},
+"Denominazione": {
+"it": "Denominazione",
+"nl": "Naam van de vereniging",
+"en": "Registered name"
+},
+"Riepilogo": {
+"it": "Riepilogo",
+"nl": "Samenvatting",
+"en": "Summary"
+},
+"Anno": {
+"it": "Anno",
+"nl": "Jaar",
+"en": "Year"
+},
+"Progetti": {
+"it": "Progetti",
+"nl": "Projecten",
+"en": "Projects"
+},
+"Referente": {
+"it": "Referente",
+"nl": "Contactpersoon",
+"en": "Contact person"
+},
+"Titolo idea 01": {
+"it": "Titolo idea 01",
+"nl": "Titel idee 01",
+"en": "Idea 01 title"
+},
+"Titolo idea 02": {
+"it": "Titolo idea 02",
+"nl": "Titel idee 02",
+"en": "Idea 02 title"
+},
+"Titolo idea 03": {
+"it": "Titolo idea 03",
+"nl": "Titel idee 03",
+"en": "Idea 03 title"
+},
+"Descrizione idea 01": {
+"it": "Descrizione idea 01",
+"nl": "Beschrijving idee 01",
+"en": "Idea 01 description"
+},
+"Descrizione idea 02": {
+"it": "Descrizione idea 02",
+"nl": "Beschrijving idee 02",
+"en": "Idea 02 description"
+},
+"Descrizione idea 03": {
+"it": "Descrizione idea 03",
+"nl": "Beschrijving idee 03",
+"en": "Idea 03 description"
+},
+"Gennaio": {
+"it": "Gennaio",
+"nl": "januari",
+"en": "January"
+},
+"Febbraio": {
+"it": "Febbraio",
+"nl": "februari",
+"en": "February"
+},
+"Marzo": {
+"it": "Marzo",
+"nl": "maart",
+"en": "March"
+},
+"Aprile": {
+"it": "Aprile",
+"nl": "april",
+"en": "April"
+},
+"Maggio": {
+"it": "Maggio",
+"nl": "mei",
+"en": "May"
+},
+"Giugno": {
+"it": "Giugno",
+"nl": "juni",
+"en": "June"
+},
+"Luglio": {
+"it": "Luglio",
+"nl": "juli",
+"en": "July"
+},
+"Agosto": {
+"it": "Agosto",
+"nl": "augustus",
+"en": "August"
+},
+"Settembre": {
+"it": "Settembre",
+"nl": "september",
+"en": "September"
+},
+"Ottobre": {
+"it": "Ottobre",
+"nl": "oktober",
+"en": "October"
+},
+"Novembre": {
+"it": "Novembre",
+"nl": "novembre",
+"en": "November"
+},
+"Dicembre": {
+"it": "Dicembre",
+"nl": "december",
+"en": "December"
+},
+"Pres.": {
+"it": "Pres.",
+"nl": "Voorz.",
+"en": "Chair"
+},
+"Tes.": {
+"it": "Tes.",
+"nl": "Penn.",
+"en": "Treas."
+},
+"Segr.": {
+"it": "Segr.",
+"nl": "Secr.",
+"en": "Secr."
+},
+"Social": {
+"it": "Social",
+"nl": "Social media",
+"en": "Social media"
+},
+"DATA:": {
+"it": "DATA:",
+"nl": "DATUM:",
+"en": "DATE:"
+},
+"Titolo *": {
+"it": "Titolo *",
+"nl": "Titel *",
+"en": "Title *"
+},
+"Social media": {
+"it": "Social media",
+"nl": "Social media",
+"en": "Social media"
+},
+"Informativa privacy": {
+"it": "Informativa privacy",
+"nl": "Privacyverklaring",
+"en": "Privacy policy"
+},
+"Comunicazioni promozionali CONLER": {
+"it": "Comunicazioni promozionali CONLER",
+"nl": "Promotionele berichten van CONLER",
+"en": "CONLER promotional communications"
+},
+"sezione": {
+"it": "sezione",
+"nl": "sectie",
+"en": "section"
+},
+"Location": {
+"it": "Location",
+"nl": "Locatie",
+"en": "Location"
 }
 };
