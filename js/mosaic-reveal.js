@@ -163,21 +163,51 @@ function mosaicRevealScroll(scope = document) {
 
 const cleanup = mosaicRevealScroll();
 
-// The logo slider heading plays the same sweep once, when it scrolls into view.
-(() => {
-  const heading = document.querySelector("#tk-heading");
-  const line = heading?.querySelector(".line");
-  if (!line) return;
+// The intro statement and logo slider heading play the same sweep once,
+// when they scroll into view.
+const revealHeadingOnScroll = (heading, renderTranslation = null) => {
+  const lines = heading ? [...heading.querySelectorAll(".line")] : [];
+  if (!lines.length) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let observer = null;
   let tween = null;
   const show = () => {
     observer?.disconnect();
     tween?.kill();
-    line.style.backgroundPosition = "0% 0%";
-    line.style.filter = "none";
+    lines.forEach((line) => {
+      line.style.backgroundPosition = "0% 0%";
+      line.style.filter = "none";
+    });
   };
 
+  if (renderTranslation) {
+    renderTranslation();
+    document.addEventListener("conler:langchange", renderTranslation);
+  }
+
+  if (reduced.matches || !("IntersectionObserver" in window) || !window.gsap) {
+    show();
+    return;
+  }
+  observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    tween = gsap.fromTo(lines, mosaicSweepFrom(heading), {
+      ...MOSAIC_SWEEP_TO,
+      duration: 1.2,
+      ease: "power2.inOut",
+      stagger: lines.length > 1 ? 0.1 : 0,
+      onComplete: () => { lines.forEach((line) => { line.style.filter = "none"; }); },
+    });
+  }, { threshold: heading.id === "tk-heading" ? 1 : 0.3, rootMargin: "0px 0px -10% 0px" });
+  observer.observe(heading);
+  reduced.addEventListener("change", () => { if (reduced.matches) show(); });
+};
+
+(() => {
+  const heading = document.querySelector("#tk-heading");
+  const line = heading?.querySelector(".line");
+  if (line) {
   const renderTranslation = () => {
     const i18n = window.conlerI18n;
     if (!i18n || typeof i18n.t !== "function") return;
@@ -198,23 +228,73 @@ const cleanup = mosaicRevealScroll();
       document.createTextNode(translated.slice(match.index + match[0].length))
     );
   };
-  renderTranslation();
-  document.addEventListener("conler:langchange", renderTranslation);
 
-  if (reduced.matches || !("IntersectionObserver" in window)) {
-    show();
-    return;
+  revealHeadingOnScroll(heading, renderTranslation);
   }
-  observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    tween = gsap.fromTo(line, mosaicSweepFrom(heading), {
-      ...MOSAIC_SWEEP_TO,
-      duration: 1.2,
-      ease: "power2.inOut",
-      onComplete: () => { line.style.filter = "none"; },
+})();
+
+(() => {
+  const heading = document.getElementById("intro-statement-title");
+  if (!heading) return;
+  const lines = [...heading.querySelectorAll(".line")];
+  const mark = heading.querySelector(".intro-statement__mark");
+  const source = heading.getAttribute("data-i18n");
+
+  // Keep the same three-line rhythm in each supplied language.
+  const versions = {
+    en: [["Brands people"], ["remember, ", "*stories"], ["they feel."]],
+    it: [["Brand che si"], ["ricordano, ", "*storie"], ["che si sentono."]],
+    nl: [["Merken die je"], ["onthoudt, ", "*verhalen"], ["die je voelt."]],
+  };
+
+  const render = () => {
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    const dict = window.CONLER_I18N_DICT || {};
+    const i18n = window.conlerI18n;
+    let translated = dict[source]?.[lang];
+    if (!translated && i18n && typeof i18n.t === "function") translated = i18n.t(source);
+    if (lang === "en" && !translated) translated = source;
+    if (!translated) return;
+
+    const content = versions[lang];
+    if (!content) return;
+    const clean = (text) => text.split("*").join("");
+    const joined = content.map((parts) => clean(parts.join(""))).join(" ");
+    if (joined !== clean(translated)) return;
+    if (lang === "en" && !heading.dataset.renderedLang) return;
+
+    lines.forEach((line, index) => {
+      const nodes = content[index].map((part) => {
+        if (part.startsWith("*") && part.endsWith("*")) {
+          const em = document.createElement("em");
+          em.className = "highlight-text";
+          em.textContent = part.slice(1, -1);
+          return em;
+        }
+        return document.createTextNode(part);
+      });
+      if (index === lines.length - 1 && mark) nodes.push(mark);
+      line.setAttribute("data-no-i18n", "");
+      line.replaceChildren(...nodes);
     });
-  }, { threshold: 1, rootMargin: "0px 0px -10% 0px" });
-  observer.observe(heading);
-  reduced.addEventListener("change", () => { if (reduced.matches) show(); });
+    heading.dataset.renderedLang = lang;
+  };
+
+  revealHeadingOnScroll(heading, render);
+})();
+
+(() => {
+  const link = document.querySelector("#intro-statement a[href='#selected-work']");
+  if (!link) return;
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById("selected-work");
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+    if (window.location.hash !== "#selected-work") history.pushState(null, "", "#selected-work");
+  });
 })();

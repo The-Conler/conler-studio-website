@@ -1,0 +1,117 @@
+/* Intro statement above Selected work. Placeholder copy for the studio to edit. */
+#intro-statement {
+  position: relative;
+  padding: clamp(112px, 12vw, 192px) var(--pad-x) clamp(80px, 8vw, 128px);
+  background: #131313;
+  color: #fff;
+  font-family: var(--font-sans);
+  container-type: inline-size;
+}
+body:has(.conler-social-rail) #intro-statement { padding-right: 88px; }
+#intro-statement, #intro-statement *, #intro-statement *::before, #intro-statement *::after { box-sizing: border-box; }
+
+#intro-statement .intro-statement__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 270px);
+  align-items: end;
+  gap: 40px;
+}
+#intro-statement .intro-statement__title {
+  margin: 0;
+  color: #fffdfa;
+  font-family: var(--font-sans);
+  font-size: min(120px, 7.3vw);
+  font-size: min(132px, calc((100cqw - 310px) / 8.9));
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: .98;
+  text-align: left;
+}
+#intro-statement .intro-statement__title .line {
+  margin-inline: -0.12em 0;
+  max-width: calc(100% + .12em);
+}
+#intro-statement .intro-statement__mark {
+  display: inline-block;
+  width: .68em;
+  height: .68em;
+  margin-left: .12em;
+  vertical-align: -0.02em;
+  overflow: visible;
+}
+#intro-statement .intro-statement__mark text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  fill: #fffdfa;
+  -webkit-text-fill-color: #fffdfa;
+}
+#intro-statement .intro-statement__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+  padding-bottom: .6em;
+}
+#intro-statement .intro-statement__text {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* White pill using the shared mosaic button-02 arrow reveal. */
+#intro-statement .intro-statement__cta.button-02 {
+  --mosaic-cta-background: #fff;
+  --mosaic-cta-border: #fff;
+  --mosaic-cta-blur: none;
+  margin-top: 0;
+  opacity: 1;
+}
+#intro-statement .intro-statement__cta.button-02 .inner {
+  width: auto;
+  margin-right: 0;
+  padding-inline: 40px;
+  transition: margin .5s cubic-bezier(.165,.84,.44,1), padding .5s cubic-bezier(.165,.84,.44,1);
+}
+#intro-statement .intro-statement__cta.button-02:hover .inner,
+#intro-statement .intro-statement__cta.button-02:focus-visible .inner {
+  width: auto;
+  margin-right: 52px;
+  padding-inline: 14px;
+}
+
+#selected-work { scroll-margin-top: 96px; }
+
+@media (max-width: 1199px) and (min-width: 901px) {
+  #intro-statement .intro-statement__grid { grid-template-columns: minmax(0, 1fr) 210px; gap: 24px; }
+  #intro-statement .intro-statement__title { font-size: calc((100cqw - 234px) / 8.9); }
+}
+@media (max-width: 900px) {
+  #intro-statement { padding-top: 96px; padding-bottom: 64px; }
+  #intro-statement .intro-statement__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  #intro-statement .intro-statement__title { font-size: min(88px, calc(100cqw / 8.9)); }
+  #intro-statement .intro-statement__aside { padding-bottom: 0; }
+  #intro-statement .intro-statement__text { max-width: 44ch; }
+}
+@media (max-width: 600px) {
+  #intro-statement { padding-top: 72px; padding-bottom: 40px; }
+  body:has(.conler-social-rail) #intro-statement { padding-right: 52px; }
+  #intro-statement .intro-statement__title {
+    font-size: clamp(44px, 12.3vw, 52px);
+  }
+  #intro-statement .intro-statement__title .line { white-space: normal; }
+  #intro-statement .intro-statement__grid { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro-statement .intro-statement__title .line {
+    background-position: 0% 0%;
+    filter: none;
+  }
+  #intro-statement .intro-statement__cta.button-02 .inner { transition: none; }
+}
