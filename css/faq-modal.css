@@ -141,6 +141,11 @@
   [data-faq-modal] .faq-modal__card { margin-top: 20px !important; padding: 18px !important; }
 }
 
+@media (max-width: 360px) {
+  [data-faq-modal] .faq-modal__contact { padding: 0 8px !important; gap: 6px; font-size: 14px; }
+  [data-faq-modal] .faq-modal__contact--whatsapp { flex-grow: 1.2; }
+}
+
 /* Accordion — exact source component, adapted to the light modal. */
 .accordion,
 .accordion *,
