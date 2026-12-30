@@ -87,8 +87,8 @@
       if (line.querySelector('.hero__line__inner')) return; // already wrapped
       const inner = document.createElement('span');
       inner.className = 'hero__line__inner';
-      inner.innerHTML = line.innerHTML;
-      line.innerHTML = '';
+      // Move the existing nodes so the i18n script keeps their source text.
+      while (line.firstChild) inner.appendChild(line.firstChild);
       line.appendChild(inner);
     });
 
