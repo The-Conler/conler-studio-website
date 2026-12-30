@@ -12,6 +12,10 @@ function mosaicRevealScroll(scope = document) {
     const featured = root.querySelector("[data-featured]");
     const headline = root.querySelector("[data-mosaic-headline]");
     const lines = headline ? [...headline.querySelectorAll(".line")] : [];
+    const cta = root.querySelector("[data-mosaic-cta]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let renderCta = null;
+    const onMotionChange = () => renderCta?.();
     if (!camera || !collage || !featured || !lines.length) {
       throw new Error("Mosaic Reveal Scroll requires a camera, collage, featured tile, and headline lines.");
     }
@@ -51,10 +55,43 @@ function mosaicRevealScroll(scope = document) {
         { "--mosaic-shade": 0.3, duration: 0.26, ease: "none" },
         0.18,
       );
+      if (cta) {
+        const ctaState = { progress: 0 };
+        renderCta = () => {
+          const progress = ctaState.progress;
+          cta.style.opacity = String(progress);
+          cta.style.transform = reducedMotion.matches
+            ? "none"
+            : 'translateY(' + (12 * (1 - progress)) + 'px)';
+          cta.inert = progress <= 0;
+        };
+        renderCta();
+        // The second line finishes at 0.18 + 0.10 + 0.32.
+        timeline.fromTo(ctaState,
+          { progress: 0 },
+          {
+            progress: 1,
+            duration: 0.152,
+            ease: "none",
+            onUpdate: renderCta,
+            onRefresh: renderCta,
+          },
+          0.60,
+        );
+        timeline.eventCallback("onUpdate", renderCta);
+        reducedMotion.addEventListener("change", onMotionChange);
+      }
     }, root);
 
     const cleanup = () => {
+      reducedMotion.removeEventListener("change", onMotionChange);
       context.revert();
+      if (cta) {
+        cta.style.removeProperty("opacity");
+        cta.style.removeProperty("transform");
+        cta.inert = false;
+        renderCta = null;
+      }
       if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
     };
     root.mosaicRevealCleanup = cleanup;

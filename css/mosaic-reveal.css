@@ -31,6 +31,7 @@
 
 [data-mosaic-reveal] .camera {
   container-type: inline-size;
+  flex-direction: column;
   position: sticky;
   top: 0;
   display: flex;
@@ -170,4 +171,36 @@ html.mosaic-refreshing {
 /* Clip horizontal overflow without creating a separate scroll container. */
 body:has([data-mosaic-reveal]) {
   overflow-x: clip;
+}
+
+/* Contact call to action */
+[data-mosaic-reveal] .camera .headline .line .highlight-text {
+  font-family: 'Migra', serif;
+  font-style: italic;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  background: transparent;
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin-top: 24px;
+  pointer-events: auto;
+  opacity: 0;
+  transition: background var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .mosaic-cta {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mosaic-reveal] .camera .mosaic-cta {
+    transform: none !important;
+    transition: none;
+  }
 }
