@@ -435,57 +435,6 @@
     }
 
 
-    $$('.portfolio__grid').forEach(grid => {
-      const cards = $$('.portfolio__item', grid);
-      if (!cards.length) return;
-
-      gsap.fromTo(cards,
-        {
-          autoAlpha: 0,
-          y: 72,
-          scale: 0.94,
-          clipPath: 'inset(12% 0 0 0 round 24px)',
-        },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          clipPath: 'inset(0% 0 0 0 round 24px)',
-          duration: 1,
-          stagger: {
-            each: 0.08,
-            from: 'start',
-          },
-          clearProps: 'transform,opacity,visibility,clip-path',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 78%',
-            once: true,
-          },
-        }
-      );
-
-      cards.forEach(card => {
-        const media = $('img, video', card);
-        if (!media) return;
-
-        gsap.fromTo(media,
-          { yPercent: -5, scale: 1.08 },
-          {
-            yPercent: 5,
-            scale: 1.08,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.55,
-            },
-          }
-        );
-      });
-    });
-
     $$('[data-terms-section]').forEach(section => {
       const blocks = Array.from(section.children);
       if (!blocks.length) return;
@@ -1269,53 +1218,6 @@
     }
   }
 
-  /* ---------- Portfolio archive filters ---------- */
-  function initPortfolio() {
-    const grid = $('[data-portfolio-grid]');
-    const filters = $('[data-portfolio-filters]');
-    if (!grid || !filters) return;
-
-    const items = $$('.portfolio__item', grid);
-    const buttons = $$('[data-filter]', filters);
-
-    const applyFilter = (category) => {
-      buttons.forEach(button => {
-        const active = button.dataset.filter === category;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-
-      items.forEach(item => {
-        const categories = (item.dataset.category || '').split(/\s+/).filter(Boolean);
-        const match = category === 'all' || categories.includes(category);
-        item.classList.toggle('is-hidden', !match);
-      });
-
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    };
-
-    buttons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.classList.contains('is-active')));
-      button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all'));
-    });
-
-    $$('[data-video-card]', grid).forEach(card => {
-      const video = $('video', card);
-      if (!video) return;
-
-      card.addEventListener('mouseenter', () => {
-        const play = video.play();
-        if (play && typeof play.catch === 'function') play.catch(() => {});
-      });
-      card.addEventListener('mouseleave', () => video.pause());
-      card.addEventListener('focusin', () => {
-        const play = video.play();
-        if (play && typeof play.catch === 'function') play.catch(() => {});
-      });
-      card.addEventListener('focusout', () => video.pause());
-    });
-  }
-
   /* ---------- Contact form ---------- */
   function initContact() {
     const form = $('[data-contact]');
@@ -1754,7 +1656,6 @@
     initSplitWords();
     if (!initGsapScroll()) initRevealFallback();
     initHeroInteraction();
-    initPortfolio();
     initContact();
     initContactPanel();
     initAnchors();

@@ -620,155 +620,6 @@ body.menu-open { overflow: hidden; }
 }
 
 
-/* ---------- Portfolio Archive ---------- */
-.portfolio {
-  padding: var(--s-9) var(--pad-x) var(--s-8);
-  border-top: 1px solid var(--line);
-}
-.portfolio--page {
-  padding-top: clamp(132px, 18vh, 180px);
-  border-top: 0;
-}
-.portfolio__header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-3);
-  margin: 0 0 var(--s-5);
-}
-.portfolio__title {
-  margin: 0;
-  max-width: none;
-  font-size: clamp(56px, 8.6vw, 136px);
-  line-height: 0.96;
-  font-weight: 300;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-.portfolio__title span,
-.portfolio__title em {
-  display: inline;
-}
-.portfolio__title em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-.portfolio__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 var(--s-6);
-  padding-left: 0;
-}
-.portfolio__filter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  padding: 8px 18px;
-  border: 1.5px solid #fff;
-  border-radius: 40px;
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: var(--fs-sm);
-  font-style: italic;
-  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
-}
-.portfolio__filter:hover,
-.portfolio__filter:focus-visible {
-  transform: scale(1.07);
-  background: rgba(244, 244, 241, 0.06);
-}
-.portfolio__filter.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-.portfolio__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-.portfolio__item {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 24px;
-  background: transparent;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out);
-}
-.portfolio__item:hover,
-.portfolio__item:focus-visible {
-  transform: scale(0.975);
-}
-.portfolio__item::after {
-  content: none;
-}
-.portfolio__item img,
-.portfolio__item video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  border-radius: 24px;
-  filter: none;
-  transition: transform 900ms var(--ease-out), filter var(--t-base) var(--ease-out);
-}
-.portfolio__item:hover img,
-.portfolio__item:hover video,
-.portfolio__item:focus-visible img,
-.portfolio__item:focus-visible video {
-  transform: scale(1.045);
-  filter: saturate(1) brightness(1);
-}
-.portfolio__item--portrait {
-  aspect-ratio: 9 / 16;
-}
-.portfolio__item--landscape {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-  margin-top: var(--s-4);
-}
-.portfolio__labels {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.portfolio__labels span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 4px 12px;
-  border: 1px solid #fff;
-  border-radius: 20px;
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: 12px;
-  font-style: italic;
-  line-height: 1;
-}
-.portfolio__name {
-  position: absolute;
-  right: 14px;
-  bottom: 17px;
-  z-index: 2;
-  color: #fff;
-  font-family: var(--font-serif);
-  font-size: 13px;
-  font-style: italic;
-}
-.portfolio__item.is-hidden {
-  display: none;
-}
-
 /* ---------- Logos ---------- */
 .logos {
   padding: var(--s-7) 0 var(--s-7);
@@ -3060,12 +2911,6 @@ html.intro-active body { overflow: hidden; }
   .hero__heading { top: 60%; }
   .menu { top: 12px; }
   .menu__label { font-size: 26px; }
-  .portfolio__header {
-    grid-template-columns: 1fr;
-    gap: var(--s-3);
-  }
-  .portfolio__filters { padding-left: 0; }
-  .portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-process__card { flex: 1 1 calc(50% - 12px); }
   .webdesign-panel__top {
     min-height: clamp(300px, 44vh, 480px);
@@ -3114,23 +2959,6 @@ html.intro-active body { overflow: hidden; }
   .ticks { display: none; }
   .hero__scroll-cue { display: none; }
 
-  .portfolio {
-    padding: var(--s-7) var(--pad-x);
-  }
-  .portfolio__title {
-    font-size: clamp(42px, 12vw, 72px);
-    white-space: normal;
-  }
-  .portfolio__filters {
-    margin-bottom: var(--s-5);
-  }
-  .portfolio__grid {
-    gap: 14px;
-  }
-  .portfolio__labels {
-    left: 10px;
-    bottom: 12px;
-  }
   .webdesign-stack {
     padding-top: 0;
   }
@@ -3269,8 +3097,6 @@ html.intro-active body { overflow: hidden; }
   .about-stats {
     grid-template-columns: 1fr;
   }
-  .portfolio__grid { grid-template-columns: 1fr; }
-  .portfolio__item--portrait { aspect-ratio: 4 / 5; }
 }
 
 /* ---------- Contact panel ---------- */
