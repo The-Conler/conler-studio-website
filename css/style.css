@@ -241,13 +241,14 @@ em, .italic {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(24px, 3vw, 44px);
+  gap: clamp(16px, 2vw, 32px);
   position: relative;
   z-index: var(--stack, 1);
   transition: opacity 0.35s var(--ease-out), visibility 0s linear 0s;
 }
 .nav__links a {
   position: relative;
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 400;
@@ -444,6 +445,8 @@ em, .italic {
 .menu.is-open .menu__list li:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
 .menu.is-open .menu__list li:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.29s; }
 .menu.is-open .menu__list li:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.36s; }
+.menu.is-open .menu__list li:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.43s; }
+.menu.is-open .menu__list li:nth-child(n+6) { opacity: 1; transform: translateY(0); transition-delay: 0.50s; }
 .menu__list a {
   display: flex;
   align-items: center;
@@ -3184,7 +3187,7 @@ html.intro-active body { overflow: hidden; }
     padding: 13px 0;
   }
   .menu__label {
-    font-size: clamp(42px, 14vw, 68px);
+    font-size: clamp(36px, min(12vw, 7.5vh), 56px);
     letter-spacing: -0.045em;
   }
   .about { padding: var(--s-7) var(--pad-x); gap: var(--s-5); }
