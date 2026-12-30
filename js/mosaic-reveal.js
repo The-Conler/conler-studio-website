@@ -59,11 +59,25 @@ function mosaicRevealScroll(scope = document) {
         const ctaState = { progress: 0 };
         renderCta = () => {
           const progress = ctaState.progress;
-          cta.style.opacity = String(progress);
+          // Reveal the button early so its grey-to-white fill remains readable.
+          const entrance = Math.min(1, Math.max(0, progress / 0.25));
+          cta.style.opacity = String(entrance);
           cta.style.transform = reducedMotion.matches
             ? "none"
-            : 'translateY(' + (12 * (1 - progress)) + 'px)';
+            : 'translateY(' + (12 * (1 - entrance)) + 'px)';
           cta.inert = progress <= 0;
+          const fill = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, progress));
+          const alpha = 0.66 + 0.34 * fill;
+          const channel = (222 * 0.66 * (1 - fill) + 255 * fill) / alpha;
+          cta.style.backgroundColor = fill === 1
+            ? "#fff"
+            : "rgba(" + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + alpha.toFixed(4) + ")";
+          cta.style.borderColor = fill === 1
+            ? "#fff"
+            : "rgba(245, 245, 245, " + (0.35 + 0.65 * fill).toFixed(4) + ")";
+          const blur = fill === 1 ? "none" : "blur(" + (10 * (1 - fill)).toFixed(2) + "px)";
+          cta.style.backdropFilter = blur;
+          cta.style.webkitBackdropFilter = blur;
         };
         renderCta();
         // The second line finishes at 0.18 + 0.10 + 0.32.
@@ -87,8 +101,9 @@ function mosaicRevealScroll(scope = document) {
       reducedMotion.removeEventListener("change", onMotionChange);
       context.revert();
       if (cta) {
-        cta.style.removeProperty("opacity");
-        cta.style.removeProperty("transform");
+        ["opacity", "transform", "background-color", "border-color", "backdrop-filter", "-webkit-backdrop-filter"].forEach((property) => {
+          cta.style.removeProperty(property);
+        });
         cta.inert = false;
         renderCta = null;
       }
