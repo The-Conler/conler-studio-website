@@ -11,13 +11,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5.6px;
   margin: 0;
-  padding: 18px 15px;
+  padding: 14.4px 12px;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 0.8px solid rgba(255, 255, 255, 0.2);
   border-right: 0;
-  border-radius: 38px 0 0 38px;
+  border-radius: 30.4px 0 0 30.4px;
   box-shadow: -10px 20px 50px rgba(0, 0, 0, 0.3);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -29,8 +29,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
+  width: 43.2px;
+  height: 43.2px;
   margin: 0;
   padding: 0;
   color: #fff;
@@ -53,8 +53,8 @@
 .conler-social-rail svg {
   display: block;
   flex: none;
-  width: 27px;
-  height: 27px;
+  width: 21.6px;
+  height: 21.6px;
   max-width: 100%;
   color: #fff;
   filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.32));
@@ -84,12 +84,12 @@ html:not(.consult-skip-cover) body.consult-page.is-cover .conler-social-rail {
 
 @media (max-width: 767px) {
   .conler-social-rail {
-    gap: 2px;
-    padding: 8px 6px;
-    border-radius: 22px 0 0 22px;
+    gap: 1.6px;
+    padding: 6.4px 4.8px;
+    border-radius: 17.6px 0 0 17.6px;
   }
-  .conler-social-rail .conler-social-rail__action { width: 40px; height: 40px; }
-  .conler-social-rail svg { width: 20px; height: 20px; }
+  .conler-social-rail .conler-social-rail__action { width: 32px; height: 32px; }
+  .conler-social-rail svg { width: 16px; height: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
