@@ -27,8 +27,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <link rel="stylesheet" href="css/style.css?v=72" />
-  <link rel="stylesheet" href="css/navigation-01.css?v=72" />
+  <link rel="stylesheet" href="css/style.css?v=73" />
+  <link rel="stylesheet" href="css/navigation-01.css?v=73" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +51,11 @@
                 <div class="nav-accordion__inner"></div>
               </div>
             </li>
-            <li data-contact-slot class="nav-contact">
+            <li>
+              <button type="button" class="nav-item" data-flyout="contact" aria-expanded="false" aria-haspopup="true" aria-controls="nav-panel-contact">
+                Get in touch
+                <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
               <div class="nav-accordion" data-accordion="contact">
                 <div class="nav-accordion__inner"></div>
               </div>
@@ -87,24 +91,15 @@
                 <div class="nav-dropdown__inner">
                   <span class="nav-dropdown__pill" aria-hidden="true"></span>
                   <ul class="nav-dropdown__list">
-                    <li><a class="nav-dropdown__item" href="get-in-touch.html"><span class="nav-dropdown__title">Contatto diretto</span><span class="nav-dropdown__description">Telefono, WhatsApp, email o modulo</span></a></li>
-                    <li><a class="nav-dropdown__item" href="consulenze.html"><span class="nav-dropdown__title">Consulenze</span><span class="nav-dropdown__description">Prenota una consulenza</span></a></li>
-                    <li><a class="nav-dropdown__item" href="work-with-us.html"><span class="nav-dropdown__title">Work with us</span><span class="nav-dropdown__description">Per aziende e partner</span></a></li>
+                    <li><a class="nav-dropdown__item" href="get-in-touch.html"><span class="nav-dropdown__title">Contatto diretto</span></a></li>
+                    <li><a class="nav-dropdown__item" href="consulenze.html"><span class="nav-dropdown__title">Consulenze</span></a></li>
+                    <li><a class="nav-dropdown__item" href="work-with-us.html"><span class="nav-dropdown__title">Work with us</span></a></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
         </nav>
-
-        <button type="button" class="nav-item cta" data-flyout="contact" aria-expanded="false" aria-haspopup="true" aria-controls="nav-panel-contact">
-          <span>Get in touch</span>
-          <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
-
-        <button type="button" class="cta cta--mobile" data-contact-shortcut aria-controls="navigation-01">
-          <span>Get in touch</span>
-        </button>
 
         <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="navigation-01" aria-label="Open menu">
           <span class="nav-menu-toggle__icon" aria-hidden="true">
@@ -139,7 +134,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
-  <script src="js/main.js?v=72" defer></script>
-  <script src="js/navigation-01.js?v=72" defer></script>
+  <script src="js/main.js?v=73" defer></script>
+  <script src="js/navigation-01.js?v=73" defer></script>
 </body>
 </html>

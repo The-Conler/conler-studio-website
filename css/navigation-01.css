@@ -51,34 +51,8 @@
   max-width: 100%;
 }
 
-.navigation-01-header .cta {
-  grid-column: 3;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  color: black;
-  font-size: 14px;
-  background-color: white;
-  transition:
-    opacity 0.3s ease-out,
-    transform 0.3s ease-out;
-}
-
-@media (hover: hover) {
-  .navigation-01-header .cta:hover {
-    opacity: 0.8;
-  }
-}
-
-.navigation-01-header .cta:active {
-  transform: scale(0.98);
-}
-
 .navigation-01-header .header-shell {
-  --header-shell-expanded-max: 1024px;
+  --header-shell-expanded-max: auto;
   --header-shell-scrolled-max: 720px;
 
   position: relative;
@@ -620,12 +594,6 @@
     margin-right: auto;
   }
 
-  .navigation-01-header .cta {
-    gap: 8px;
-    padding: 4px 10px;
-    font-size: 13px;
-  }
-
   .navigation-01-header .nav-menu-toggle {
     display: inline-flex;
   }
@@ -852,30 +820,7 @@
   line-height: 1;
 }
 
-.navigation-01-header .nav-item,
-.navigation-01-header .cta {
-  white-space: nowrap;
-}
-
-.navigation-01-header .cta {
-  align-self: center;
-}
-
-.navigation-01-header .cta--mobile,
-.navigation-01 .nav-contact {
-  display: none;
-}
-
-.navigation-01 .nav-dropdown__item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.navigation-01 .nav-flyout__panel[data-panel="contact"] .nav-dropdown__pill {
-  width: calc(100% - 8px) !important;
-}
+.navigation-01-header .nav-item { white-space: nowrap; }
 
 .navigation-01 .nav-featured__card {
   width: 230px;
@@ -895,13 +840,6 @@
 .navigation-01 .nav-featured__all:hover {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 0 0 13px 13px;
-}
-
-.navigation-01 .nav-flyout.is-contact::before {
-  left: var(--flyout-x, 0px);
-  top: -24px;
-  width: var(--flyout-width, 100%);
-  height: 24px;
 }
 
 .consult-page.is-cover .navigation-01-header {
@@ -925,27 +863,6 @@ html.consult-skip-cover body.consult-page.is-cover .navigation-01-header {
     font-size: 22px;
   }
 
-  .navigation-01-header .cta--mobile {
-    display: inline-flex;
-  }
-
-  .navigation-01 .nav-list > li.nav-contact {
-    display: block;
-    margin-top: 4px;
-  }
-
-  .navigation-01-header .navigation-01 .nav-list > li.nav-contact > .nav-item.cta,
-  .navigation-01-header .navigation-01 .nav-list > li.nav-contact.is-expanded > .nav-item.cta {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    color: black;
-    background-color: white;
-    padding: 12px 18px;
-    border-radius: 9999px;
-    font-size: 17px;
-  }
-
   .navigation-01 .nav-featured__card {
     width: 100%;
   }
@@ -959,4 +876,22 @@ html.consult-skip-cover body.consult-page.is-cover .navigation-01-header {
 /* Keep the consultation form below the compact fixed header. */
 body.consult-page .navigation-01-header {
   padding-block: 8px;
+}
+
+/* ---------- Desktop alignment ---------- */
+@media (min-width: 901px) {
+  .navigation-01-header {
+    padding-inline: var(--pad-x);
+  }
+
+  .navigation-01-header .header-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .navigation-01 {
+    margin-left: auto;
+    justify-self: end;
+  }
 }

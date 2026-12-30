@@ -6,7 +6,6 @@ function navigation01(scope = document) {
 
   const header = nav.closest("header");
   const menuToggle = header && header.querySelector(".nav-menu-toggle");
-  const contactTrigger = header && header.querySelector("[data-flyout=\"contact\"]");
   const mobileMq = window.matchMedia("(max-width: 900px)");
   const isMobileNav = () => mobileMq.matches;
   let closeFlyout = () => {};
@@ -103,7 +102,6 @@ function navigation01(scope = document) {
     let currentTrigger = null;
     let closeTimeout;
     let closeHandler = null;
-    let contactLeaveTimeout;
 
     const resetPanel = (panel) => panel.classList.remove(...PANEL_CLASSES);
 
@@ -135,7 +133,6 @@ function navigation01(scope = document) {
     };
 
     const navItems = [...nav.querySelectorAll(".nav-list > li > .nav-item")];
-    if (contactTrigger && !navItems.includes(contactTrigger)) navItems.push(contactTrigger);
 
     navItems.forEach((trigger, index) => {
       const key = trigger.dataset.flyout;
@@ -157,11 +154,18 @@ function navigation01(scope = document) {
       const triggerRect = trigger.getBoundingClientRect();
       const width = entry.panel.offsetWidth;
       const flyoutLeft = flyout.getBoundingClientRect().left;
-      const preferred = trigger.dataset.flyout === "contact"
-        ? triggerRect.right - width
-        : flyoutLeft + triggerRect.left - nav.getBoundingClientRect().left;
+      const content = header && header.querySelector(".header-content");
+      const rightLimit = content
+        ? content.getBoundingClientRect().right - 12
+        : document.documentElement.clientWidth - 16;
+      let preferred = triggerRect.left;
+      if (trigger.dataset.flyout === "contact") {
+        preferred = triggerRect.right - width;
+      } else if (preferred + width > rightLimit) {
+        preferred = nav.getBoundingClientRect().right - width;
+      }
       const min = 16;
-      const max = document.documentElement.clientWidth - 16 - width;
+      const max = Math.min(rightLimit, document.documentElement.clientWidth - 16) - width;
       const clamped = Math.max(min, Math.min(preferred, max));
       return clamped - flyoutLeft;
     };
@@ -169,7 +173,6 @@ function navigation01(scope = document) {
     const open = (trigger, { focusFirst = false } = {}) => {
       const entry = registry.get(trigger);
       if (!entry) return;
-      clearTimeout(contactLeaveTimeout);
       if (trigger === currentTrigger) {
         if (focusFirst) focusFirstInPanel(entry.panel);
         return;
@@ -185,9 +188,7 @@ function navigation01(scope = document) {
         height: mobile ? entry.panel.scrollHeight : entry.panel.offsetHeight,
       };
       const x = getPosition(trigger, entry);
-      flyout.classList.toggle("is-contact", trigger.dataset.flyout === "contact");
-      flyout.style.setProperty("--flyout-x", `${x}px`);
-      flyout.style.setProperty("--flyout-width", `${panelRect.width}px`);
+
 
       if (!prevEntry) {
         registry.forEach((e) => {
@@ -258,7 +259,6 @@ function navigation01(scope = document) {
     };
 
     const close = () => {
-      clearTimeout(contactLeaveTimeout);
       if (currentTrigger === null) return;
 
       clearCloseWatchers();
@@ -326,7 +326,7 @@ function navigation01(scope = document) {
         event.preventDefault();
         close();
         nextNavItem.focus();
-      } else if (trigger === contactTrigger) {
+      } else if (document.activeElement && entry.panel.contains(document.activeElement)) {
         event.preventDefault();
         close();
         const main = document.querySelector("main");
@@ -442,11 +442,16 @@ function navigation01(scope = document) {
       const items = panel.querySelectorAll(".nav-dropdown__item");
       if (!inner || !pill || !items.length) return;
 
-      const { activateItem, resetSlide } = createPillController({
+      const { activateItem: activatePill, resetSlide } = createPillController({
         container: inner,
         pill,
         items,
       });
+      const activateItem = (item) => {
+        pill.style.width = String(item.offsetWidth) + "px";
+        pill.style.left = String(getOffsetWithin(item, inner).left) + "px";
+        activatePill(item);
+      };
 
       onIntent(items, activateItem);
 
@@ -466,20 +471,6 @@ function navigation01(scope = document) {
     initSimplePanel("contact");
     closeFlyout = close;
 
-    const contactMobileSlot = nav.querySelector("[data-contact-slot]");
-    const contactDesktopSlot = header && header.querySelector("[data-contact-shortcut]");
-
-    const placeContactTrigger = (mobile) => {
-      if (!contactTrigger || !contactMobileSlot || !contactDesktopSlot) return;
-      if (mobile) {
-        if (contactTrigger.parentElement !== contactMobileSlot) {
-          contactMobileSlot.insertBefore(contactTrigger, contactMobileSlot.firstElementChild);
-        }
-      } else if (contactTrigger.nextElementSibling !== contactDesktopSlot) {
-        contactDesktopSlot.parentElement.insertBefore(contactTrigger, contactDesktopSlot);
-      }
-    };
-
     const accordions = new Map();
     registry.forEach((entry, trigger) => {
       const accordion = nav.querySelector(
@@ -496,7 +487,6 @@ function navigation01(scope = document) {
     );
 
     const relocatePanels = (toMobile) => {
-      placeContactTrigger(toMobile);
       if (toMobile === panelsInAccordion) return;
       if (toMobile) {
         accordions.forEach(({ slot, panel }) => {
@@ -544,22 +534,6 @@ function navigation01(scope = document) {
     };
     syncNavMode();
 
-    const mobileContactShortcut = header && header.querySelector("[data-contact-shortcut]");
-    if (mobileContactShortcut && contactTrigger) {
-      mobileContactShortcut.addEventListener("click", () => {
-        if (!isMobileNav()) return;
-        const data = accordions.get(contactTrigger);
-        if (!data) return;
-        if (header.classList.contains("is-mobile-nav-open") && data.li.classList.contains("is-expanded")) {
-          closeMobileNav();
-          return;
-        }
-        if (!header.classList.contains("is-mobile-nav-open")) openMobileNav();
-        if (!data.li.classList.contains("is-expanded")) toggleAccordion(contactTrigger);
-        contactTrigger.focus({ preventScroll: true });
-      });
-    }
-
     nav.addEventListener("click", (event) => {
       if (!isMobileNav()) return;
       const link = event.target.closest("a[href]");
@@ -604,34 +578,10 @@ function navigation01(scope = document) {
       });
     });
 
-    const scheduleContactClose = (event) => {
-      const next = event.relatedTarget;
-      if (next instanceof Node && (nav.contains(next) || (contactTrigger && contactTrigger.contains(next)))) {
-        return;
-      }
-      clearTimeout(contactLeaveTimeout);
-      contactLeaveTimeout = setTimeout(() => {
-        if (!isMobileNav() && currentTrigger && currentTrigger === contactTrigger) close();
-      }, 180);
-    };
-
-    nav.addEventListener("pointerenter", () => clearTimeout(contactLeaveTimeout));
-    nav.addEventListener("pointerleave", (event) => {
+    nav.addEventListener("pointerleave", () => {
       if (isMobileNav()) return;
-      if (currentTrigger && currentTrigger === contactTrigger) {
-        scheduleContactClose(event);
-        return;
-      }
       close();
     });
-
-    if (contactTrigger) {
-      contactTrigger.addEventListener("pointerenter", () => clearTimeout(contactLeaveTimeout));
-      contactTrigger.addEventListener("pointerleave", (event) => {
-        if (isMobileNav()) return;
-        scheduleContactClose(event);
-      });
-    }
 
     const keyboardScope = header || nav;
     keyboardScope.addEventListener("keydown", (event) => {
@@ -655,15 +605,6 @@ function navigation01(scope = document) {
     nav.addEventListener("focusout", (event) => {
       if (!nav.contains(event.relatedTarget)) close();
     });
-
-    if (contactTrigger) {
-      contactTrigger.addEventListener("focusout", (event) => {
-        const next = event.relatedTarget;
-        if (isMobileNav() || currentTrigger !== contactTrigger) return;
-        if (next instanceof Node && (nav.contains(next) || contactTrigger.contains(next))) return;
-        close();
-      });
-    }
 
     const repositionOpenPanel = () => {
       if (!currentTrigger || isMobileNav()) return;
@@ -705,9 +646,7 @@ function navigation01(scope = document) {
 
   const list = nav.querySelector(".nav-list");
   const pill = nav.querySelector(".nav-hover-bg");
-  const items = [...nav.querySelectorAll(".nav-list > li > .nav-item")].filter(
-    (item) => item !== contactTrigger
-  );
+  const items = nav.querySelectorAll(".nav-item");
   if (!list || !pill || !items.length) return;
 
   const movePill = (item) => {
@@ -766,12 +705,10 @@ function navigation01(scope = document) {
       openMobileNav();
     });
 
-    const mobileShortcut = header.querySelector("[data-contact-shortcut]");
     document.addEventListener("click", (event) => {
       if (!isMobileNav()) return;
       if (!header.classList.contains("is-mobile-nav-open")) return;
       if (nav.contains(event.target) || menuToggle.contains(event.target)) return;
-      if (mobileShortcut && mobileShortcut.contains(event.target)) return;
       closeMobileNav();
       closeFlyout();
     });
@@ -801,7 +738,10 @@ function navigation01(scope = document) {
       }
 
       const headerShellStyles = window.getComputedStyle(headerShell);
-      const available = header.clientWidth;
+      const headerStyles = window.getComputedStyle(header);
+      const available = header.clientWidth
+        - (Number.parseFloat(headerStyles.paddingLeft) || 0)
+        - (Number.parseFloat(headerStyles.paddingRight) || 0);
       const expandedMax = readPxVar(
         headerShellStyles,
         "--header-shell-expanded-max",
