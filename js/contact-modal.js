@@ -540,8 +540,8 @@ void main(){
           '<div data-wl-in><h2 class="wl-title" id="lm-title">Email inviata! Controlla la tua casella per accedere.</h2></div>' +
           '<div data-wl-in class="wl-login-recipient"><p class="wl-first">Inviata a <b>' + esc(sentEmail) + '</b></p></div>' +
           '<div class="wl-alt" data-wl-in>' +
-            '<a class="wl-btn wl-btn--primary" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener">Apri Gmail</a>' +
-            (isApple ? '<a class="wl-btn" href="message://">Apri Mail</a>' : '') +
+            '<a class="wl-btn wl-btn--email" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener"><svg width="22" height="17" viewBox="52 42 88 66" aria-hidden="true" focusable="false"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg><span>Apri Gmail</span></a>' +
+            (isApple ? '<a class="wl-btn wl-btn--email" href="message://"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="lm-apple-mail-bg" x1="12" y1="1" x2="12" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#4DC4FF"/><stop offset="1" stop-color="#0870F5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="5" fill="url(#lm-apple-mail-bg)"/><rect x="4.5" y="7" width="15" height="10.5" rx="1.8" fill="#fff"/><path d="m5.3 8.2 6.1 4.7a1 1 0 0 0 1.2 0l6.1-4.7" fill="none" stroke="#1686F5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Apri Mail</span></a>' : '') +
           '</div>' +
           '<div class="wl-login-more" data-wl-in>' +
             '<span>Non è arrivata? <button type="button" data-login-resend>Reinvia</button></span>' +

@@ -239,3 +239,12 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 @media (max-width: 767px) {
   [data-contact-modal] .wl-contact-done .wl-alt .wl-btn { flex: 1 1 200px; min-width: 0; }
 }
+
+/* ---- Login sent actions ---- */
+[data-contact-modal] .wl-login-done .wl-alt { width: 100%; justify-content: center; }
+[data-contact-modal] .wl-login-done .wl-alt .wl-btn--email { background: #fff; color: #222; border: 1px solid #dadce0; }
+[data-contact-modal] .wl-login-done .wl-alt .wl-btn--email:hover { background: #f8f9fa; filter: none; }
+[data-contact-modal] .wl-login-done .wl-alt .wl-btn { height: 48px; min-width: 232px; white-space: nowrap; font-size: 15px; border-radius: 9999px; padding: 0 20px; }
+@media (max-width: 767px) {
+  [data-contact-modal] .wl-login-done .wl-alt .wl-btn { flex: 1 1 200px; min-width: 0; }
+}
