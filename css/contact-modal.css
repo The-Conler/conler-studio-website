@@ -1,6 +1,6 @@
 /* Contatto diretto modal — adapted from the Details inspiration "Ando" (5886cb599f784eba9a4e479215867c15).
-   Scoped to [data-contact-modal]; the demo page around the dialog was dropped. */
-[data-contact-modal] {
+   Scoped to [data-contact-modal] and [data-consult-modal]; the demo page around the dialog was dropped. */
+[data-contact-modal], [data-consult-modal] {
   --site-font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --site-font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --site-color-surface: #fff;
@@ -24,11 +24,11 @@
   font: 400 16px/1.5 var(--site-font-body);
   -webkit-font-smoothing: antialiased;
 }
-[data-contact-modal] *, [data-contact-modal] *::before, [data-contact-modal] *::after { box-sizing: border-box; margin: 0; padding: 0; }
-[data-contact-modal] [hidden] { display: none !important; }
+[data-contact-modal] *, [data-contact-modal] *::before, [data-contact-modal] *::after, [data-consult-modal] *, [data-consult-modal] *::before, [data-consult-modal] *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[data-contact-modal] [hidden], [data-consult-modal] [hidden] { display: none !important; }
 
 /* shared button */
-[data-contact-modal] .wl-btn {
+[data-contact-modal] .wl-btn, [data-consult-modal] .wl-btn {
   display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 10px;
   border: 0; cursor: pointer;
   background: var(--site-button-background); color: var(--site-button-text);
@@ -37,18 +37,18 @@
   transition: filter .2s, scale 50ms, opacity .15s;
   outline: 1px solid transparent;
 }
-[data-contact-modal] .wl-btn:hover:not(:disabled) { filter: brightness(.96); }
-[data-contact-modal] .wl-btn:active:not(:disabled) { scale: .97; }
-[data-contact-modal] .wl-btn:focus-visible { outline-color: var(--site-color-text); outline-offset: 2px; }
-[data-contact-modal] .wl-btn:disabled { opacity: .4; cursor: default; }
-[data-contact-modal] .wl-btn.wl-icon { width: 32px; height: 32px; padding: 0; }
-[data-contact-modal] .wl-btn.wl-large { height: 58px; font-size: 18px; }
-[data-contact-modal] .wl-btn.wl-small { height: 36px; font-size: 14px; }
-[data-contact-modal] svg { display: block; flex: none; }
+[data-contact-modal] .wl-btn:hover:not(:disabled), [data-consult-modal] .wl-btn:hover:not(:disabled) { filter: brightness(.96); }
+[data-contact-modal] .wl-btn:active:not(:disabled), [data-consult-modal] .wl-btn:active:not(:disabled) { scale: .97; }
+[data-contact-modal] .wl-btn:focus-visible, [data-consult-modal] .wl-btn:focus-visible { outline-color: var(--site-color-text); outline-offset: 2px; }
+[data-contact-modal] .wl-btn:disabled, [data-consult-modal] .wl-btn:disabled { opacity: .4; cursor: default; }
+[data-contact-modal] .wl-btn.wl-icon, [data-consult-modal] .wl-btn.wl-icon { width: 32px; height: 32px; padding: 0; }
+[data-contact-modal] .wl-btn.wl-large, [data-consult-modal] .wl-btn.wl-large { height: 58px; font-size: 18px; }
+[data-contact-modal] .wl-btn.wl-small, [data-consult-modal] .wl-btn.wl-small { height: 36px; font-size: 14px; }
+[data-contact-modal] svg, [data-consult-modal] svg { display: block; flex: none; }
 
 /* stage */
-[data-contact-modal] .wl-cta { justify-self: end; height: 44px; grid-column: 3; font-weight: 500; padding: var(--site-button-padding); }
-[data-contact-modal] .wl-icon svg { opacity: .7; }
+[data-contact-modal] .wl-cta, [data-consult-modal] .wl-cta { justify-self: end; height: 44px; grid-column: 3; font-weight: 500; padding: var(--site-button-padding); }
+[data-contact-modal] .wl-icon svg, [data-consult-modal] .wl-icon svg { opacity: .7; }
 
 /* dialog */
 .wl-modal { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: transparent; overflow: hidden; color: var(--wl-primary); font-family: var(--site-font-body); }
@@ -93,13 +93,13 @@
 .wl-row[data-ready] > .wl-spacer { width: 72px; }
 .wl-send { position: absolute; right: 0; top: 9px; }
 .wl-center-items .wl-send { top: 9px; }
-[data-contact-modal] .wl-btn.wl-arrow { width: 64px; height: 48px; padding: 0; }
+[data-contact-modal] .wl-btn.wl-arrow, [data-consult-modal] .wl-btn.wl-arrow { width: 64px; height: 48px; padding: 0; }
 .wl-arrow > span { display: grid; place-items: center; }
 .wl-arrow > span > * { grid-area: 1 / 1; transition: .2s ease-out; }
 .wl-spin { width: 16px; height: 16px; border-radius: 50%; border: 1.6px solid color-mix(in srgb, currentColor 14%, transparent); border-top-color: currentColor; border-right-color: currentColor; opacity: 0; scale: .75; filter: blur(2px); animation: wl-spin 1s linear infinite; }
 [data-busy] .wl-spin { opacity: .7; scale: 1; filter: none; }
 [data-busy] .wl-arrow-ico { opacity: 0; scale: .75; translate: 4px 0; filter: blur(2px); }
-[data-contact-modal] .wl-arrow[data-busy]:disabled { opacity: .6; }
+[data-contact-modal] .wl-arrow[data-busy]:disabled, [data-consult-modal] .wl-arrow[data-busy]:disabled { opacity: .6; }
 @keyframes wl-spin { to { rotate: 360deg; } }
 .wl-shake { animation: wl-shake .4s ease-in-out; }
 @keyframes wl-shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
@@ -118,14 +118,14 @@
 .wl-area .wl-ring { height: 100%; border-radius: 24px; padding: 20px 24px !important; align-items: stretch; }
 .wl-area textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; font: inherit; color: inherit; }
 .wl-area .wl-send { top: auto; bottom: 12px; right: 12px; }
-[data-contact-modal] .wl-btn.wl-round { width: 40px; height: 40px; padding: 0; }
+[data-contact-modal] .wl-btn.wl-round, [data-consult-modal] .wl-btn.wl-round { width: 40px; height: 40px; padding: 0; }
 .wl-hint { margin-top: 12px !important; text-align: center; font-size: 14px; color: var(--wl-tertiary); }
 .wl-done { align-items: center; text-align: center; }
 .wl-done .wl-title { margin-top: 32px; }
 .wl-done p { max-width: 384px; font-size: 14px; line-height: 24px; color: var(--wl-tertiary); margin-top: 8px !important; }
 .wl-done p.wl-first { margin-top: 16px !important; }
 .wl-done a { color: var(--wl-primary); text-decoration: none; }
-[data-contact-modal] .wl-done .wl-btn { margin-top: 48px; }
+[data-contact-modal] .wl-done .wl-btn, [data-consult-modal] .wl-done .wl-btn { margin-top: 48px; }
 .wl-check { color: var(--wl-success); }
 .wl-check circle { transform-box: fill-box; transform-origin: center; }
 
@@ -149,37 +149,37 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
   .wl-title { font-size: 20px; line-height: 30px; }
   .wl-ring { height: 45px; padding: 0 16px !important; font-size: 16px; line-height: 21px; }
   .wl-send, .wl-center-items .wl-send { top: 0; }
-  [data-contact-modal] .wl-btn.wl-arrow { height: 45px; }
+  [data-contact-modal] .wl-btn.wl-arrow, [data-consult-modal] .wl-btn.wl-arrow { height: 45px; }
   .wl-area .wl-ring { height: 100%; padding: 16px !important; }
   .wl-area .wl-send { top: auto; }
   .wl-foot { padding-bottom: 24px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-contact-modal] *, [data-contact-modal] *::before { transition: none !important; animation: none !important; }
+  [data-contact-modal] *, [data-contact-modal] *::before, [data-consult-modal] *, [data-consult-modal] *::before { transition: none !important; animation: none !important; }
 }
 /* ---- Conler adaptations ---- */
-[data-contact-modal] .wl-modal { padding: 0; margin: 0; }
-[data-contact-modal] .wl-skip {
+[data-contact-modal] .wl-modal, [data-consult-modal] .wl-modal { padding: 0; margin: 0; }
+[data-contact-modal] .wl-skip, [data-consult-modal] .wl-skip {
   display: block; margin: 16px auto 0 !important; background: transparent; color: var(--wl-tertiary);
   font-size: 14px; height: 32px; padding: 0 14px;
 }
-[data-contact-modal] .wl-skip:hover { color: var(--wl-primary); }
-[data-contact-modal] .wl-done .wl-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px !important; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn { margin-top: 0; height: 44px; font-size: 15px; text-decoration: none; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn--primary { background: var(--site-color-text); color: #fff; }
-[data-contact-modal] .wl-done .wl-close-link { margin-top: 20px !important; background: transparent; color: var(--wl-primary); height: 32px; font-size: 14px; }
-[data-contact-modal] .wl-done .wl-close-link:hover { color: var(--wl-primary); }
-[data-contact-modal] .wl-foot { gap: 28px; }
-[data-contact-modal] .wl-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-contact-modal] .wl-skip:hover, [data-consult-modal] .wl-skip:hover { color: var(--wl-primary); }
+[data-contact-modal] .wl-done .wl-alt, [data-consult-modal] .wl-done .wl-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 32px !important; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn, [data-consult-modal] .wl-done .wl-alt .wl-btn { margin-top: 0; height: 44px; font-size: 15px; text-decoration: none; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn--primary, [data-consult-modal] .wl-done .wl-alt .wl-btn--primary { background: var(--site-color-text); color: #fff; }
+[data-contact-modal] .wl-done .wl-close-link, [data-consult-modal] .wl-done .wl-close-link { margin-top: 20px !important; background: transparent; color: var(--wl-primary); height: 32px; font-size: 14px; }
+[data-contact-modal] .wl-done .wl-close-link:hover, [data-consult-modal] .wl-done .wl-close-link:hover { color: var(--wl-primary); }
+[data-contact-modal] .wl-foot, [data-consult-modal] .wl-foot { gap: 28px; }
+[data-contact-modal] .wl-sr, [data-consult-modal] .wl-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 767px) {
   /* near full-screen sheet */
-  [data-contact-modal] .wl-popup { height: calc(100dvh - 24px); padding: 16px 20px 20px !important; }
-  [data-contact-modal] .wl-foot { gap: 18px; }
-  [data-contact-modal] .wl-done .wl-alt { margin-top: 24px !important; }
+  [data-contact-modal] .wl-popup, [data-consult-modal] .wl-popup { height: calc(100dvh - 24px); padding: 16px 20px 20px !important; }
+  [data-contact-modal] .wl-foot, [data-consult-modal] .wl-foot { gap: 18px; }
+  [data-contact-modal] .wl-done .wl-alt, [data-consult-modal] .wl-done .wl-alt { margin-top: 24px !important; }
 }
 @media (max-width: 380px) {
-  [data-contact-modal] .wl-foot { gap: 12px; }
-  [data-contact-modal] .wl-foot li { font-size: 13px; }
+  [data-contact-modal] .wl-foot, [data-consult-modal] .wl-foot { gap: 12px; }
+  [data-contact-modal] .wl-foot li, [data-consult-modal] .wl-foot li { font-size: 13px; }
 }
 
 /* ---- Login (design only) ---- */
@@ -230,14 +230,14 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-login-modal] .wl-login-sep { color: rgba(0,0,0,.5); }
 
 /* ---- Contatto diretto success actions ---- */
-[data-contact-modal] .wl-contact-done .wl-alt { width: 100%; justify-content: center; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn--whatsapp { background: #25D366; color: #fff; border: 1px solid #25D366; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn--whatsapp:hover { background: #1ebe5d; border-color: #1ebe5d; filter: none; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn--email { background: #fff; color: #222; border: 1px solid #dadce0; }
-[data-contact-modal] .wl-done .wl-alt .wl-btn--email:hover { background: #f8f9fa; filter: none; }
-[data-contact-modal] .wl-contact-done .wl-alt .wl-btn { height: 48px; min-width: 232px; white-space: nowrap; font-size: 15px; border-radius: 9999px; padding: 0 20px; }
+[data-contact-modal] .wl-contact-done .wl-alt, [data-consult-modal] .wl-contact-done .wl-alt { width: 100%; justify-content: center; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn--whatsapp, [data-consult-modal] .wl-done .wl-alt .wl-btn--whatsapp { background: #25D366; color: #fff; border: 1px solid #25D366; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn--whatsapp:hover, [data-consult-modal] .wl-done .wl-alt .wl-btn--whatsapp:hover { background: #1ebe5d; border-color: #1ebe5d; filter: none; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn--email, [data-consult-modal] .wl-done .wl-alt .wl-btn--email { background: #fff; color: #222; border: 1px solid #dadce0; }
+[data-contact-modal] .wl-done .wl-alt .wl-btn--email:hover, [data-consult-modal] .wl-done .wl-alt .wl-btn--email:hover { background: #f8f9fa; filter: none; }
+[data-contact-modal] .wl-contact-done .wl-alt .wl-btn, [data-consult-modal] .wl-contact-done .wl-alt .wl-btn { height: 48px; min-width: 232px; white-space: nowrap; font-size: 15px; border-radius: 9999px; padding: 0 20px; }
 @media (max-width: 767px) {
-  [data-contact-modal] .wl-contact-done .wl-alt .wl-btn { flex: 1 1 200px; min-width: 0; }
+  [data-contact-modal] .wl-contact-done .wl-alt .wl-btn, [data-consult-modal] .wl-contact-done .wl-alt .wl-btn { flex: 1 1 200px; min-width: 0; }
 }
 
 /* ---- Login sent actions ---- */
@@ -248,3 +248,13 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 @media (max-width: 767px) {
   [data-contact-modal] .wl-login-done .wl-alt .wl-btn { flex: 1 1 200px; min-width: 0; }
 }
+
+/* Question icons — same appearance and animation as the completion check. */
+.q-heading { display: flex; flex-direction: column; flex: none; min-width: 0; gap: 16px; }
+[data-contact-modal] .q-icon, [data-consult-modal] .q-icon, [data-recover-modal] .q-icon {
+  display: flex; align-items: center; justify-content: center; align-self: center;
+  flex: none; width: 48px; height: 48px; color: var(--wl-success, var(--rc-success, #0bcc29));
+}
+[data-contact-modal] .q-icon svg, [data-consult-modal] .q-icon svg, [data-recover-modal] .q-icon svg { display: block; width: 100%; height: 100%; }
+.q-icon__circle { transform-box: fill-box; transform-origin: center; }
+.q-icon__lines > * { stroke-dasharray: 1; stroke-dashoffset: 0; }

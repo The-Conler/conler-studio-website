@@ -70,6 +70,13 @@
     if (v !== null) return v;
     if (depth > 3) return null;
     var m;
+    if ((m = /^(.+), abbiamo preparato la tua email con il brief: se si è aperta la tua app di posta, inviala da lì per completare la richiesta.$/.exec(s))) {
+      if (lang === 'it') return null;
+      return lang === 'nl'
+        ? m[1] + ', we hebben je e-mail met de briefing klaargezet: als je e-mailapp is geopend, verstuur hem van daaruit om je aanvraag af te ronden.'
+        : m[1] + ", we've prepared your email with the brief: if your email app opened, send it from there to complete your request.";
+    }
+
     if ((m = /^(?:(.+), abbiamo|Abbiamo) preparato la tua email: se si è aperta la tua app di posta, inviala da lì per completare la richiesta\.$/.exec(s))) {
       if (lang === 'it') return null;
       var tail = lang === 'nl'

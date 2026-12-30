@@ -175,7 +175,7 @@
       const el = document.createElement(s.kind === 'done' ? 'div' : 'form');
       if (s.kind === 'intro') {
         el.className = 'rc-screen';
-        el.innerHTML = `<div class="rc-intro">${title(s)}<button type="submit" class="rc-btn rc-primary" data-rc-start data-rc-in>Inizia</button></div>`;
+        el.innerHTML = `<div class="rc-intro"><div class="q-heading">${window.ConlerQuestionIcons.html(s)}${title(s)}</div><button type="submit" class="rc-btn rc-primary" data-rc-start data-rc-in>Inizia</button></div>`;
       } else if (s.kind === 'done') {
         el.className = 'rc-screen rc-done';
         el.setAttribute('role', 'status');
@@ -186,7 +186,7 @@
       } else if (s.kind === 'textarea') {
         el.className = 'rc-screen';
         el.noValidate = true;
-        el.innerHTML = `<div class="rc-form">${title(s)}<div>
+        el.innerHTML = `<div class="rc-form"><div class="q-heading">${window.ConlerQuestionIcons.html(s)}${title(s)}</div><div>
           <div class="rc-row"><div class="rc-grow rc-area" data-rc-in><label class="rc-ring"><textarea data-rc-input name="note" rows="4" maxlength="1000" aria-label="Note (facoltativo)" aria-describedby="recover-modal-note" placeholder="${esc(s.placeholder)}">${esc(answers.note || '')}</textarea></label></div></div>
           <div data-rc-note id="recover-modal-note" aria-live="polite"><p class="rc-note" style="padding-right:0!important">${esc(s.hint)}</p></div>
           <div class="rc-note-actions" data-rc-in>
@@ -197,7 +197,7 @@
       } else {
         el.className = 'rc-screen';
         el.noValidate = true;
-        el.innerHTML = `<div class="rc-form">${title(s)}<div>
+        el.innerHTML = `<div class="rc-form"><div class="q-heading">${window.ConlerQuestionIcons.html(s)}${title(s)}</div><div>
           <div class="rc-row"><div class="rc-grow" data-rc-in><label class="rc-ring"><input data-rc-input type="${s.type || 'text'}" name="${s.id}" maxlength="120" autocomplete="${s.autocomplete}" aria-label="${esc(s.title)}" aria-describedby="recover-modal-note" placeholder="${esc(s.placeholder)}" value="${esc(answers[s.id] || '')}" ${s.optional ? '' : 'required'}></label></div><div class="rc-spacer"></div><div class="rc-send"></div></div>
           <div data-rc-note id="recover-modal-note" aria-live="polite"></div>
           ${s.optional ? '<button type="button" class="rc-btn rc-skip" data-rc-skip>Salta</button>' : ''}
@@ -242,6 +242,7 @@
 
       body.appendChild(el);
       screen = el;
+      window.ConlerQuestionIcons.animate(el);
       el.querySelectorAll('.rc-title span').forEach((w, i) => enter(w, i * 25, 4));
       el.querySelectorAll('[data-rc-in]').forEach((b, i) => enter(b, s.kind === 'done' ? i * 100 : 100));
       if (s.kind === 'done') {

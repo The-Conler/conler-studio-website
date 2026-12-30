@@ -130,7 +130,7 @@
         <div data-wl-in><button type="button" class="wl-btn wl-close-link" data-wl-next>Chiudi</button></div>
       </div>`);
     } else {
-      el = make(`<form novalidate class="wl-screen"><div class="wl-form">${title(s)}<div>
+      el = make(`<form novalidate class="wl-screen"><div class="wl-form"><div class="q-heading">${window.ConlerQuestionIcons.html(s)}${title(s)}</div><div>
         <div class="wl-row" data-wl-row><div class="wl-grow" data-wl-in><label class="wl-ring"><input data-wl-input type="${s.type || 'text'}" name="${s.id}" autocomplete="${s.autocomplete}" aria-label="${esc(s.title)}" placeholder="${esc(s.placeholder)}" value="${esc(answers[s.id] || '')}"></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>
         <div data-wl-note aria-live="polite">${s.hint ? `<p class="wl-note">${esc(s.hint)}</p>` : ''}</div>
         ${s.optional ? '<button type="button" class="wl-btn wl-skip" data-wl-skip>Salta</button>' : ''}
@@ -138,6 +138,7 @@
     }
     body.append(el); screen = el;
     wire(el, s);
+    window.ConlerQuestionIcons.animate(el);
     el.querySelectorAll('.wl-title span').forEach((w, i) => enter(w, { wait: i * .025, blur: 4 }));
     const blocks = el.querySelectorAll('[data-wl-in]');
     if (s.kind === 'done') {

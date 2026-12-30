@@ -6219,5 +6219,165 @@ window.CONLER_I18N_DICT = {
 "it": "Vedi i progetti",
 "nl": "Bekijk projecten",
 "en": "View projects"
+},
+"Descrizione *": {
+"it": "Descrizione *",
+"nl": "Beschrijving *",
+"en": "Description *"
+},
+"E la seconda idea?": {
+"it": "E la seconda idea?",
+"nl": "En het tweede idee?",
+"en": "And the second idea?"
+},
+"Anche abbozzata.": {
+"it": "Anche abbozzata.",
+"nl": "Ook een ruwe schets is prima.",
+"en": "A rough draft is fine too."
+},
+"E la terza idea?": {
+"it": "E la terza idea?",
+"nl": "En het derde idee?",
+"en": "And the third idea?"
+},
+"Vuoi raccontarci qualcosa sul progetto?": {
+"it": "Vuoi raccontarci qualcosa sul progetto?",
+"nl": "Wil je ons iets over het project vertellen?",
+"en": "Would you like to tell us something about the project?"
+},
+"Descrizione progetto (facoltativa).": {
+"it": "Descrizione progetto (facoltativa).",
+"nl": "Projectbeschrijving (optioneel).",
+"en": "Project description (optional)."
+},
+"Come si chiama la tua attività?": {
+"it": "Come si chiama la tua attività?",
+"nl": "Hoe heet je bedrijf?",
+"en": "What's the name of your business?"
+},
+"+39 ... (facoltativo)": {
+"it": "+39 ... (facoltativo)",
+"nl": "+39 ... (optioneel)",
+"en": "+39 ... (optional)"
+},
+"Hai un profilo Instagram o un sito web?": {
+"it": "Hai un profilo Instagram o un sito web?",
+"nl": "Heb je een Instagramprofiel of een website?",
+"en": "Do you have an Instagram profile or a website?"
+},
+"(facoltativo)": {
+"it": "(facoltativo)",
+"nl": "(optioneel)",
+"en": "(optional)"
+},
+"Comunicazioni promozionali": {
+"it": "Comunicazioni promozionali",
+"nl": "Promotionele communicatie",
+"en": "Promotional communications"
+},
+"Abbiamo preparato la tua email con il brief: se si è aperta la tua app di posta, inviala da lì per completare la richiesta.": {
+"it": "Abbiamo preparato la tua email con il brief: se si è aperta la tua app di posta, inviala da lì per completare la richiesta.",
+"nl": "We hebben je e-mail met de briefing klaargezet: als je e-mailapp is geopend, verstuur hem van daaruit om je aanvraag af te ronden.",
+"en": "We've prepared your email with the brief: if your email app opened, send it from there to complete your request."
+},
+"Come si chiama la vostra associazione?": {
+"it": "Come si chiama la vostra associazione?",
+"nl": "Hoe heet jullie vereniging?",
+"en": "What's the name of your association?"
+},
+"Denominazione legale dell'associazione.": {
+"it": "Denominazione legale dell'associazione.",
+"nl": "Officiële naam van de vereniging.",
+"en": "Legal name of the association."
+},
+"Codice fiscale e partita IVA": {
+"it": "Codice fiscale e partita IVA",
+"nl": "Fiscale code en btw-nummer",
+"en": "Tax code and VAT number"
+},
+"Codice fiscale *": {
+"it": "Codice fiscale *",
+"nl": "Fiscale code *",
+"en": "Tax code *"
+},
+"Partita IVA se presente": {
+"it": "Partita IVA se presente",
+"nl": "Btw-nummer, indien aanwezig",
+"en": "VAT number, if any"
+},
+"Dove si trova la sede legale?": {
+"it": "Dove si trova la sede legale?",
+"nl": "Waar bevindt zich de officiële zetel?",
+"en": "Where is the registered office?"
+},
+"Sede legale *": {
+"it": "Sede legale *",
+"nl": "Officiële zetel *",
+"en": "Registered office *"
+},
+"Inquadramento giuridico": {
+"it": "Inquadramento giuridico",
+"nl": "Juridische status",
+"en": "Legal status"
+},
+"Chi è il rappresentante legale?": {
+"it": "Chi è il rappresentante legale?",
+"nl": "Wie is de wettelijke vertegenwoordiger?",
+"en": "Who is the legal representative?"
+},
+"Rappresentanza e contatti": {
+"it": "Rappresentanza e contatti",
+"nl": "Vertegenwoordiging en contactpersonen",
+"en": "Representation and contacts"
+},
+"Qual è l'email dell'associazione?": {
+"it": "Qual è l'email dell'associazione?",
+"nl": "Wat is het e-mailadres van de vereniging?",
+"en": "What's the association's email address?"
+},
+"PEC se presente": {
+"it": "PEC se presente",
+"nl": "Gecertificeerde e-mail (PEC), indien aanwezig",
+"en": "Certified email (PEC), if any"
+},
+"Chi sta compilando": {
+"it": "Chi sta compilando",
+"nl": "Wie vult dit in",
+"en": "Who is filling this in"
+},
+"Numero soci *": {
+"it": "Numero soci *",
+"nl": "Aantal leden *",
+"en": "Number of members *"
+},
+"Chi ricopre le cariche obbligatorie?": {
+"it": "Chi ricopre le cariche obbligatorie?",
+"nl": "Wie bekleedt de verplichte functies?",
+"en": "Who holds the required positions?"
+},
+"Settimanalmente": {
+"it": "Settimanalmente",
+"nl": "Wekelijks",
+"en": "Weekly"
+},
+"Come possiamo contattarvi più facilmente?": {
+"it": "Come possiamo contattarvi più facilmente?",
+"nl": "Hoe kunnen we jullie het makkelijkst bereiken?",
+"en": "What's the easiest way to contact you?"
+},
+"Idea 01 di 03": {
+"it": "Idea 01 di 03",
+"nl": "Idee 01 van 03",
+"en": "Idea 01 of 03"
+},
+"Idea 02 di 03": {
+"it": "Idea 02 di 03",
+"nl": "Idee 02 van 03",
+"en": "Idea 02 of 03"
+},
+"Idea 03 di 03": {
+"it": "Idea 03 di 03",
+"nl": "Idee 03 van 03",
+"en": "Idea 03 of 03"
 }
 };
