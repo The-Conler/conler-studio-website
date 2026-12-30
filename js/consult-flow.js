@@ -1123,7 +1123,7 @@
       dialog.close();
       document.body.classList.add('is-cover');
       document.documentElement.classList.remove('consult-skip-cover');
-      if (location.hash === '#brief') history.replaceState(null, '', location.pathname + location.search);
+      if (location.hash === '#brief') window.history.replaceState(null, '', location.pathname + location.search);
       busy = false; stopSweep();
       const start = document.querySelector('[data-consult-start]');
       if (start) start.focus({ preventScroll: true });
