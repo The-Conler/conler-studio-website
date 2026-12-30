@@ -1,5 +1,4 @@
 /* Details: Framer logo card ticker (6ff0e5e2ddc942219ba7e31a98b78a3c) */
-@property --tk-mask-end { syntax: "<number>"; inherits: false; initial-value: 0.4; }
 
 :where([data-logo-card-ticker]) {
   --site-font-display: "Outfit", "Inter", sans-serif;
@@ -105,28 +104,63 @@
 .tk-card:focus-visible { outline: none; }
 .tk-card:focus-visible::after { border: 2px solid var(--site-color-accent); }
 
-/* Spring of 0.4s with bounce 0.2, sampled */
-.tk-image {
+/* Spring of 0.6s with bounce 0.2, sampled */
+.tk-card {
   --tk-spring: linear(0, .0234, .0803, .1589, .2493, .3442, .4381, .5274, .6097, .6836, .7486, .8046, .8519, .8912, .9232, .9488, .9688, .9841, .9955, 1.0036, 1.0091, 1.0125, 1.0144, 1.0151, 1.015, 1.0142, 1.0131, 1.0118, 1.0104, 1.0089, 1.0074, 1.006, 1.0048, 1.0037, 1.0028, 1.002, 1.0014, 1.0009, 1.0005, 1.0002, 1);
+  background: #3b2619;
+}
+.tk-image,
+.tk-fluted {
   position: absolute;
   inset: 0;
   z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  filter: contrast(1) saturate(1);
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / var(--tk-mask-end)) 100%);
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / var(--tk-mask-end)) 100%);
   pointer-events: none;
-  transition: opacity .4s var(--tk-spring), filter .4s var(--tk-spring), --tk-mask-end .4s var(--tk-spring);
 }
-.tk-card:focus-visible .tk-image { opacity: 1; filter: contrast(1.1) saturate(1.1); --tk-mask-end: 0.6; }
-@media (hover: hover) {
-  .tk-card:hover .tk-image { opacity: 1; filter: contrast(1.1) saturate(1.1); --tk-mask-end: 0.6; }
+/* Static shading keeps the white logo readable over the clear photo. */
+.tk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgb(18 10 5 / 0.16) 0%, rgb(18 10 5 / 0.42) 40%, rgb(18 10 5 / 0.44) 60%, rgb(18 10 5 / 0.28) 78%, rgb(18 10 5 / 0.58) 100%);
+  pointer-events: none;
+}
+/* Pre-rendered refraction avoids running blur or displacement filters while the row drifts. */
+.tk-fluted {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .6s var(--tk-spring), transform .6s var(--tk-spring);
+}
+.tk-image {
+  transform: scale(1.04);
+  transition: transform .6s var(--tk-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tk-card:hover .tk-fluted,
+  .tk-card:focus-visible .tk-fluted {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  .tk-card:hover .tk-image,
+  .tk-card:focus-visible .tk-image {
+    transform: scale(1);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .tk-card:focus-visible .tk-fluted { opacity: 1; transform: none; }
+  .tk-card:focus-visible .tk-image { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-image, .tk-fluted { transition: none; }
 }
 
 .tk-logo {
+  text-shadow: 0 1px 12px rgb(20 10 4 / 0.45);
   position: relative;
   z-index: 2;
   display: flex;
@@ -147,6 +181,7 @@
 .tk-mark-e { font: italic 700 36px/1 var(--site-font-body); letter-spacing: -0.07em; }
 
 .tk-more {
+  text-shadow: 0 1px 8px rgb(20 10 4 / 0.55);
   position: absolute;
   z-index: 2;
   bottom: 30px;
@@ -159,7 +194,7 @@
   font: 400 18px/1.2 var(--site-font-body);
   letter-spacing: -0.01em;
 }
-.tk-more svg { width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.tk-more svg { flex: none; width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 @media (max-width: 809.98px) {
   .tk-title { font-size: 32px; }
@@ -169,10 +204,6 @@
   .tk-logo { height: 40px; zoom: 0.75; }
   .tk-more { bottom: 20px; gap: 4px; font-size: 16px; }
   .tk-more svg { width: 14px; height: 14px; }
-  .tk-card:focus-visible .tk-image { filter: none; --tk-mask-end: 0.4; }
-}
-@media (max-width: 809.98px) and (hover: hover) {
-  .tk-card:hover .tk-image { filter: none; --tk-mask-end: 0.4; }
 }
 /* Fit the resource between the existing Conler heading and thin divider rules. */
 .logos.tk-root {
