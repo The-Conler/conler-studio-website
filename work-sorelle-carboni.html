@@ -28,15 +28,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css?v=73" />
   <link rel="stylesheet" href="css/navigation-01.css?v=74" />
-  <link rel="stylesheet" href="css/liquid-glass-buttons.css?v=74" />
+  <link rel="stylesheet" href="css/account-menu.css?v=75" />
+  <link rel="stylesheet" href="css/faq-modal.css?v=1" />
+  <link rel="stylesheet" href="css/recover-modal.css?v=1" />
   <link rel="stylesheet" href="css/contact-modal.css?v=2" />
   <link rel="stylesheet" href="css/social-rail.css?v=1" />
 </head>
 <body class="case-page case-page--sorelle">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="navigation-01-header" data-site-header>
-    <div class="header-shell" data-site-header>
+  <header class="navigation-01-header">
+    <div class="header-shell">
       <div class="header-bar" aria-hidden="true"></div>
       <div class="header-content">
         <a class="logo" href="index.html" aria-label="Conler — home"><span>Conler</span></a>
@@ -106,21 +108,12 @@
 
 
         <div class="nav-actions">
-          <a class="solid-button nav-cta" href="login.html" data-login-open>Login</a>
-          <button
-            class="avatar-button glass-button"
-            type="button"
-            aria-label="Account"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="account-menu"
-            data-dropdown-toggle
-            data-glass
-            data-glass-id="account-button"
-          >
-            <span class="avatar" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M19.5 20.5a7.5 7.5 0 0 0-15 0"></path></svg></span>
+          <a class="account-login nav-cta" href="login.html" data-login-open>Login</a>
+          <button class="account-button" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-menu" data-dropdown-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M19.5 20.5a7.5 7.5 0 0 0-15 0"></path></svg>
           </button>
         </div>
+
         <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="navigation-01" aria-label="Open menu">
           <span class="nav-menu-toggle__icon" aria-hidden="true">
             <span></span>
@@ -128,22 +121,18 @@
           </span>
         </button>
       </div>
-    </div>
-
-    <div class="card dropdown" id="account-menu" role="dialog" aria-label="Account" data-dropdown data-glass data-glass-id="account">
-      <a class="row" href="login.html" data-login-open>
-        <span class="row-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M19.5 20.5a7.5 7.5 0 0 0-15 0"></path></svg><span class="ink menu-text">Login</span></span>
-      </a>
-      <a class="row" href="login.html">
-        <span class="row-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v11H4z"></path><path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5"></path></svg><span class="ink menu-text">Area clienti</span></span>
-      </a>
-      <a class="row" href="consulenze.html">
-        <span class="row-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6.5h14v9H9l-4 3v-12Z"></path></svg><span class="ink menu-text">Consulenze</span></span>
-      </a>
-      <hr class="menu-divider" />
-      <a class="row" href="get-in-touch.html">
-        <span class="row-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h16v11H4z"></path><path d="m4 7 8 6 8-6"></path></svg><span class="ink menu-text">Contatto diretto</span></span>
-      </a>
+      <div class="account-menu" id="account-menu" role="dialog" aria-label="Account" data-dropdown inert aria-hidden="true">
+        <div class="account-menu__bg" aria-hidden="true"></div>
+        <div class="account-menu__viewport">
+          <div class="account-menu__inner">
+            <span class="account-menu__pill" aria-hidden="true"></span>
+            <ul class="account-menu__list">
+              <li><a class="account-menu__item" href="#faq-modal" data-faq-open aria-haspopup="dialog" aria-controls="faq-modal">FAQ</a></li>
+              <li><a class="account-menu__item" href="#recover-modal" data-recover-open aria-haspopup="dialog" aria-controls="recover-modal">Hai dimenticato l'email?</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -317,7 +306,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
   <script src="js/main.js?v=73" defer></script>
   <script src="js/navigation-01.js?v=74" defer></script>
-  <script src="js/liquid-glass-buttons.js?v=74" defer></script>
+  <script src="js/account-menu.js?v=75" defer></script>
+  <script src="js/faq-modal.js?v=1" defer></script>
+  <script src="js/recover-modal.js?v=1" defer></script>
   <script src="js/contact-modal.js?v=2" defer></script>
   <script src="js/social-rail.js?v=1" defer></script>
 </body>

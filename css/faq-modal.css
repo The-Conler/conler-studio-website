@@ -1,0 +1,384 @@
+/* FAQ pop-up — matches the Ando-style Contatto diretto modal. */
+[data-faq-modal] {
+  --site-color-surface: #fff;
+  --site-color-text: #000;
+  --faq-surface: #f3f3f3;
+  --faq-text: #111;
+  --faq-muted: #6b6b6b;
+  --faq-line: #e6e6e6;
+  --faq-focus: #f25500;
+  --wl-primary: rgba(0, 0, 0, .8);
+  position: static;
+  color: var(--wl-primary);
+  font: 400 16px/1.5 "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[data-faq-modal] *, [data-faq-modal] *::before, [data-faq-modal] *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.faq-modal {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0 !important; border: 0; background: transparent; overflow: hidden;
+  color: var(--wl-primary); font-family: inherit;
+}
+.faq-modal::backdrop { background: transparent; }
+[data-faq-modal] .faq-modal__shade {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .38);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity .15s ease-out;
+}
+[data-faq-modal] .faq-modal__center {
+  position: fixed; inset: 0; display: flex; padding: 32px !important; pointer-events: none;
+  opacity: 0; scale: .95; transition: opacity .15s ease-out, scale .15s ease-out;
+}
+[data-faq-modal] .faq-modal__popup {
+  pointer-events: auto; display: flex; flex-direction: column; margin: auto !important;
+  width: 100%; max-width: 1040px; max-height: calc(100dvh - 64px);
+  padding: 32px 32px 0 !important; border-radius: 16px; background: var(--site-color-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .05); outline: none; overflow: hidden;
+}
+.faq-modal[data-shown] .faq-modal__shade { opacity: 1; transition-duration: .2s; }
+.faq-modal[data-shown] .faq-modal__center { opacity: 1; scale: 1; transition-duration: .2s; }
+[data-faq-modal] .faq-modal__head {
+  flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; min-height: 38px;
+}
+[data-faq-modal] .faq-modal__close {
+  justify-self: end; grid-column: 3;
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0 !important; border: 0; cursor: pointer;
+  background: rgba(0, 0, 0, .06); color: rgba(0, 0, 0, .8); border-radius: 9999px;
+  transition: filter .2s, scale 50ms, opacity .15s; outline: 1px solid transparent;
+}
+[data-faq-modal] .faq-modal__close svg { display: block; flex: none; opacity: .7; }
+[data-faq-modal] .faq-modal__close:hover { filter: brightness(.96); }
+[data-faq-modal] .faq-modal__close:active { scale: .97; }
+[data-faq-modal] .faq-modal__close:focus-visible,
+[data-faq-modal] .faq-modal__contact:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+[data-faq-modal] .faq-modal__body {
+  position: relative; flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding-bottom: 32px !important; margin-inline: -8px !important; padding-inline: 8px !important;
+  outline: none;
+}
+[data-faq-modal] .faq-modal__footer { display: flex; justify-content: center; }
+[data-faq-modal] .faq-modal__contact {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 24px !important; border: 0; border-radius: 9999px;
+  background: rgba(0, 0, 0, .06); color: rgba(0, 0, 0, .8);
+  font: 400 14px/1 "Inter", ui-sans-serif, system-ui, sans-serif; text-decoration: none;
+  transition: filter .2s;
+}
+[data-faq-modal] .faq-modal__contact:hover { background: rgba(0, 0, 0, .1); }
+
+/* Accordion — exact source component, adapted to the light modal. */
+.accordion,
+.accordion *,
+.accordion *::before,
+.accordion *::after {
+  box-sizing: border-box;
+}
+
+.accordion {
+  --accordion-surface: var(--faq-surface, #f3f3f3);
+  --accordion-text: var(--faq-text, #111);
+  --accordion-muted: var(--faq-muted, #6b6b6b);
+  --accordion-line: var(--faq-line, #e6e6e6);
+  --accordion-focus: var(--faq-focus, #f25500);
+  --accordion-columns: minmax(0, 2fr) minmax(0, 3fr);
+  --accordion-gap: 8px;
+  --accordion-radius: 12px;
+  --accordion-inline-padding: 24px;
+  --accordion-question-padding: 16px;
+  --accordion-open-question-end: 8px;
+  --accordion-answer-end: 16px;
+  --accordion-motion-duration: 700ms;
+  --accordion-motion-ease: linear(
+    0,
+    0.163 5%,
+    0.387 10%,
+    0.564 15%,
+    0.692 20%,
+    0.783 25%,
+    0.847 30%,
+    0.892 35%,
+    0.924 40%,
+    0.946 45%,
+    0.962 50%,
+    0.973 55%,
+    0.981 60%,
+    0.987 65%,
+    0.991 70%,
+    0.993 75%,
+    0.995 80%,
+    0.997 85%,
+    0.998 90%,
+    0.999 95%,
+    1
+  );
+
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 24px 0;
+  color: var(--accordion-text);
+}
+
+@media (max-width: 1024px) {
+  .accordion {
+    padding: 20px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .accordion {
+    --accordion-inline-padding: 16px;
+    padding: 20px 0;
+  }
+}
+
+.accordion .section-header {
+  display: grid;
+  grid-template-columns: var(--accordion-columns);
+  grid-template-areas: "text title";
+  column-gap: 56px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+  .accordion .section-header {
+    column-gap: 32px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accordion .section-header {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "text";
+    row-gap: 12px;
+    margin-bottom: 20px;
+  }
+}
+
+.accordion .section-header h2 {
+  grid-area: title;
+  max-width: 15em;
+  margin: 0;
+  color: var(--accordion-text);
+  font-size: 56px;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@media (max-width: 1024px) {
+  .accordion .section-header h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accordion .section-header h2 {
+    font-size: 32px;
+  }
+}
+
+.accordion .section-header p {
+  grid-area: text;
+  max-width: 34ch;
+  margin: 0;
+  color: var(--accordion-muted);
+  font-size: 20px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+@media (max-width: 1024px) {
+  .accordion .section-header p {
+    font-size: 19px;
+  }
+}
+
+.accordion .divider {
+  margin: 0 0 32px;
+  border: 0;
+  border-top: 1px solid var(--accordion-line);
+}
+
+@media (max-width: 1024px) {
+  .accordion .divider {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accordion .divider {
+    margin-bottom: 20px;
+  }
+}
+
+.accordion .content {
+  display: grid;
+  grid-template-columns: var(--accordion-columns);
+  column-gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .accordion .content {
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .accordion .content {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+}
+
+.accordion .label {
+  margin: 0;
+  color: var(--accordion-muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.accordion .list {
+  display: grid;
+  gap: var(--accordion-gap);
+}
+
+.accordion .item {
+  position: relative;
+  overflow: hidden;
+  background: var(--accordion-surface);
+  border-radius: var(--accordion-radius);
+}
+
+.accordion .toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.accordion .question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  padding: var(--accordion-question-padding)
+    var(--accordion-inline-padding);
+  color: var(--accordion-text);
+  font-size: 17px;
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+  transition: padding-block-end var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .toggle:focus-visible + .question {
+  outline: 2px solid var(--accordion-focus);
+  outline-offset: -2px;
+}
+
+.accordion .icon {
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .icon-mark {
+  position: absolute;
+  inset: 0;
+}
+
+.accordion .icon-mark::before,
+.accordion .icon-mark::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  content: "";
+  background: currentColor;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.accordion .icon-mark::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordion .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--accordion-motion-duration)
+    var(--accordion-motion-ease);
+}
+
+.accordion .answer-inner {
+  min-height: 0;
+  overflow: visible;
+}
+
+.accordion .answer-inner p {
+  max-width: 58ch;
+  padding: 0 var(--accordion-inline-padding) var(--accordion-answer-end);
+  margin: 0;
+  color: var(--accordion-muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    opacity var(--accordion-motion-duration) var(--accordion-motion-ease),
+    filter var(--accordion-motion-duration) var(--accordion-motion-ease);
+}
+
+.accordion .toggle:checked + .question {
+  padding-block-end: var(--accordion-open-question-end);
+}
+
+.accordion .toggle:checked + .question .icon {
+  transform: rotate(-45deg);
+}
+
+.accordion .toggle:checked ~ .answer {
+  grid-template-rows: 1fr;
+}
+
+.accordion .toggle:checked ~ .answer p {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (hover: hover) {
+  .accordion .item:hover .icon-mark {
+    transform: rotate(90deg);
+    transition: transform var(--accordion-motion-duration)
+      var(--accordion-motion-ease);
+  }
+}
+
+@media (max-width: 767px) {
+  [data-faq-modal] .faq-modal__center {
+    padding: 0 !important; scale: 1; opacity: 1; translate: 0 100%; transition: translate .15s ease-out;
+  }
+  .faq-modal[data-shown] .faq-modal__center { translate: 0 0; transition: translate .2s ease-out; }
+  [data-faq-modal] .faq-modal__popup {
+    margin: auto 0 0 !important; max-width: none; max-height: calc(100dvh - 24px); min-height: 0;
+    padding: 16px 20px 0 !important; border-radius: 16px 16px 0 0;
+  }
+  [data-faq-modal] .faq-modal__body { padding-bottom: 20px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-faq-modal] *, [data-faq-modal] *::before, [data-faq-modal] *::after {
+    transition: none !important; animation: none !important;
+  }
+}
