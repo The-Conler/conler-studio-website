@@ -180,6 +180,31 @@ body:has([data-mosaic-reveal]) {
   overflow-x: clip;
 }
 
+/* Hide only the divider immediately before the mosaic. */
+.logos:has(+ [data-mosaic-reveal]) > .logos__divider:last-child {
+  display: none;
+}
+
+/* Fade the top of the sticky mosaic into the page background, below text and controls. */
+[data-mosaic-reveal] .camera::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(120px, 18vh, 200px);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 84%, transparent) 20%,
+    color-mix(in srgb, var(--bg) 50%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 16%, transparent) 80%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 100%
+  );
+}
+
 /* Contact call to action */
 [data-mosaic-reveal] .camera .headline .line .highlight-text {
   font-family: 'Migra', serif;
