@@ -63,13 +63,14 @@
   <link rel="stylesheet" href="css/account-menu.css?v=75" />
   <link rel="stylesheet" href="css/faq-modal.css?v=3" />
   <link rel="stylesheet" href="css/recover-modal.css?v=1" />
-  <link rel="stylesheet" href="css/mosaic-reveal.css?v=7" />
+  <link rel="stylesheet" href="css/mosaic-reveal.css?v=9" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,700&display=swap" />
   <link rel="stylesheet" href="css/logo-slider.css?v=3" />
   <link rel="stylesheet" href="css/contact-modal.css?v=4" />
   <link rel="stylesheet" href="css/social-rail.css?v=2" />
   <link rel="stylesheet" href="css/selected-work.css?v=1" />
-  <link rel="stylesheet" href="css/intro-statement.css?v=1" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter+Tight:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/intro-statement.css?v=2" />
   <link rel="stylesheet" href="css/i18n.css?v=2" />
   <script>
     /* Language: saved choice, else browser language (it/nl/en), else English. Hides the page until translated to avoid a flash. */
@@ -245,14 +246,14 @@
     <!-- Intro statement. Placeholder copy for the studio to edit. -->
     <section id="intro-statement" aria-labelledby="intro-statement-title">
       <div class="intro-statement__grid">
-        <h2 class="intro-statement__title" id="intro-statement-title" data-i18n="Brands people remember, stories they feel.">
+        <div class="intro-statement__title-wrap"><h2 class="intro-statement__title" id="intro-statement-title" data-i18n="Brands people remember, stories they feel.">
           <span class="line" data-i18n="Brands people">Brands people</span>
-          <span class="line" data-i18n="remember, stories"><span>remember, </span><em class="highlight-text">stories</em></span>
-          <span class="line"><span data-i18n="they feel.">they feel.</span><svg class="intro-statement__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="none" stroke="#fffdfa" stroke-width="2.5"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-size="47">C</text></svg></span>
-        </h2>
+          <span class="line" data-i18n="remember, stories"><span>remember, </span><span class="highlight-text">stories</span></span>
+          <span class="line" data-i18n="they feel."><span>they</span> <span class="intro-statement__end"><span data-i18n="feel.">feel.</span><svg class="intro-statement__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="none" stroke="#fffdfa" stroke-width="2.5"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-size="47">C</text></svg></span></span>
+        </h2></div>
         <div class="intro-statement__aside">
           <p class="intro-statement__text" data-i18n="CONLER is a design studio from Sardinia, specialised in brand identity, web design and visual storytelling.">CONLER is a design studio from Sardinia, specialised in brand identity, web design and visual storytelling.</p>
-          <a class="button-02 intro-statement__cta" href="#selected-work"><span class="inner" data-i18n="View projects">View projects</span><span class="circle" aria-hidden="true"><span>→</span></span></a>
+          <a class="intro-statement__cta" href="#selected-work"><span class="inner" data-i18n="View projects">View projects</span><span class="circle" aria-hidden="true"><svg viewBox="0 0 16 12" fill="none" aria-hidden="true" focusable="false"><path d="M15 6H1M10 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -602,7 +603,7 @@
   <script src="js/faq-modal.js?v=2" defer></script>
   <script src="js/question-icons.js?v=1" defer></script>
   <script src="js/recover-modal.js?v=2" defer></script>
-  <script src="js/mosaic-reveal.js?v=7" defer></script>
+  <script src="js/mosaic-reveal.js?v=8" defer></script>
   <script src="js/logo-slider.js?v=1" defer></script>
   <script src="js/contact-modal.js?v=4" defer></script>
   <script src="js/social-rail.js?v=1" defer></script>

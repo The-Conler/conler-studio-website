@@ -265,22 +265,62 @@ const revealHeadingOnScroll = (heading, renderTranslation = null) => {
 
     lines.forEach((line, index) => {
       const nodes = content[index].map((part) => {
-        if (part.startsWith("*")) {
-          const em = document.createElement("em");
-          em.className = "highlight-text";
-          em.textContent = part.slice(1).replace(/\*$/, "");
-          return em;
-        }
-        return document.createTextNode(part);
+        return document.createTextNode(part.split("*").join(""));
       });
-      if (index === lines.length - 1 && mark) nodes.push(mark);
+      if (index === lines.length - 1 && mark) {
+        const text = nodes.map((node) => node.textContent).join("");
+        const cut = text.lastIndexOf(" ") + 1;
+        const end = document.createElement("span");
+        end.className = "intro-statement__end";
+        end.append(document.createTextNode(text.slice(cut)), mark);
+        nodes.splice(0, nodes.length, document.createTextNode(text.slice(0, cut)), end);
+      }
       line.setAttribute("data-no-i18n", "");
       line.replaceChildren(...nodes);
     });
     heading.dataset.renderedLang = lang;
   };
 
-  revealHeadingOnScroll(heading, render);
+  render();
+  document.addEventListener("conler:langchange", render);
+
+  // Match the reference entrance: staggered lines rise and fade, followed
+  // by the description and logo. The logo rotates continuously.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const aside = document.querySelector("#intro-statement .intro-statement__aside");
+  if (reduced.matches || !window.gsap || !window.ScrollTrigger) return;
+
+  let started = false;
+  const tl = gsap.timeline({ paused: true });
+  tl.from(lines, {
+    opacity: 0,
+    yPercent: 100,
+    duration: 0.75,
+    ease: "power1",
+    stagger: { amount: 0.5 },
+    clearProps: "transform,opacity",
+  }, 0);
+  tl.from(aside, { y: 32, opacity: 0, duration: 0.4, ease: "sine.out", clearProps: "transform,opacity" }, 0.3);
+  tl.from(mark, { opacity: 0, duration: 0.4, ease: "sine.out", clearProps: "opacity" }, 1);
+
+  const trigger = ScrollTrigger.create({
+    trigger: heading,
+    start: "top 60%",
+    once: true,
+    onEnter: () => { started = true; tl.play(); },
+  });
+  // Content below the first viewport remains hidden only until it is reached.
+  aside.addEventListener("focusin", () => {
+    started = true;
+    tl.progress(1);
+  });
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) {
+      trigger.kill();
+      tl.progress(1);
+      started = true;
+    }
+  });
 })();
 
 (() => {

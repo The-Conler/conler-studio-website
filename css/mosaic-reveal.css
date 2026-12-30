@@ -1,6 +1,5 @@
-/* Shared by the mosaic headline, the logo slider heading and the intro statement. */
+/* Shared by the mosaic headline and the logo slider heading. */
 [data-mosaic-reveal],
-#intro-statement,
 .logos .tk-head .logos__caption {
   --mosaic-headline-color: #fffdfa;
   --mosaic-sweep-blur: 3px;
@@ -149,8 +148,7 @@
 }
 
 [data-mosaic-reveal] .camera .headline .line,
-.logos .tk-head .logos__caption .line,
-#intro-statement .intro-statement__title .line {
+.logos .tk-head .logos__caption .line {
   display: block;
   width: fit-content;
   margin-inline: auto;
@@ -217,8 +215,7 @@ body:has([data-mosaic-reveal]) {
 
 /* Contact call to action */
 [data-mosaic-reveal] .camera .headline .line .highlight-text,
-.logos .tk-head .logos__caption .line .highlight-text,
-#intro-statement .intro-statement__title .line .highlight-text {
+.logos .tk-head .logos__caption .line .highlight-text {
   font-family: 'Migra', serif;
   font-style: italic;
   color: inherit;
@@ -226,8 +223,7 @@ body:has([data-mosaic-reveal]) {
   background: transparent;
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta.button-02,
-#intro-statement .intro-statement__cta.button-02 {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 {
   --mosaic-cta-background: rgba(222, 222, 222, 0.66);
   --mosaic-cta-border: rgba(245, 245, 245, 0.35);
   --mosaic-cta-blur: blur(10px);
@@ -253,9 +249,7 @@ body:has([data-mosaic-reveal]) {
 }
 
 [data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner,
-[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle,
-#intro-statement .intro-statement__cta.button-02 .inner,
-#intro-statement .intro-statement__cta.button-02 .circle {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,16 +265,14 @@ body:has([data-mosaic-reveal]) {
     scale 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner,
-#intro-statement .intro-statement__cta.button-02 .inner {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner {
   position: relative;
   z-index: 1;
   width: 100%;
   padding-inline: 60px;
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle,
-#intro-statement .intro-statement__cta.button-02 .circle {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle {
   position: absolute;
   right: 0;
   width: 48px;
@@ -288,8 +280,7 @@ body:has([data-mosaic-reveal]) {
   transform-origin: left center;
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span,
-#intro-statement .intro-statement__cta.button-02 .circle span {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span {
   display: grid;
   place-items: center;
   width: 100%;
@@ -300,43 +291,34 @@ body:has([data-mosaic-reveal]) {
 }
 
 [data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .inner,
-[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .inner,
-#intro-statement .intro-statement__cta.button-02:hover .inner,
-#intro-statement .intro-statement__cta.button-02:focus-visible .inner {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .inner {
   width: calc(100% - 52px);
 }
 
 [data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .circle,
-[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle,
-#intro-statement .intro-statement__cta.button-02:hover .circle,
-#intro-statement .intro-statement__cta.button-02:focus-visible .circle {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle {
   scale: 1;
 }
 
 [data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .circle span,
-[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle span,
-#intro-statement .intro-statement__cta.button-02:hover .circle span,
-#intro-statement .intro-statement__cta.button-02:focus-visible .circle span {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle span {
   transform: translateX(0);
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible,
-#intro-statement .intro-statement__cta.button-02:focus-visible {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible {
   outline: 2px solid #fffdfa;
   outline-offset: 4px;
   border-radius: 999px;
 }
 
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .camera .mosaic-cta.button-02,
-  #intro-statement .intro-statement__cta.button-02 {
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 {
     margin-top: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-mosaic-reveal] .camera .mosaic-cta.button-02,
-  #intro-statement .intro-statement__cta.button-02 {
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 {
     --mosaic-cta-background: #fff !important;
     --mosaic-cta-border: #fff !important;
     --mosaic-cta-blur: none !important;
@@ -346,10 +328,7 @@ body:has([data-mosaic-reveal]) {
 
   [data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner,
   [data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle,
-  [data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span,
-  #intro-statement .intro-statement__cta.button-02 .inner,
-  #intro-statement .intro-statement__cta.button-02 .circle,
-  #intro-statement .intro-statement__cta.button-02 .circle span {
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span {
     transition: none;
   }
 }
