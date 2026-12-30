@@ -101,6 +101,7 @@
       return (lang === 'nl' ? 'Idee 0' : 'Idea 0') + m[1] + (m[2] !== undefined ? ': ' + m[2] : '');
     }
     if ((m = /^Filter:\s*(.+)$/.exec(s))) return tr('Filter:') + ' ' + list(m[1]);
+    if ((m = /^Play video: (.+)$/.exec(s))) return tr('Play video') + ': ' + tr(m[1]);
     if ((m = /^Step (\d+)$/.exec(s))) return tr('Step') + ' ' + m[1];
     if ((m = /^(\d+) soci$/.exec(s))) return m[1] + ' ' + tr('soci');
     if ((m = /^(\d+) selezionati$/.exec(s))) return m[1] + ' ' + tr('selezionati');
@@ -279,7 +280,7 @@
       for (var i = 0; i < muts.length; i++) {
         var m = muts[i];
         if (m.type === 'childList') {
-          for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+          for (var j = 0; j < m.addedNodes.length; j++) { walk(m.addedNodes[j]); translateSplitTitles(m.addedNodes[j]); }
         } else if (m.type === 'characterData') {
           translateTextNode(m.target);
         } else if (m.type === 'attributes') {
@@ -290,12 +291,67 @@
     observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
+
+  /* Keep the one-line mosaic headline on one line in longer languages by
+     shrinking its font size just enough to fit its container. */
+  function fitMosaicHeadline() {
+    var h = document.querySelector('[data-mosaic-reveal] .camera .headline');
+    if (!h) return;
+    var line = h.querySelector('.line');
+    if (!line) return;
+    h.style.fontSize = '';
+    var avail = h.clientWidth;
+    var need = line.getBoundingClientRect().width;
+    if (avail > 0 && need > avail) {
+      var base = parseFloat(getComputedStyle(h).fontSize);
+      h.style.fontSize = (Math.floor(base * avail / need * 0.985 * 100) / 100) + 'px';
+    }
+  }
+  var fitTimer = null;
+  function scheduleFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitMosaicHeadline, 60); }
+
+
+  /* Titles split into one <span> per word (contact + recovery modals) are
+     translated as a whole, using the element's aria-label as the source. */
+  var splitOrig = new WeakMap(); // el -> { src, out }
+  function translateSplitTitle(el) {
+    if (!el || el.nodeType !== 1 || !el.matches || !el.matches('.wl-title[aria-label], .rc-title[aria-label]')) return;
+    var spans = el.children;
+    if (!spans.length) return;
+    for (var i = 0; i < spans.length; i++) if (spans[i].nodeName !== 'SPAN') return;
+    var label = el.getAttribute('aria-label') || '';
+    var arec = (attrOrig.get(el) || {})['aria-label'];
+    var src = arec && label === arec.out ? arec.src : label;
+    var rec = splitOrig.get(el);
+    if (rec && norm(el.textContent) === norm(rec.out)) src = rec.src;
+    var out = translateString(src);
+    splitOrig.set(el, { src: src, out: out });
+    if (norm(el.textContent) === norm(out)) return;
+    var words = out.split(' ');
+    while (el.firstChild) el.removeChild(el.firstChild);
+    words.forEach(function (w, k) {
+      var sp = document.createElement('span');
+      sp.setAttribute('aria-hidden', 'true');
+      sp.textContent = w + (k < words.length - 1 ? ' ' : '');
+      el.appendChild(sp);
+    });
+  }
+  function translateSplitTitles(root) {
+    if (!root || root.nodeType !== 1) return;
+    translateSplitTitle(root);
+    if (root.closest) { var up = root.closest('.wl-title[aria-label], .rc-title[aria-label]'); if (up) translateSplitTitle(up); }
+    root.querySelectorAll('.wl-title[aria-label], .rc-title[aria-label]').forEach(translateSplitTitle);
+  }
+
   function applyAll() {
     document.documentElement.lang = lang;
     document.documentElement.setAttribute('data-lang', lang);
     translateHead();
     if (document.body) walk(document.body);
+    if (document.body) translateSplitTitles(document.body);
     updateSwitchers();
+    fitMosaicHeadline();
+    scheduleFit();
   }
 
   /* ---------- Hooks for non-DOM strings ---------- */
@@ -519,6 +575,9 @@
   applyAll();
   observe();
   document.documentElement.classList.remove('i18n-pending');
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('load', scheduleFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
 
   // Keep other tabs in sync.
   window.addEventListener('storage', function (e) {

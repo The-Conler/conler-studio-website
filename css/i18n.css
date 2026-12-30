@@ -172,3 +172,6 @@
     transition: none;
   }
 }
+
+/* The hidden consulenze builder sits behind the cover; longer translated button labels must not widen the page. */
+.consult-page.is-cover:not(.is-entering-brief) .consult-flow { overflow: clip; }

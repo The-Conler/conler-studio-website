@@ -437,7 +437,7 @@ window.CONLER_I18N_DICT = {
 },
 "let's chat —": {
 "it": "parliamone —",
-"nl": "even bijpraten —",
+"nl": "bijpraten —",
 "en": "let's chat —"
 },
 "coffee's": {
@@ -446,7 +446,7 @@ window.CONLER_I18N_DICT = {
 "en": "coffee's"
 },
 "on us.": {
-"it": "lo offriamo noi.",
+"it": "è offerto.",
 "nl": "is van ons.",
 "en": "on us."
 },
@@ -5839,5 +5839,180 @@ window.CONLER_I18N_DICT = {
 "it": "Video (contenuti)",
 "nl": "Video (content)",
 "en": "Video (content)"
+},
+"Our videos": {
+"it": "I nostri video",
+"nl": "Onze video's",
+"en": "Our videos"
+},
+"Our videos — Conler": {
+"it": "I nostri video — Conler",
+"nl": "Onze video's — Conler",
+"en": "Our videos — Conler"
+},
+"Brand films, behind-the-scenes and event videos — Conler": {
+"it": "Brand film, dietro le quinte e video di eventi — Conler",
+"nl": "Brandfilms, behind-the-scenes en evenementvideo's — Conler",
+"en": "Brand films, behind-the-scenes and event videos — Conler"
+},
+"Brand films, behind-the-scenes and event videos.": {
+"it": "Brand film, dietro le quinte e video di eventi.",
+"nl": "Brandfilms, behind-the-scenes en evenementvideo's.",
+"en": "Brand films, behind-the-scenes and event videos."
+},
+"Brand film": {
+"it": "Brand film",
+"nl": "Brandfilm",
+"en": "Brand film"
+},
+"Behind the scenes": {
+"it": "Dietro le quinte",
+"nl": "Behind the scenes",
+"en": "Behind the scenes"
+},
+"Event video": {
+"it": "Video evento",
+"nl": "Evenementvideo",
+"en": "Event video"
+},
+"On the open road": {
+"it": "Sulla strada",
+"nl": "Onderweg",
+"en": "On the open road"
+},
+"A cinematic story about being on the move.": {
+"it": "Un racconto cinematografico sul viaggio.",
+"nl": "Een filmisch verhaal over onderweg zijn.",
+"en": "A cinematic story about being on the move."
+},
+"Through the camera": {
+"it": "Attraverso la camera",
+"nl": "Door de camera",
+"en": "Through the camera"
+},
+"A look at the moments before and during a shoot.": {
+"it": "Uno sguardo ai momenti prima e durante uno shooting.",
+"nl": "Een blik op de momenten voor en tijdens een shoot.",
+"en": "A look at the moments before and during a shoot."
+},
+"In the middle of the crowd": {
+"it": "In mezzo alla folla",
+"nl": "Midden in de menigte",
+"en": "In the middle of the crowd"
+},
+"Live music and atmosphere from an event.": {
+"it": "Musica dal vivo e atmosfera di un evento.",
+"nl": "Livemuziek en sfeer van een evenement.",
+"en": "Live music and atmosphere from an event."
+},
+"Slow mornings": {
+"it": "Mattine lente",
+"nl": "Rustige ochtenden",
+"en": "Slow mornings"
+},
+"A quiet visual story about everyday rituals.": {
+"it": "Un racconto visivo quieto sui riti di ogni giorno.",
+"nl": "Een stil visueel verhaal over dagelijkse rituelen.",
+"en": "A quiet visual story about everyday rituals."
+},
+"Into the cold": {
+"it": "Nel freddo",
+"nl": "De kou in",
+"en": "Into the cold"
+},
+"Outdoor landscapes and the details of a journey.": {
+"it": "Paesaggi all'aperto e i dettagli di un viaggio.",
+"nl": "Landschappen buiten en de details van een reis.",
+"en": "Outdoor landscapes and the details of a journey."
+},
+"Made by hand": {
+"it": "Fatto a mano",
+"nl": "Met de hand gemaakt",
+"en": "Made by hand"
+},
+"The process and care behind handmade work.": {
+"it": "Il processo e la cura dietro il lavoro fatto a mano.",
+"nl": "Het proces en de zorg achter handgemaakt werk.",
+"en": "The process and care behind handmade work."
+},
+"Together for the music": {
+"it": "Insieme per la musica",
+"nl": "Samen voor de muziek",
+"en": "Together for the music"
+},
+"People gathering to enjoy a live performance.": {
+"it": "Persone riunite per godersi un'esibizione dal vivo.",
+"nl": "Mensen die samenkomen om van een liveoptreden te genieten.",
+"en": "People gathering to enjoy a live performance."
+},
+"A day in the kitchen": {
+"it": "Una giornata in cucina",
+"nl": "Een dag in de keuken",
+"en": "A day in the kitchen"
+},
+"Capturing the working rhythm of a busy place.": {
+"it": "Il ritmo di lavoro di un luogo sempre in movimento.",
+"nl": "Het werkritme van een drukke plek vastgelegd.",
+"en": "Capturing the working rhythm of a busy place."
+},
+"The art of the café": {
+"it": "L'arte del caffè",
+"nl": "De kunst van het café",
+"en": "The art of the café"
+},
+"Small gestures that give a place its character.": {
+"it": "Piccoli gesti che danno carattere a un luogo.",
+"nl": "Kleine gebaren die een plek haar karakter geven.",
+"en": "Small gestures that give a place its character."
+},
+"Close video": {
+"it": "Chiudi video",
+"nl": "Video sluiten",
+"en": "Close video"
+},
+"Close": {
+"it": "Chiudi",
+"nl": "Sluiten",
+"en": "Close"
+},
+"Pause": {
+"it": "Pausa",
+"nl": "Pauze",
+"en": "Pause"
+},
+"Play": {
+"it": "Riproduci",
+"nl": "Afspelen",
+"en": "Play"
+},
+"Play video": {
+"it": "Riproduci video",
+"nl": "Video afspelen",
+"en": "Play video"
+},
+"Pause video": {
+"it": "Metti in pausa il video",
+"nl": "Video pauzeren",
+"en": "Pause video"
+},
+"Industry": {
+"it": "Settore",
+"nl": "Branche",
+"en": "Industry"
+},
+"Hospitality": {
+"it": "Ospitalità",
+"nl": "Horeca & hospitality",
+"en": "Hospitality"
+},
+"Retail": {
+"it": "Retail",
+"nl": "Retail",
+"en": "Retail"
+},
+"Clear": {
+"it": "Cancella",
+"nl": "Wissen",
+"en": "Clear"
 }
 };
