@@ -1,0 +1,473 @@
+/* Contatto diretto — step-by-step contact modal.
+   Adapted from the Details inspiration "Ando" (5886cb599f784eba9a4e479215867c15):
+   same dialog shell (header arrows + close, centered step, bottom progress marks),
+   spring-based step transitions, validation rings and success screen.
+   The modal markup is injected here, so each page only loads this file and css/contact-modal.css. */
+(function () {
+  'use strict';
+  if (window.__conlerContactModal) return;
+  window.__conlerContactModal = true;
+
+  const MAIL = 'conlerstudio@gmail.com';
+  const WHATSAPP = 'https://wa.me/393501818209';
+
+  const MARKUP = `
+<div data-contact-modal>
+  <dialog class="wl-modal" data-wl-dialog aria-labelledby="cm-title">
+    <div class="wl-shade" data-wl-shade></div>
+    <canvas class="wl-sweep" data-wl-sweep aria-hidden="true"></canvas>
+    <div class="wl-center" data-wl-center>
+      <div class="wl-popup" data-wl-popup tabindex="-1">
+        <div class="wl-head">
+          <div class="wl-arrows">
+            <button type="button" class="wl-btn wl-icon" data-wl-back aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 9 12l5.5 6"/></svg></button>
+            <button type="button" class="wl-btn wl-icon" data-wl-forward aria-label="Avanti"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6 15 12l-5.5 6"/></svg></button>
+          </div>
+          <div class="wl-as" data-wl-as hidden><small>Ci scrivi come</small><b data-wl-email></b></div>
+          <button type="button" class="wl-btn wl-icon wl-close" data-wl-close aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+        </div>
+        <div class="wl-body" data-wl-body></div>
+        <ol class="wl-foot" data-wl-foot aria-label="Avanzamento"></ol>
+      </div>
+    </div>
+  </dialog>
+</div>`;
+
+  function initContactModal(root) {
+    const $ = (s, el = root) => el.querySelector(s);
+    const dialog = $('[data-wl-dialog]'), popup = $('[data-wl-popup]'), body = $('[data-wl-body]'), foot = $('[data-wl-foot]');
+    const back = $('[data-wl-back]'), forward = $('[data-wl-forward]'), asBox = $('[data-wl-as]'), asName = $('[data-wl-email]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const ac = new AbortController(), on = (t, e, f, o) => t.addEventListener(e, f, { signal: ac.signal, ...(o || {}) });
+    const timers = new Set(), later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
+    const delay = 350;
+
+    const required = msg => v => v.trim() ? null : msg;
+    const steps = [
+      { id: 'nome', kind: 'text', group: 0, title: 'Ciao! Come ti chiami?', placeholder: 'Il tuo nome', autocomplete: 'given-name', validate: required('Scrivi il tuo nome per continuare.') },
+      { id: 'cognome', kind: 'text', group: 0, title: 'E il tuo cognome?', placeholder: 'Il tuo cognome', autocomplete: 'family-name', validate: required('Ci serve anche il cognome.') },
+      { id: 'azienda', kind: 'text', group: 0, optional: true, title: 'Per quale azienda o progetto?', placeholder: 'Nome azienda (facoltativo)', autocomplete: 'organization', hint: 'Facoltativo: puoi anche saltare questo passaggio.', validate: () => null },
+      { id: 'telefono', kind: 'text', group: 1, type: 'tel', title: 'A che numero ti richiamiamo?', placeholder: '+39 333 123 4567', autocomplete: 'tel', validate: v => {
+          const t = v.trim(), digits = t.replace(/\D/g, '');
+          if (!t) return 'Lasciaci un numero di telefono.';
+          return /^[+0-9().\s/-]+$/.test(t) && digits.length >= 6 && digits.length <= 15 ? null : 'Questo numero non sembra completo.';
+        } },
+      { id: 'email', kind: 'text', group: 1, type: 'email', title: 'E la tua email?', placeholder: 'tu@email.it', autocomplete: 'email', validate: v => {
+          if (!v.trim()) return 'Scrivi la tua email per continuare.';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? null : 'Questo indirizzo non sembra completo.';
+        } },
+      { id: 'done', kind: 'done', group: 2, title: 'Grazie! Ti ricontattiamo presto.' }
+    ];
+    const LAST = steps.length - 1, DONE = LAST;
+    const GROUPS = ['Dati', 'Contatti', 'Fatto'];
+
+    let index = 0, reached = 0, answers = {}, busy = false, screen = null, suggestionSeen = '', closing = 0, sent = false;
+    const save = () => {};
+
+
+  /* motion: springs become linear() easings */
+  function spring(stiffness, damping) {
+    let x = 0, v = 0, t = 0, still = 0; const pts = [0], dt = 1 / 600;
+    while (still < 30 && t < 3) {
+      for (let i = 0; i < 10; i++) { v += (-stiffness * (x - 1) - damping * v) * dt; x += v * dt; t += dt; }
+      pts.push(+x.toFixed(4));
+      still = Math.abs(x - 1) < .002 && Math.abs(v) < .03 ? still + 1 : 0;
+    }
+    pts.push(1);
+    const easing = `linear(${pts.join(',')})`;
+    return { duration: t * 1000, easing: CSS.supports('animation-timing-function', easing) ? easing : 'ease-out' };
+  }
+  const SPRING = spring(150, 19), SETTLE = spring(150, 25), LAYOUT = spring(260, 30), PRESS = spring(210, 22);
+  let easeSpring = 'linear(0,-.021 7%,-.036 13%,-.042 20%,-.031 27%,.02 33%,.13 39%,.3 45%,.51 51%,.71 57%,.86 63%,.96 69%,1.021 74%,1.042 79%,1.034 85%,1.015 92%,1)';
+  if (!CSS.supports('animation-timing-function', easeSpring)) easeSpring = 'ease-out';
+  root.style.setProperty('--wl-layout-time', LAYOUT.duration + 'ms');
+  root.style.setProperty('--wl-layout-ease', LAYOUT.easing);
+  const anim = (el, frames, o) => reduced.matches ? null : el.animate(frames, { fill: 'backwards', ...o });
+  function enter(el, { wait = 0, y = 16, blur = 8, move = SPRING } = {}) {
+    const d = wait * 1000, soft = { duration: 1000, easing: easeSpring, delay: d };
+    anim(el, { translate: [`0 ${y}px`, '0 0'] }, { ...move, delay: d });
+    anim(el, { opacity: [0, 1] }, soft);
+    anim(el, { filter: [`blur(${blur}px)`, 'blur(0px)'] }, soft);
+  }
+  function leave(el) {
+    el.style.pointerEvents = 'none'; el.inert = true;
+    if (reduced.matches) return el.remove();
+    anim(el, { translate: ['0 0', '0 -16px'] }, { ...spring(260, 30), fill: 'forwards' });
+    anim(el, { opacity: [1, 0] }, { duration: 200, easing: 'ease-out', fill: 'forwards' });
+    anim(el, { filter: ['blur(0px)', 'blur(8px)'] }, { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    later(() => el.remove(), 320);
+  }
+
+  const make = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const seek = (i) => (i < 0 || i > LAST ? null : i);
+  const valid = s => {
+    const v = answers[s.id];
+    if (typeof v !== 'string') return !!s.optional;
+    if (s.optional) return !s.validate || !s.validate(v);
+    return v.trim() !== '' && (!s.validate || !s.validate(v));
+  };
+  const arrow = '<button type="submit" class="wl-btn wl-arrow" data-wl-submit aria-label="Continua"><span><svg class="wl-arrow-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5.75 20.25 12 14 18.25M19.5 12H3.75"/></svg><i class="wl-spin"></i></span></button>';
+  const title = s => `<h3 class="wl-title" id="cm-title" aria-label="${esc(s.title)}">${s.title.split(' ').map((w, i, a) => `<span aria-hidden="true">${esc(w)}${i < a.length - 1 ? ' ' : ''}</span>`).join('')}</h3>`;
+
+  function render() {
+    const s = steps[index];
+    if (screen) leave(screen);
+    let el;
+    if (s.kind === 'done') {
+      const first = esc((answers.nome || '').trim());
+      el = make(`<div class="wl-screen wl-done">
+        <div data-wl-in><svg class="wl-check" width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M8.35 12.46 11.16 15.25 15.85 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/></svg></div>
+        <div data-wl-in><h3 class="wl-title" id="cm-title">${esc(s.title)}</h3></div>
+        <div data-wl-in>
+          <p class="wl-first" style="margin-inline:auto!important">${first ? first + ', abbiamo' : 'Abbiamo'} preparato la tua email: se si è aperta la tua app di posta, inviala da lì per completare la richiesta.</p>
+          <p style="margin-inline:auto!important">Preferisci scriverci subito? Scegli come raggiungerci.</p>
+        </div>
+        <div class="wl-alt" data-wl-in>
+          <a class="wl-btn wl-btn--primary" href="${WHATSAPP}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+          <a class="wl-btn" href="mailto:${MAIL}">${MAIL}</a>
+        </div>
+        <div data-wl-in><button type="button" class="wl-btn wl-close-link" data-wl-next>Chiudi</button></div>
+      </div>`);
+    } else {
+      el = make(`<form novalidate class="wl-screen"><div class="wl-form">${title(s)}<div>
+        <div class="wl-row" data-wl-row><div class="wl-grow" data-wl-in><label class="wl-ring"><input data-wl-input type="${s.type || 'text'}" name="${s.id}" autocomplete="${s.autocomplete}" aria-label="${esc(s.title)}" placeholder="${esc(s.placeholder)}" value="${esc(answers[s.id] || '')}"></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>
+        <div data-wl-note aria-live="polite">${s.hint ? `<p class="wl-note">${esc(s.hint)}</p>` : ''}</div>
+        ${s.optional ? '<button type="button" class="wl-btn wl-skip" data-wl-skip>Salta</button>' : ''}
+      </div></div></form>`);
+    }
+    body.append(el); screen = el;
+    wire(el, s);
+    el.querySelectorAll('.wl-title span').forEach((w, i) => enter(w, { wait: i * .025, blur: 4 }));
+    const blocks = el.querySelectorAll('[data-wl-in]');
+    if (s.kind === 'done') {
+      blocks.forEach((b, i) => enter(b, { wait: i * .1, blur: i === 1 || i === 2 ? 10 : 8 }));
+      const c = el.querySelector('circle'), p = el.querySelector('path');
+      anim(c, { scale: [.6, 1] }, { duration: 250, delay: 100, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      anim(c, { opacity: [0, 1] }, { duration: 200, delay: 100, easing: 'ease-out' });
+      anim(p, { strokeDashoffset: [1, 0] }, { duration: 400, delay: 400, easing: 'ease-out' });
+      anim(p, { opacity: [0, 1] }, { duration: 120, delay: 400 });
+    } else blocks.forEach(b => enter(b, { wait: .1, move: SETTLE }));
+    chrome();
+    if (dialog.open) focusStep();
+  }
+
+  function focusStep() {
+    const f = screen && screen.querySelector('[data-wl-input]');
+    (f || popup).focus({ preventScroll: true });
+  }
+
+  function wire(el, s) {
+    const q = x => el.querySelector(x);
+    if (s.kind === 'done') { q('[data-wl-next]').onclick = () => close(); return; }
+    const row = q('[data-wl-row]'), ring = q('.wl-ring'), note = q('[data-wl-note]'), send = q('[data-wl-send]');
+    const hintHTML = s.hint ? `<p class="wl-note">${esc(s.hint)}</p>` : '';
+    const sync = (animate = true) => {
+      const ok = valid(s), had = row.hasAttribute('data-ready');
+      row.toggleAttribute('data-ready', ok);
+      ring.toggleAttribute('data-valid', ok && !(s.optional && !(answers[s.id] || '').trim()));
+      if (ok && !had) {
+        send.innerHTML = arrow;
+        const b = send.firstChild;
+        if (animate) {
+          anim(b, { translate: ['16px 0', '0 0'], scale: [.9, 1] }, { ...PRESS, delay: 50 });
+          anim(b, { opacity: [0, 1] }, { duration: 200, delay: 50, easing: 'ease-out' });
+          anim(b, { filter: ['blur(8px)', 'blur(0px)'] }, { duration: 250, delay: 50, easing: 'ease-out' });
+        }
+      } else if (!ok && had) {
+        const b = send.firstChild;
+        if (b) {
+          b.disabled = true;
+          const a = anim(b, { opacity: [1, 0], translate: ['0 0', '16px 0'], filter: ['blur(0px)', 'blur(8px)'] }, { duration: 200, easing: 'ease-out', fill: 'forwards' });
+          a ? a.finished.then(() => b.remove(), () => {}) : b.remove();
+        }
+      }
+    };
+    const input = q('input');
+    input.oninput = () => { answers[s.id] = input.value; ring.removeAttribute('data-invalid'); note.innerHTML = hintHTML; save(); sync(); chrome(); };
+    const skip = q('[data-wl-skip]');
+    if (skip) skip.onclick = () => { answers[s.id] = ''; input.value = ''; advance(); };
+    el.onsubmit = e => {
+      e.preventDefault();
+      const err = s.validate && s.validate(input.value);
+      if (err) return fail(err);
+      if (s.id === 'email') {
+        const typos = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.co': 'gmail.com', 'hotmial.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'yaho.com': 'yahoo.com', 'gmail.con': 'gmail.com', 'gmail.it.com': 'gmail.com' };
+        const [user, host] = input.value.trim().split('@'), fix = typos[(host || '').toLowerCase()];
+        if (fix && suggestionSeen !== input.value) {
+          suggestionSeen = input.value;
+          note.innerHTML = `<div class="wl-note">Forse intendevi <b>${esc(user + '@' + fix)}</b>?<div class="wl-actions"><button type="button" class="wl-btn wl-small" data-wl-use>Correggi</button><button type="button" class="wl-btn wl-small" data-wl-keep>È giusta così</button></div></div>`;
+          enter(note.firstChild, { wait: .1 });
+          note.querySelector('[data-wl-use]').onclick = () => { input.value = answers.email = user + '@' + fix; advance(); };
+          note.querySelector('[data-wl-keep]').onclick = () => advance();
+          return;
+        }
+      }
+      advance();
+    };
+    sync(false);
+    function fail(msg) {
+      ring.setAttribute('data-invalid', '');
+      row.classList.remove('wl-shake'); void row.offsetWidth; row.classList.add('wl-shake');
+      note.innerHTML = `<p class="wl-note wl-error">${esc(msg)}</p>`;
+      enter(note.firstChild, { wait: .1 });
+    }
+    el.wlFail = fail;
+    el.wlValidate = () => {
+      const err = s.validate && s.validate(input.value);
+      if (err) { fail(err); return false; }
+      return true;
+    };
+  }
+
+  /* header and footer */
+  const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
+  function chrome() {
+    back.disabled = index === 0 || index === DONE;
+    forward.disabled = index >= DONE - 1 || index + 1 > reached;
+    const nome = (answers.nome || '').trim();
+    const who = [nome, (answers.cognome || '').trim()].filter(Boolean).join(' ');
+    const show = index > 0 && !!nome;
+    asName.textContent = who;
+    if (show && asBox.hidden) { asBox.hidden = false; anim(asBox, { opacity: [0, 1], filter: ['blur(4px)', 'blur(0px)'] }, { duration: 530, easing: easeSpring }); }
+    else if (!show) asBox.hidden = true;
+
+    const group = steps[index].group;
+    const info = GROUPS.map((label, g) => {
+      if (g === 2) return index === DONE ? { label, complete: true, on: true } : { label };
+      if (index === DONE || g < group) return { label, complete: true, on: g <= group || index === DONE };
+      if (g > group) return { label };
+      const members = steps.map((s, i) => s.group === g ? i : -1).filter(i => i >= 0);
+      const pos = members.indexOf(index);
+      return { label, progress: (pos + 1) / (members.length + 1) + 0.0 * 0, on: true };
+    });
+    if (index !== DONE && group === 1) info[0] = { label: GROUPS[0], complete: true, on: true };
+    if (!foot.children.length) foot.innerHTML = GROUPS.map(() => `<li>${MARK}</li>`).join('');
+    info.forEach((d, i) => {
+      const li = foot.children[i], ringEl = li.querySelector('.wl-prog'), p = d.complete ? 1 : d.progress || 0;
+      li.toggleAttribute('data-on', !!d.on); li.toggleAttribute('data-complete', !!d.complete);
+      ringEl.style.strokeDashoffset = 1 - p; ringEl.style.opacity = p ? 1 : 0;
+      li.lastChild.textContent = d.label;
+      if (d.on && !d.complete) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+
+  function go(i) { index = i; reached = Math.max(reached, i); render(); }
+
+  function setBusy(yes) {
+    busy = yes;
+    const b = screen && screen.querySelector('[data-wl-submit], [data-wl-next]');
+    if (b) { b.disabled = yes; b.toggleAttribute('data-busy', yes); }
+  }
+
+  function mailtoHref() {
+    const a = k => (answers[k] || '').trim();
+    const subject = 'Nuovo contatto dal sito — ' + [a('nome'), a('cognome')].filter(Boolean).join(' ');
+    const bodyText = [
+      'Nome: ' + a('nome'),
+      'Cognome: ' + a('cognome'),
+      'Azienda: ' + (a('azienda') || '—'),
+      'Numero di telefono: ' + a('telefono'),
+      'Email: ' + a('email')
+    ].join('\n');
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+  }
+
+  function sendMail() {
+    const href = mailtoHref();
+    root.dataset.lastMailto = href;
+    try {
+      const a = document.createElement('a');
+      a.href = href; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { window.location.href = href; }
+    sent = true;
+  }
+
+  async function advance() {
+    if (busy) return;
+    const next = seek(index + 1); if (next === null) return;
+    const from = screen;
+    setBusy(true);
+    await new Promise(r => later(r, steps[index].kind === 'done' ? 0 : delay));
+    busy = false;
+    if (from !== screen) return;
+    if (next === DONE) sendMail();
+    go(next);
+    if (next === DONE) sweep();
+  }
+
+  /* open and close */
+  let overflow = '', opener = null;
+  function open(trigger) {
+    clearTimeout(closing);
+    if (!dialog.open) {
+      opener = trigger || (document.activeElement !== document.body ? document.activeElement : null);
+      if (sent) { sent = false; index = 0; reached = 0; answers = {}; suggestionSeen = ''; }
+      overflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      /* the nav closes its mobile menu on the same click and resets the scroll lock afterwards */
+      later(() => { if (dialog.open) document.documentElement.style.overflow = 'hidden'; }, 0);
+      dialog.showModal();
+      if (screen) { screen.remove(); screen = null; }
+      body.textContent = ''; render();
+    }
+    void dialog.offsetWidth;
+    dialog.setAttribute('data-shown', '');
+    focusStep();
+  }
+  function close() {
+    if (!dialog.open) return;
+    dialog.removeAttribute('data-shown');
+    closing = later(() => {
+      dialog.close();
+      document.documentElement.style.overflow = overflow;
+      busy = false; stopSweep();
+      let target = opener && document.contains(opener) && opener.getClientRects().length && getComputedStyle(opener).visibility !== 'hidden' && !opener.closest('[inert]') ? opener : null;
+      if (!target && opener) {
+        const li = opener.closest('li');
+        const trig = li && li.querySelector('[data-flyout]');
+        if (trig && trig.getClientRects().length) target = trig;
+      }
+      if (!target) {
+        const t = document.querySelector('.navigation-01 [data-flyout="contact"]');
+        if (t && t.getClientRects().length) target = t;
+      }
+      if (target) target.focus({ preventScroll: true });
+      else {
+        const toggle = document.querySelector('.nav-menu-toggle');
+        if (toggle && toggle.getClientRects().length && matchMedia('(max-width: 900px)').matches) toggle.focus({ preventScroll: true });
+      }
+    }, reduced.matches ? 0 : 150);
+  }
+
+  /* colour sweep over the backdrop (WebGL) */
+  const canvas = $('[data-wl-sweep]');
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+  let program, buffer, shaders = [], loc = {}, raf = 0;
+  if (gl) {
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); shaders.push(s); return s; };
+    program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `precision mediump float;
+uniform vec2 res; uniform float time, progress, alpha; uniform vec3 from, to;
+void main(){
+  vec2 uv = gl_FragCoord.xy / res;
+  float pos = -.2 + progress * 1.4;
+  float wave = sin(uv.y*6. + time*1.3)*.020 + sin(uv.y*13. - time*.9 + 1.4)*.012 + sin(uv.y*21. + time*1.7 + 2.6)*.006;
+  float d = uv.x - pos - wave;
+  float band = exp(-d*d*14.);
+  vec3 n = normalize(vec3(2.*d*14.*band*.18, 0., 1.));
+  float trail = pow(clamp(.5 - d*1.3, 0., 1.), 2.5) * .30;
+  float body = max(band*.95, trail);
+  float edge = smoothstep(0., .015, uv.y) * smoothstep(1., .985, uv.y);
+  float t = n.x*.45 + uv.x*1.4 + uv.y*.35 + time*.04;
+  vec3 col = (from + to)*.5 + (from - to)*.5*cos(3.14159265*t);
+  float spec = pow(clamp(dot(n, normalize(normalize(vec3(.35,.55,.9)) + vec3(0.,0.,1.))), 0., 1.), 80.);
+  float fres = pow(1. - clamp(n.z, 0., 1.), 3.);
+  float fade = mix(.2, 1., 4.*progress*(1. - progress));
+  float a = body*edge*alpha*fade;
+  float hi = band*edge*alpha*fade*.55;
+  gl_FragColor = vec4(col*a + (col*fres*.55 + vec3(spec)*1.1)*hi, min(a + (fres*.4 + spec*.9)*hi, 1.));
+}`));
+    gl.linkProgram(program); gl.useProgram(program);
+    buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    ['res', 'time', 'progress', 'alpha', 'from', 'to'].forEach(n => loc[n] = gl.getUniformLocation(program, n));
+  }
+  const rgb = (css) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = css; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255); };
+  function stopSweep() { cancelAnimationFrame(raf); if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } }
+  function sweep() {
+    if (!gl || reduced.matches) return;
+    cancelAnimationFrame(raf);
+    const css = getComputedStyle(root), from = rgb(css.getPropertyValue('--site-color-accent').trim()), to = rgb(css.getPropertyValue('--wl-success-ring').trim());
+    const start = performance.now(), SWEEP = 1100, OUT = 700;
+    const frame = now => {
+      const ms = Math.max(0, now - start), dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      const progress = 1 - Math.pow(1 - Math.min(1, ms / SWEEP), 4);
+      const k = Math.min(1, Math.max(0, (ms - SWEEP) / OUT)), alpha = 1 - (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      if (ms >= SWEEP + OUT) return stopSweep();
+      gl.uniform2f(loc.res, w, h); gl.uniform1f(loc.time, ms / 1000); gl.uniform1f(loc.progress, progress); gl.uniform1f(loc.alpha, alpha);
+      gl.uniform3fv(loc.from, from); gl.uniform3fv(loc.to, to);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(frame);
+    };
+  }
+
+  on($('[data-wl-close]'), 'click', close);
+  on(back, 'click', () => { if (index === 0 || index === DONE) return; busy = false; go(index - 1); });
+  on(forward, 'click', () => {
+    if (forward.disabled) return;
+    if (screen && screen.wlValidate && !screen.wlValidate()) return;
+    busy = false; go(index + 1);
+  });
+  on(dialog, 'cancel', e => { e.preventDefault(); close(); });
+  /* backdrop: the shade and the centering layer sit over the whole viewport */
+  on(dialog, 'click', e => {
+    if (e.target === dialog || e.target.hasAttribute('data-wl-shade') || e.target.hasAttribute('data-wl-center') || e.target.hasAttribute('data-wl-sweep')) close();
+  });
+  /* keep Tab inside the dialog */
+  on(dialog, 'keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...popup.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+      .filter(x => !x.disabled && !x.closest('[hidden]') && !x.closest('[inert]') && x.getClientRects().length);
+    if (!f.length) { e.preventDefault(); popup.focus(); return; }
+    const first = f[0], last = f[f.length - 1], active = document.activeElement;
+    if (e.shiftKey && (active === first || active === popup || !popup.contains(active))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (active === last || !popup.contains(active))) { e.preventDefault(); first.focus(); }
+  });
+
+
+  root.contactModal = { open, close };
+}
+
+  function boot() {
+    if (!document.querySelector('.navigation-01')) return;
+    const holder = document.createElement('div');
+    holder.innerHTML = MARKUP;
+    const root = holder.firstElementChild;
+    document.body.appendChild(root);
+    initContactModal(root);
+    const api = root.contactModal;
+    window.conlerContactModal = api;
+
+    const isDirectLink = a => {
+      if (!a || !a.getAttribute) return false;
+      const href = a.getAttribute('href') || '';
+      if (!/(^|\/)get-in-touch\.html(#.*)?$/.test(href)) return false;
+      if (!a.closest('.navigation-01, .navigation-01-header, .nav-flyout, .nav-accordion')) return false;
+      const label = (a.textContent || '').trim().toLowerCase();
+      return label.includes('contatto diretto') || !!a.closest('[data-panel="contact"], [data-accordion="contact"]');
+    };
+
+    const closeMobileMenu = () => {
+      const header = document.querySelector('.navigation-01-header');
+      if (!header || !header.classList.contains('is-mobile-nav-open')) return;
+      const toggle = header.querySelector('.nav-menu-toggle');
+      if (toggle) toggle.click();
+    };
+
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!isDirectLink(a)) return;
+      e.preventDefault();
+      const mobile = matchMedia('(max-width: 900px)').matches;
+      closeMobileMenu();
+      const navEl = document.querySelector('.navigation-01');
+      if (navEl && !mobile) navEl.dispatchEvent(new PointerEvent('pointerleave'));
+      const toggle = document.querySelector('.nav-menu-toggle');
+      api.open(mobile && toggle ? toggle : a);
+    }, true);
+
+    if (/get-in-touch\.html$/.test(location.pathname) && location.hash === '#contatto') {
+      setTimeout(() => api.open(null), 50);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
