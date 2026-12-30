@@ -1,4 +1,4 @@
-/* Contatto diretto — step-by-step contact modal.
+/* Contatto diretto and Login — step-by-step modals.
    Adapted from the Details inspiration "Ando" (5886cb599f784eba9a4e479215867c15):
    same dialog shell (header arrows + close, centered step, bottom progress marks),
    spring-based step transitions, validation rings and success screen.
@@ -424,8 +424,320 @@ void main(){
   root.contactModal = { open, close };
 }
 
+  /* Login — design only. No email is sent and no account is accessed yet. */
+  function initLoginModal(root) {
+    const $ = (s, el = root) => el.querySelector(s);
+    const dialog = $('[data-wl-dialog]'), popup = $('[data-wl-popup]'), body = $('[data-wl-body]'), foot = $('[data-wl-foot]');
+    const back = $('[data-wl-back]'), forward = $('[data-wl-forward]'), asBox = $('[data-wl-as]'), asName = $('[data-wl-email]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const ua = navigator.userAgent || '';
+    const isApple = /Macintosh|Mac OS X|MacIntel|MacPPC|Mac68K|iPhone|iPad|iPod/i.test(ua + ' ' + (navigator.platform || ''));
+    let email = '', sentEmail = '', index = 0, screen = null, busy = false, timer = 0, closing = 0, isClosing = false;
+    let overflow = '', opener = null;
+
+    const later = (f, ms) => setTimeout(f, ms);
+  /* motion: springs become linear() easings */
+  function spring(stiffness, damping) {
+    let x = 0, v = 0, t = 0, still = 0; const pts = [0], dt = 1 / 600;
+    while (still < 30 && t < 3) {
+      for (let i = 0; i < 10; i++) { v += (-stiffness * (x - 1) - damping * v) * dt; x += v * dt; t += dt; }
+      pts.push(+x.toFixed(4));
+      still = Math.abs(x - 1) < .002 && Math.abs(v) < .03 ? still + 1 : 0;
+    }
+    pts.push(1);
+    const easing = `linear(${pts.join(',')})`;
+    return { duration: t * 1000, easing: CSS.supports('animation-timing-function', easing) ? easing : 'ease-out' };
+  }
+  const SPRING = spring(150, 19), SETTLE = spring(150, 25), LAYOUT = spring(260, 30), PRESS = spring(210, 22);
+  let easeSpring = 'linear(0,-.021 7%,-.036 13%,-.042 20%,-.031 27%,.02 33%,.13 39%,.3 45%,.51 51%,.71 57%,.86 63%,.96 69%,1.021 74%,1.042 79%,1.034 85%,1.015 92%,1)';
+  if (!CSS.supports('animation-timing-function', easeSpring)) easeSpring = 'ease-out';
+  root.style.setProperty('--wl-layout-time', LAYOUT.duration + 'ms');
+  root.style.setProperty('--wl-layout-ease', LAYOUT.easing);
+  const anim = (el, frames, o) => reduced.matches ? null : el.animate(frames, { fill: 'backwards', ...o });
+  function enter(el, { wait = 0, y = 16, blur = 8, move = SPRING } = {}) {
+    const d = wait * 1000, soft = { duration: 1000, easing: easeSpring, delay: d };
+    anim(el, { translate: [`0 ${y}px`, '0 0'] }, { ...move, delay: d });
+    anim(el, { opacity: [0, 1] }, soft);
+    anim(el, { filter: [`blur(${blur}px)`, 'blur(0px)'] }, soft);
+  }
+  function leave(el) {
+    el.style.pointerEvents = 'none'; el.inert = true;
+    if (reduced.matches) return el.remove();
+    anim(el, { translate: ['0 0', '0 -16px'] }, { ...spring(260, 30), fill: 'forwards' });
+    anim(el, { opacity: [1, 0] }, { duration: 200, easing: 'ease-out', fill: 'forwards' });
+    anim(el, { filter: ['blur(0px)', 'blur(8px)'] }, { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    later(() => el.remove(), 320);
+  }
+
+
+
+    const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
+    foot.innerHTML = ['Email', 'Controlla la posta'].map(l => '<li>' + MARK.replace('<span></span>', '<span>' + l + '</span>') + '</li>').join('');
+
+    function chrome() {
+      back.disabled = index === 0 || busy;
+      forward.disabled = index === 1 || busy || !sentEmail || sentEmail !== email.trim();
+      asName.textContent = sentEmail || email.trim();
+      asBox.hidden = index === 0;
+      [...foot.children].forEach((li, i) => {
+        const done = index === 1;
+        const p = done ? 1 : i === 0 ? .5 : 0;
+        li.toggleAttribute('data-on', i === index || done);
+        li.toggleAttribute('data-complete', done);
+        const ring = li.querySelector('.wl-prog');
+        ring.style.strokeDashoffset = 1 - p;
+        ring.style.opacity = p ? 1 : 0;
+        if (i === index) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+    }
+
+    function focusStep() {
+      const mobile = matchMedia('(max-width: 767px)').matches;
+      const input = screen && screen.querySelector('[data-login-input]');
+      (input && !mobile ? input : popup).focus({ preventScroll: true });
+    }
+
+    function render(animate = true) {
+      if (screen) leave(screen);
+      let el;
+      if (index === 0) {
+        el = make('<form class="wl-screen" novalidate><div class="wl-form wl-login-form">' +
+          '<div class="wl-login-intro" data-wl-in><h2 class="wl-title" id="lm-title">Accedi</h2>' +
+          '<p id="lm-intro">Accedi senza password.<br>Ti mandiamo un link o un codice via email.</p></div>' +
+          '<div data-wl-in><label class="wl-sr" for="lm-email">Email</label>' +
+          '<label class="wl-ring" for="lm-email"><input id="lm-email" data-login-input type="email" name="email" inputmode="email" autocomplete="email" placeholder="La tua email" required value="' + esc(email) + '" aria-describedby="lm-intro lm-error"></label>' +
+          '<div id="lm-error" data-login-note aria-live="polite"></div>' +
+          '<button type="submit" class="wl-btn wl-login-submit" data-login-submit><span>Invia link</span></button></div>' +
+          '</div></form>');
+        const input = $('[data-login-input]', el), ring = $('.wl-ring', el), note = $('[data-login-note]', el);
+        input.addEventListener('input', () => {
+          email = input.value;
+          ring.removeAttribute('data-invalid');
+          input.removeAttribute('aria-invalid');
+          ring.toggleAttribute('data-valid', !validate(email));
+          note.textContent = '';
+          chrome();
+        });
+        ring.toggleAttribute('data-valid', !!email && !validate(email));
+        el.addEventListener('submit', e => {
+          e.preventDefault();
+          send(false);
+        });
+      } else {
+        el = make('<div class="wl-screen wl-done wl-login-done">' +
+          '<div class="wl-mail-art" aria-hidden="true" data-login-art>' +
+            '<svg class="wl-mail-art__svg" width="120" height="104" viewBox="0 0 120 104" fill="none">' +
+              '<circle cx="58" cy="56" r="44" fill="#f4f4f2"/>' +
+              '<g class="wl-mail-envelope"><rect x="30" y="38" width="56" height="38" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>' +
+              '<path d="m32.5 42.5 22.1 16.2a5.8 5.8 0 0 0 6.8 0l22.1-16.2" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+              '<g class="wl-mail-plane"><path d="M47 31.5 65 23l-6.2 20-5.1-7.5-6.7-4Z" fill="#111" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><path d="m53.7 35.5 11.3-12.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>' +
+              '<g class="wl-mail-check"><circle cx="85" cy="74" r="15" fill="var(--wl-success)" stroke="#fff" stroke-width="3"/>' +
+              '<path d="m78.5 74.2 4.5 4.4 8-9" pathLength="1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+            '</svg>' +
+          '</div>' +
+          '<div data-wl-in><h2 class="wl-title" id="lm-title">Email inviata! Controlla la tua casella per accedere.</h2></div>' +
+          '<div data-wl-in class="wl-login-recipient"><p class="wl-first">Inviata a <b>' + esc(sentEmail) + '</b></p></div>' +
+          '<div class="wl-alt" data-wl-in>' +
+            '<a class="wl-btn wl-btn--primary" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener">Apri Gmail</a>' +
+            (isApple ? '<a class="wl-btn" href="message://">Apri Mail</a>' : '') +
+          '</div>' +
+          '<div class="wl-login-more" data-wl-in>' +
+            '<span>Non è arrivata? <button type="button" data-login-resend>Reinvia</button></span>' +
+            '<span class="wl-login-sep" aria-hidden="true">·</span>' +
+            '<button type="button" data-login-change>Cambia email</button>' +
+          '</div>' +
+          '<div class="wl-login-status" data-login-status role="status" aria-live="polite"></div>' +
+        '</div>');
+        $('[data-login-resend]', el).addEventListener('click', () => send(true));
+        $('[data-login-change]', el).addEventListener('click', goBack);
+        if (!animate) el.classList.add('wl-login-static');
+      }
+      body.append(el);
+      screen = el;
+      el.querySelectorAll('[data-wl-in]').forEach((b, i) => enter(b, { wait: .08 + i * .07, move: SETTLE }));
+      chrome();
+      if (dialog.open && !isClosing) focusStep();
+    }
+
+    function validate(v) {
+      const t = v.trim();
+      if (!t) return 'Scrivi la tua email per continuare.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t) ? null : 'Questo indirizzo non sembra completo.';
+    }
+
+    /* TODO: connect real login here later. Replace this simulation with the call that sends
+       a magic link or OTP code to the visitor's email address. */
+    function requestLoginLink(address) {
+      return new Promise(resolve => {
+        timer = setTimeout(() => { timer = 0; resolve(address); }, 800);
+      });
+    }
+
+    async function send(resend) {
+      if (busy || !dialog.open || isClosing) return;
+      const current = screen;
+      if (!resend) {
+        const input = $('[data-login-input]', current);
+        email = input.value;
+        const err = validate(email);
+        if (err) {
+          const ring = $('.wl-ring', current);
+          ring.removeAttribute('data-valid');
+          ring.setAttribute('data-invalid', '');
+          input.setAttribute('aria-invalid', 'true');
+          ring.classList.remove('wl-shake'); void ring.offsetWidth; ring.classList.add('wl-shake');
+          $('[data-login-note]', current).innerHTML = '<p class="wl-note wl-error wl-login-error">' + esc(err) + '</p>';
+          enter($('[data-login-note]', current).firstChild, { wait: 0, y: 8, blur: 4 });
+          input.focus({ preventScroll: true });
+          return;
+        }
+      }
+      const address = (resend ? sentEmail : email).trim();
+      const button = $(resend ? '[data-login-resend]' : '[data-login-submit]', current);
+      busy = true;
+      button.disabled = true;
+      button.setAttribute('data-busy', '');
+      button.setAttribute('aria-busy', 'true');
+      if (resend) {
+        button.textContent = 'Invio…';
+        $('[data-login-status]', current).textContent = '';
+      } else {
+        $('[data-login-input]', current).readOnly = true;
+        button.innerHTML = '<i class="wl-spin" aria-hidden="true"></i><span>Invio in corso…</span>';
+      }
+      chrome();
+      const token = {};
+      pending = token;
+      try {
+        await requestLoginLink(address);
+      } catch (e) {
+        if (pending !== token) return;
+        resetBusy();
+        if (current === screen) {
+          if (resend) {
+            button.disabled = false; button.textContent = 'Reinvia';
+            $('[data-login-status]', current).textContent = 'Non è stato possibile inviare l’email. Riprova.';
+          } else render(false);
+          chrome();
+        }
+        return;
+      }
+      if (pending !== token) return;
+      resetBusy();
+      if (!dialog.open || isClosing || current !== screen) return;
+      if (resend) {
+        button.disabled = false;
+        button.textContent = 'Reinvia';
+        button.removeAttribute('data-busy');
+        button.removeAttribute('aria-busy');
+        $('[data-login-status]', current).textContent = 'Ti abbiamo inviato una nuova email.';
+        const art = $('[data-login-art]', current);
+        current.classList.remove('wl-login-static');
+        art.querySelectorAll('*').forEach(n => { n.style.animation = 'none'; });
+        void art.offsetWidth;
+        art.querySelectorAll('*').forEach(n => { n.style.animation = ''; });
+        button.focus({ preventScroll: true });
+      } else {
+        email = sentEmail = address;
+        index = 1;
+        render();
+      }
+      chrome();
+    }
+    let pending = null;
+    function resetBusy() {
+      clearTimeout(timer);
+      timer = 0;
+      busy = false;
+      pending = null;
+    }
+
+    function goBack() {
+      if (index === 0 || busy) return;
+      index = 0;
+      render();
+    }
+    back.addEventListener('click', goBack);
+    forward.addEventListener('click', () => {
+      if (forward.disabled) return;
+      index = 1;
+      render(false);
+    });
+
+    function open(trigger) {
+      if (dialog.open && !isClosing) return;
+      clearTimeout(closing);
+      if (isClosing) { isClosing = false; }
+      if (!dialog.open) {
+        opener = trigger || (document.activeElement !== document.body ? document.activeElement : null);
+        index = 0;
+        sentEmail = '';
+        overflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+        screen = null;
+        body.textContent = '';
+        render();
+      }
+      void dialog.offsetWidth;
+      dialog.setAttribute('data-shown', '');
+      setTimeout(() => { if (dialog.open && !isClosing) { document.documentElement.style.overflow = 'hidden'; focusStep(); } }, 0);
+      focusStep();
+    }
+
+    function close() {
+      if (!dialog.open || isClosing) return;
+      isClosing = true;
+      resetBusy();
+      dialog.removeAttribute('data-shown');
+      closing = setTimeout(() => {
+        isClosing = false;
+        dialog.close();
+        body.textContent = '';
+        screen = null;
+        document.documentElement.style.overflow = overflow;
+        const visible = el => !!el && document.contains(el) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]');
+        let target = visible(opener) ? opener : null;
+        if (!target && opener) {
+          const menu = opener.closest('[data-dropdown]');
+          const toggle = menu && [...document.querySelectorAll('[data-dropdown-toggle]')].find(t => t.getAttribute('aria-controls') === menu.id);
+          if (visible(toggle)) target = toggle;
+        }
+        if (!target) target = [...document.querySelectorAll('[data-login-open], .nav-menu-toggle')].find(visible) || null;
+        if (target) target.focus({ preventScroll: true });
+      }, reduced.matches ? 0 : 150);
+    }
+    $('[data-wl-close]').addEventListener('click', close);
+    dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    let downOnBackdrop = false;
+    const isBackdrop = t => t instanceof Element && (t === dialog || t === $('.wl-shade') || t === $('[data-wl-center]'));
+    dialog.addEventListener('pointerdown', e => { downOnBackdrop = isBackdrop(e.target); });
+    dialog.addEventListener('click', e => { if (downOnBackdrop && isBackdrop(e.target)) close(); downOnBackdrop = false; });
+    dialog.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const f = [...popup.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+        .filter(x => !x.disabled && !x.closest('[hidden]') && !x.closest('[inert]') && x.getClientRects().length);
+      if (!f.length) { e.preventDefault(); popup.focus(); return; }
+      const first = f[0], last = f[f.length - 1], active = document.activeElement;
+      if (e.shiftKey && (active === first || active === popup || !popup.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active === last || !popup.contains(active))) { e.preventDefault(); first.focus(); }
+    });
+
+    root.contactModal = {
+      open(trigger) {
+        const reopening = dialog.open && isClosing;
+        open(trigger);
+        if (reopening) render();
+      },
+      close
+    };
+  }
+
   function boot() {
-    if (!document.querySelector('.navigation-01')) return;
+    const isLoginPage = /(^|\/)login\.html$/.test(location.pathname);
+    if (!document.querySelector('.navigation-01') && !isLoginPage) return;
     const holder = document.createElement('div');
     holder.innerHTML = MARKUP;
     const root = holder.firstElementChild;
@@ -462,6 +774,53 @@ void main(){
       const toggle = document.querySelector('.nav-menu-toggle');
       api.open(mobile && toggle ? toggle : a);
     }, true);
+
+    let loginApi = null;
+    const getLogin = () => {
+      if (!loginApi) {
+        const h = document.createElement('div');
+        h.innerHTML = MARKUP.replace('aria-labelledby="cm-title"', 'aria-labelledby="lm-title"')
+          .replace('<small>Ci scrivi come</small>', '<small>Link inviato a</small>')
+          .replace('<canvas class="wl-sweep" data-wl-sweep aria-hidden="true"></canvas>', '')
+          .replace('<div data-contact-modal>', '<div data-contact-modal data-login-modal>');
+        const lr = h.firstElementChild;
+        document.body.appendChild(lr);
+        initLoginModal(lr);
+        loginApi = lr.contactModal;
+      }
+      return loginApi;
+    };
+    window.conlerLoginModal = {
+      open(trigger) { getLogin().open(trigger || null); },
+      close() { if (loginApi) loginApi.close(); }
+    };
+
+    document.addEventListener('click', e => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const t = e.target instanceof Element ? e.target.closest('[data-login-open]') : null;
+      if (!t) return;
+      e.preventDefault();
+      const mobile = matchMedia('(max-width: 900px)').matches;
+      const menu = t.closest('[data-dropdown]');
+      let returnTo = t;
+      if (menu) {
+        const accountToggle = [...document.querySelectorAll('[data-dropdown-toggle]')].find(x => x.getAttribute('aria-controls') === menu.id);
+        if (accountToggle) {
+          if (accountToggle.getAttribute('aria-expanded') === 'true') accountToggle.click();
+          returnTo = accountToggle;
+        }
+      }
+      if (mobile && t.closest('.navigation-01-header')) {
+        closeMobileMenu();
+        const toggle = document.querySelector('.nav-menu-toggle');
+        if (toggle && !returnTo.getClientRects().length) returnTo = toggle;
+      }
+      const navEl = document.querySelector('.navigation-01');
+      if (navEl && !mobile) navEl.dispatchEvent(new PointerEvent('pointerleave'));
+      getLogin().open(returnTo);
+    });
+
+    if (isLoginPage) setTimeout(() => getLogin().open(null), 50);
 
     if (/get-in-touch\.html$/.test(location.pathname) && location.hash === '#contatto') {
       setTimeout(() => api.open(null), 50);
