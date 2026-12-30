@@ -1,0 +1,189 @@
+/* Details: Framer logo card ticker (6ff0e5e2ddc942219ba7e31a98b78a3c) */
+@property --tk-mask-end { syntax: "<number>"; inherits: false; initial-value: 0.4; }
+
+:where([data-logo-card-ticker]) {
+  --site-font-display: "Outfit", "Inter", sans-serif;
+  --site-font-body: "Inter", system-ui, sans-serif;
+  --site-color-surface: #000;
+  --site-color-text: #fff;
+  --site-color-accent: #09f;
+  --site-button-background: #222;
+  --site-button-text: #fff;
+  --site-button-radius: 8px;
+  --site-button-padding: 10px 14px;
+  --site-section-gap: 120px;
+}
+@media (max-width: 809.98px) {
+  :where([data-logo-card-ticker]) { --site-section-gap: 80px; }
+}
+
+.tk-root {
+  padding: var(--site-section-gap) 0;
+  background: var(--site-color-surface);
+  color: var(--site-color-text);
+  font-family: var(--site-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.tk-root *, .tk-root *::before, .tk-root *::after { box-sizing: border-box; }
+.tk-head {
+  width: min(1200px, 100% - 40px);
+  margin: 0 auto 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.tk-title {
+  margin: 0;
+  font-family: var(--site-font-display);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1em;
+  letter-spacing: -0.04em;
+}
+.tk-title span { display: block; }
+.tk-button {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: var(--site-button-padding);
+  border-radius: var(--site-button-radius);
+  background: var(--site-button-background);
+  color: var(--site-button-text);
+  font: 500 14px/1em var(--site-font-body);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.tk-button:focus-visible { outline: 2px solid var(--site-color-accent); outline-offset: 2px; }
+
+.tk-window {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.tk-list {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+.tk-item { flex: none; width: 360px; height: 460px; }
+.tk-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--site-color-surface);
+  color: var(--site-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.tk-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--site-color-text) 10%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tk-card:focus-visible { outline: none; }
+.tk-card:focus-visible::after { border: 2px solid var(--site-color-accent); }
+
+/* Spring of 0.4s with bounce 0.2, sampled */
+.tk-image {
+  --tk-spring: linear(0, .0234, .0803, .1589, .2493, .3442, .4381, .5274, .6097, .6836, .7486, .8046, .8519, .8912, .9232, .9488, .9688, .9841, .9955, 1.0036, 1.0091, 1.0125, 1.0144, 1.0151, 1.015, 1.0142, 1.0131, 1.0118, 1.0104, 1.0089, 1.0074, 1.006, 1.0048, 1.0037, 1.0028, 1.002, 1.0014, 1.0009, 1.0005, 1.0002, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: contrast(1) saturate(1);
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / var(--tk-mask-end)) 100%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / var(--tk-mask-end)) 100%);
+  pointer-events: none;
+  transition: opacity .4s var(--tk-spring), filter .4s var(--tk-spring), --tk-mask-end .4s var(--tk-spring);
+}
+.tk-card:focus-visible .tk-image { opacity: 1; filter: contrast(1.1) saturate(1.1); --tk-mask-end: 0.6; }
+@media (hover: hover) {
+  .tk-card:hover .tk-image { opacity: 1; filter: contrast(1.1) saturate(1.1); --tk-mask-end: 0.6; }
+}
+
+.tk-logo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 50px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.tk-logo svg { flex: none; width: 32px; height: 32px; fill: currentColor; }
+.tk-logo img { max-width: 100%; max-height: 100%; }
+.tk-mark-a { font: 400 32px/1 var(--site-font-body); letter-spacing: -0.045em; }
+.tk-mark-b { font: 500 39px/1 Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+.tk-mark-c { font: 400 35px/1 Georgia, "Times New Roman", serif; letter-spacing: 0; }
+.tk-mark-d { font: italic 400 38px/1 Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
+.tk-mark-e { font: italic 700 36px/1 var(--site-font-body); letter-spacing: -0.07em; }
+
+.tk-more {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: 400 18px/1.2 var(--site-font-body);
+  letter-spacing: -0.01em;
+}
+.tk-more svg { width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+@media (max-width: 809.98px) {
+  .tk-title { font-size: 32px; }
+  .tk-button { margin-bottom: 0; }
+  .tk-window, .tk-item { height: 320px; }
+  .tk-item { width: 250px; }
+  .tk-logo { height: 40px; zoom: 0.75; }
+  .tk-more { bottom: 20px; gap: 4px; font-size: 16px; }
+  .tk-more svg { width: 14px; height: 14px; }
+  .tk-card:focus-visible .tk-image { filter: none; --tk-mask-end: 0.4; }
+}
+@media (max-width: 809.98px) and (hover: hover) {
+  .tk-card:hover .tk-image { filter: none; --tk-mask-end: 0.4; }
+}
+/* Fit the resource between the existing Conler heading and thin divider rules. */
+.logos.tk-root {
+  --site-color-surface: var(--bg);
+  padding: var(--s-7) 0;
+}
+.logos .tk-head {
+  width: 100%;
+  display: block;
+  margin: 0;
+}
+.logos .tk-window {
+  margin: var(--s-5) 0;
+}

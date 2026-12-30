@@ -61,6 +61,8 @@
   <link rel="stylesheet" href="css/style.css?v=73" />
   <link rel="stylesheet" href="css/navigation-01.css?v=73" />
   <link rel="stylesheet" href="css/mosaic-reveal.css?v=1" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,700&display=swap" />
+  <link rel="stylesheet" href="css/logo-slider.css?v=1" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -188,25 +190,51 @@
       </div>
     </section>
 
-    <section class="logos" aria-label="Selected clients">
-      <p class="logos__caption reveal">people we already drank coffee with.</p>
+    <section class="logos tk-root" data-logo-card-ticker data-ticker-speed="50" data-ticker-start="59" aria-labelledby="tk-heading">
+      <div class="tk-head" data-ticker-head>
+        <p class="logos__caption reveal" id="tk-heading">people we already drank coffee with.</p>
+      </div>
       <div class="logos__divider"></div>
 
-      <div class="logos__scroller" aria-hidden="true">
-        <div class="logos__track">
-          <img src="assets/logo-sorelle-carboni.svg" alt="" />
-          <img src="assets/logo-nachtwacht.svg" alt="" />
-          <img src="assets/logo-boghes.svg" alt="" />
-          <img src="assets/logo-abu-dhabi.svg" alt="" />
-          <img src="assets/logo-ccn-gadoni.svg" alt="" />
-          <img src="assets/logo-conler-studio.svg" alt="" />
-          <img src="assets/logo-sorelle-carboni.svg" alt="" />
-          <img src="assets/logo-nachtwacht.svg" alt="" />
-          <img src="assets/logo-boghes.svg" alt="" />
-          <img src="assets/logo-abu-dhabi.svg" alt="" />
-          <img src="assets/logo-ccn-gadoni.svg" alt="" />
-          <img src="assets/logo-conler-studio.svg" alt="" />
-        </div>
+      <!-- Temporary stock logos. Replace the contents of each .tk-logo with a client logo; hover photos are the .tk-image files. -->
+      <div class="tk-window" data-ticker-window>
+        <ul class="tk-list" data-ticker-list>
+          <li class="tk-item" data-ticker-item>
+            <a class="tk-card" href="case-studies.html" draggable="false" data-ticker-card>
+              <img class="tk-image" width="720" height="920" decoding="async" src="assets/logo-slider/01.jpg" alt="" draggable="false">
+              <span class="tk-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 1h2v12l9-9 2 2-9 9h12v2H19l9 9-2 2-9-9v12h-2V19l-9 9-2-2 9-9H1v-2h12L4 6l2-2 9 9z"/></svg><span class="tk-mark-a">wordmarked</span></span>
+              <span class="tk-more">View story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M8.5 3l5 5-5 5"/></svg></span>
+            </a>
+          </li>
+          <li class="tk-item" data-ticker-item>
+            <a class="tk-card" href="case-studies.html" draggable="false" data-ticker-card>
+              <img class="tk-image" width="720" height="920" decoding="async" src="assets/logo-slider/02.jpg" alt="" draggable="false">
+              <span class="tk-logo"><span class="tk-mark-b">logotype</span></span>
+              <span class="tk-more">View story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M8.5 3l5 5-5 5"/></svg></span>
+            </a>
+          </li>
+          <li class="tk-item" data-ticker-item>
+            <a class="tk-card" href="case-studies.html" draggable="false" data-ticker-card>
+              <img class="tk-image" width="720" height="920" decoding="async" src="assets/logo-slider/03.jpg" alt="" draggable="false">
+              <span class="tk-logo"><span class="tk-mark-c">EMBLEM</span></span>
+              <span class="tk-more">View story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M8.5 3l5 5-5 5"/></svg></span>
+            </a>
+          </li>
+          <li class="tk-item" data-ticker-item>
+            <a class="tk-card" href="case-studies.html" draggable="false" data-ticker-card>
+              <img class="tk-image" width="720" height="920" decoding="async" src="assets/logo-slider/04.jpg" alt="" draggable="false">
+              <span class="tk-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 2h6a7 7 0 0 1 7 7v6H9a7 7 0 0 1-7-7zM30 2v6a7 7 0 0 1-7 7h-6V9a7 7 0 0 1 7-7zM2 30v-6a7 7 0 0 1 7-7h6v6a7 7 0 0 1-7 7zM30 30h-6a7 7 0 0 1-7-7v-6h6a7 7 0 0 1 7 7z"/></svg><span class="tk-mark-d">CREST</span></span>
+              <span class="tk-more">View story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M8.5 3l5 5-5 5"/></svg></span>
+            </a>
+          </li>
+          <li class="tk-item" data-ticker-item>
+            <a class="tk-card" href="case-studies.html" draggable="false" data-ticker-card>
+              <img class="tk-image" width="720" height="920" decoding="async" src="assets/logo-slider/05.jpg" alt="" draggable="false">
+              <span class="tk-logo"><span class="tk-mark-e">Signet</span></span>
+              <span class="tk-more">View story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M8.5 3l5 5-5 5"/></svg></span>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="logos__divider"></div>
@@ -368,5 +396,6 @@
   <script src="js/main.js?v=73" defer></script>
   <script src="js/navigation-01.js?v=73" defer></script>
   <script src="js/mosaic-reveal.js?v=1" defer></script>
+  <script src="js/logo-slider.js?v=1" defer></script>
 </body>
 </html>
