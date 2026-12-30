@@ -6204,5 +6204,20 @@ window.CONLER_I18N_DICT = {
 "it": "Instagram",
 "nl": "Instagram",
 "en": "Instagram"
+},
+"Brands people remember, stories they feel.": {
+"it": "Brand che si ricordano, storie che si sentono.",
+"nl": "Merken die je onthoudt, verhalen die je voelt.",
+"en": "Brands people remember, stories they feel."
+},
+"CONLER is a design studio from Sardinia, specialised in brand identity, web design and visual storytelling.": {
+"it": "CONLER è uno studio di design della Sardegna, specializzato in brand identity, web design e visual storytelling.",
+"nl": "CONLER is een designstudio uit Sardinië, gespecialiseerd in brand identity, webdesign en visuele storytelling.",
+"en": "CONLER is a design studio from Sardinia, specialised in brand identity, web design and visual storytelling."
+},
+"View projects": {
+"it": "Vedi i progetti",
+"nl": "Bekijk projecten",
+"en": "View projects"
 }
 };

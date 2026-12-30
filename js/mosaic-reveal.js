@@ -265,10 +265,10 @@ const revealHeadingOnScroll = (heading, renderTranslation = null) => {
 
     lines.forEach((line, index) => {
       const nodes = content[index].map((part) => {
-        if (part.startsWith("*") && part.endsWith("*")) {
+        if (part.startsWith("*")) {
           const em = document.createElement("em");
           em.className = "highlight-text";
-          em.textContent = part.slice(1, -1);
+          em.textContent = part.slice(1).replace(/\*$/, "");
           return em;
         }
         return document.createTextNode(part);
