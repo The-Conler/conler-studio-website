@@ -119,21 +119,24 @@
   margin: 0;
   padding: 0;
   color: var(--mosaic-headline-color);
-  font-size: 56px;
+  font-size: min(56px, calc((100cqw - 40px) / 12.3));
   line-height: 0.98;
   text-align: center;
   pointer-events: none;
 }
 
-@media (max-width: 1024px) {
-  [data-mosaic-reveal] .camera .headline {
-    font-size: 36px;
+/* Keep the single-line headline clear of the fixed social rail. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  body:has(.conler-social-rail) [data-mosaic-reveal] .camera .headline {
+    width: calc(100% - 192px);
+    font-size: min(56px, calc((100cqw - 200px) / 12.3));
   }
 }
 
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .camera .headline {
-    font-size: 32px;
+  body:has(.conler-social-rail) [data-mosaic-reveal] .camera .headline {
+    width: calc(100% - 128px);
+    font-size: min(56px, calc((100cqw - 136px) / 12.3));
   }
 }
 
@@ -141,6 +144,10 @@
   display: block;
   width: fit-content;
   margin-inline: auto;
+  /* Extend the clipped gradient over italic ascenders, descenders and side bearings. */
+  padding: 0.3em 0.12em;
+  margin-block: -0.3em;
+  background-repeat: no-repeat;
   white-space: nowrap;
   color: transparent;
   background-image: linear-gradient(
@@ -182,40 +189,112 @@ body:has([data-mosaic-reveal]) {
   background: transparent;
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 {
+  --mosaic-cta-background: rgba(222, 222, 222, 0.66);
+  --mosaic-cta-border: rgba(245, 245, 245, 0.35);
+  --mosaic-cta-blur: blur(10px);
+
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
   flex: none;
+  width: max-content;
+  height: 48px;
   margin-top: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #131313;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  text-decoration: none;
   pointer-events: auto;
   opacity: 0;
-  background-color: rgba(222, 222, 222, 0.66);
-  border-color: rgba(245, 245, 245, 0.35);
-  color: #131313;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transition: none;
 }
 
-[data-mosaic-reveal] .camera .mosaic-cta:hover {
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner,
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid var(--mosaic-cta-border);
+  border-radius: 999px;
+  background-color: var(--mosaic-cta-background);
+  -webkit-backdrop-filter: var(--mosaic-cta-blur);
+  backdrop-filter: var(--mosaic-cta-blur);
   color: #131313;
-  box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.28);
+  white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.165, 0.84, 0.44, 1),
+    scale 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: 60px;
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle {
+  position: absolute;
+  right: 0;
+  width: 48px;
+  scale: 0;
+  transform-origin: left center;
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #131313;
+  transform: translateX(-100%);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s;
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .inner,
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .inner {
+  width: calc(100% - 52px);
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .circle,
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle {
+  scale: 1;
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:hover .circle span,
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible .circle span {
+  transform: translateX(0);
+}
+
+[data-mosaic-reveal] .camera .mosaic-cta.button-02:focus-visible {
+  outline: 2px solid #fffdfa;
+  outline-offset: 4px;
+  border-radius: 999px;
 }
 
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .camera .mosaic-cta {
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 {
     margin-top: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-mosaic-reveal] .camera .mosaic-cta {
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 {
+    --mosaic-cta-background: #fff !important;
+    --mosaic-cta-border: #fff !important;
+    --mosaic-cta-blur: none !important;
     transform: none !important;
     transition: none;
-    background-color: #fff !important;
-    border-color: #fff !important;
-    color: #131313;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+  }
+
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 .inner,
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle,
+  [data-mosaic-reveal] .camera .mosaic-cta.button-02 .circle span {
+    transition: none;
   }
 }

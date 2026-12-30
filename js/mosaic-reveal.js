@@ -16,6 +16,13 @@ function mosaicRevealScroll(scope = document) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let renderCta = null;
     const onMotionChange = () => renderCta?.();
+    const openContact = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const modal = window.conlerContactModal;
+      if (!modal || typeof modal.open !== "function") return;
+      event.preventDefault();
+      modal.open(cta);
+    };
     if (!camera || !collage || !featured || !lines.length) {
       throw new Error("Mosaic Reveal Scroll requires a camera, collage, featured tile, and headline lines.");
     }
@@ -44,8 +51,7 @@ function mosaicRevealScroll(scope = document) {
         {
           backgroundPosition: "0% 0%",
           filter: "blur(0px)",
-          duration: 0.32,
-          stagger: 0.10,
+          duration: 0.42,
           ease: "none",
         },
         0.18,
@@ -69,18 +75,17 @@ function mosaicRevealScroll(scope = document) {
           const fill = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, progress));
           const alpha = 0.66 + 0.34 * fill;
           const channel = (222 * 0.66 * (1 - fill) + 255 * fill) / alpha;
-          cta.style.backgroundColor = fill === 1
+          cta.style.setProperty("--mosaic-cta-background", fill === 1
             ? "#fff"
-            : "rgba(" + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + alpha.toFixed(4) + ")";
-          cta.style.borderColor = fill === 1
+            : "rgba(" + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + channel.toFixed(2) + ", " + alpha.toFixed(4) + ")");
+          cta.style.setProperty("--mosaic-cta-border", fill === 1
             ? "#fff"
-            : "rgba(245, 245, 245, " + (0.35 + 0.65 * fill).toFixed(4) + ")";
+            : "rgba(245, 245, 245, " + (0.35 + 0.65 * fill).toFixed(4) + ")");
           const blur = fill === 1 ? "none" : "blur(" + (10 * (1 - fill)).toFixed(2) + "px)";
-          cta.style.backdropFilter = blur;
-          cta.style.webkitBackdropFilter = blur;
+          cta.style.setProperty("--mosaic-cta-blur", blur);
         };
         renderCta();
-        // The second line finishes at 0.18 + 0.10 + 0.32.
+        // The single headline line finishes at 0.18 + 0.42.
         timeline.fromTo(ctaState,
           { progress: 0 },
           {
@@ -97,11 +102,14 @@ function mosaicRevealScroll(scope = document) {
       }
     }, root);
 
+    cta?.addEventListener("click", openContact);
+
     const cleanup = () => {
+      cta?.removeEventListener("click", openContact);
       reducedMotion.removeEventListener("change", onMotionChange);
       context.revert();
       if (cta) {
-        ["opacity", "transform", "background-color", "border-color", "backdrop-filter", "-webkit-backdrop-filter"].forEach((property) => {
+        ["opacity", "transform", "--mosaic-cta-background", "--mosaic-cta-border", "--mosaic-cta-blur"].forEach((property) => {
           cta.style.removeProperty(property);
         });
         cta.inert = false;
