@@ -295,3 +295,11 @@ body.consult-page { background: #0b0b0b; color: #f5f5f5; font-family: "DM Sans",
   html[lang="nl"] [data-consult-modal] [data-step-id="services"] .cz-options { gap: 6px; }
   html[lang="nl"] [data-consult-modal] [data-step-id="services"] .cz-opt { padding-block: 4px; }
 }
+
+/* Mobile progress: show the current step's label and keep earlier steps as checks. */
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-foot li[data-on]:not([aria-current]) > span:last-child {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; margin-left: 0;
+  }
+}

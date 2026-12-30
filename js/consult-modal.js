@@ -60,7 +60,7 @@
     loading = (async () => {
       await Promise.all([
         document.querySelector('link[rel="stylesheet"][href*="css/contact-modal.css"]') ? null : style('css/contact-modal.css', 4),
-        style('css/consult-redesign.css', 2),
+        style('css/consult-redesign.css', 3),
         window.ConlerQuestionIcons ? null : script('js/question-icons.js', 1),
         window.CONSULT_DATA ? null : script('js/consult-data.js', 1)
       ]);
