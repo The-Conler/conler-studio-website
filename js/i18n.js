@@ -101,6 +101,8 @@
       return (lang === 'nl' ? 'Idee 0' : 'Idea 0') + m[1] + (m[2] !== undefined ? ': ' + m[2] : '');
     }
     if ((m = /^Filter:\s*(.+)$/.exec(s))) return tr('Filter:') + ' ' + list(m[1]);
+    if ((m = /^View project: (.+)$/.exec(s))) return tr('View project') + ': ' + m[1];
+    if ((m = /^Open (.+)$/.exec(s)) && lookup(m[1]) === null && /^(Tomorrowland|Eurovision|A State of Trance|AMF|Dutch Grand Prix|TCS Amsterdam Marathon|Loreen|Samsung)$/.test(m[1])) return tr('Open') + ' ' + m[1];
     if ((m = /^Play video: (.+)$/.exec(s))) return tr('Play video') + ': ' + tr(m[1]);
     if ((m = /^Step (\d+)$/.exec(s))) return tr('Step') + ' ' + m[1];
     if ((m = /^(\d+) soci$/.exec(s))) return m[1] + ' ' + tr('soci');

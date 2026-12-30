@@ -6014,5 +6014,195 @@ window.CONLER_I18N_DICT = {
 "it": "Cancella",
 "nl": "Wissen",
 "en": "Clear"
+},
+"All work on the Grid →": {
+"it": "Tutti i lavori sulla griglia →",
+"nl": "Al het werk op de Grid →",
+"en": "All work on the Grid →"
+},
+"Festival": {
+"it": "Festival",
+"nl": "Festival",
+"en": "Festival"
+},
+"Live show": {
+"it": "Live show",
+"nl": "Liveshow",
+"en": "Live show"
+},
+"Sports": {
+"it": "Sport",
+"nl": "Sport",
+"en": "Sports"
+},
+"Artist": {
+"it": "Artista",
+"nl": "Artiest",
+"en": "Artist"
+},
+"Campaign": {
+"it": "Campagna",
+"nl": "Campagne",
+"en": "Campaign"
+},
+"View project": {
+"it": "Vedi il progetto",
+"nl": "Bekijk project",
+"en": "View project"
+},
+"We shoot as part of Tomorrowland's own photo team, on the mainstage and across the festival.": {
+"it": "Fotografiamo nel team fotografico ufficiale di Tomorrowland, sul mainstage e in tutto il festival.",
+"nl": "We fotograferen als onderdeel van het eigen fototeam van Tomorrowland, op de mainstage en overal op het festival.",
+"en": "We shoot as part of Tomorrowland's own photo team, on the mainstage and across the festival."
+},
+"Five host countries, one crew and one standard, season after season.": {
+"it": "Cinque paesi ospitanti, una troupe e uno standard, stagione dopo stagione.",
+"nl": "Vijf gastlanden, één crew en één standaard, seizoen na seizoen.",
+"en": "Five host countries, one crew and one standard, season after season."
+},
+"Armin van Buuren's weekend in Rotterdam Ahoy, with the whole team on the floor.": {
+"it": "Il weekend di Armin van Buuren al Rotterdam Ahoy, con tutto il team in sala.",
+"nl": "Het weekend van Armin van Buuren in Rotterdam Ahoy, met het hele team op de vloer.",
+"en": "Armin van Buuren's weekend in Rotterdam Ahoy, with the whole team on the floor."
+},
+"Amsterdam Music Festival in the Johan Cruijff ArenA during ADE, from the first set to the last.": {
+"it": "L'Amsterdam Music Festival nella Johan Cruijff ArenA durante l'ADE, dal primo set all'ultimo.",
+"nl": "Het Amsterdam Music Festival in de Johan Cruijff ArenA tijdens ADE, van de eerste tot de laatste set.",
+"en": "Amsterdam Music Festival in the Johan Cruijff ArenA during ADE, from the first set to the last."
+},
+"Four days along the track, on the grid and in the paddock.": {
+"it": "Quattro giorni lungo il circuito, sulla griglia e nel paddock.",
+"nl": "Vier dagen langs het circuit, op de grid en in de paddock.",
+"en": "Four days along the track, on the grid and in the paddock."
+},
+"One long day at the Olympic Stadium, from the warm-up to the elite finish.": {
+"it": "Una lunga giornata allo Stadio Olimpico, dal riscaldamento all'arrivo degli élite.",
+"nl": "Eén lange dag in het Olympisch Stadion, van de warming-up tot de finish van de elite.",
+"en": "One long day at the Olympic Stadium, from the warm-up to the elite finish."
+},
+"From the Eurovision stage to her own shows, in light and in silhouette.": {
+"it": "Dal palco dell'Eurovision ai suoi concerti, tra luce e silhouette.",
+"nl": "Van het Eurovisiepodium tot haar eigen shows, in licht en in silhouet.",
+"en": "From the Eurovision stage to her own shows, in light and in silhouette."
+},
+"A campaign shoot on the streets and stairs of Amsterdam.": {
+"it": "Uno shooting per una campagna tra le strade e le scale di Amsterdam.",
+"nl": "Een campagneshoot op de straten en trappen van Amsterdam.",
+"en": "A campaign shoot on the streets and stairs of Amsterdam."
+},
+"Open": {
+"it": "Apri",
+"nl": "Openen",
+"en": "Open"
+},
+"Argomenti": {
+"it": "Argomenti",
+"nl": "Onderwerpen",
+"en": "Topics"
+},
+"Collaborazione": {
+"it": "Collaborazione",
+"nl": "Samenwerking",
+"en": "Working together"
+},
+"Costi": {
+"it": "Costi",
+"nl": "Kosten",
+"en": "Costs"
+},
+"Dove lavoriamo": {
+"it": "Dove lavoriamo",
+"nl": "Waar we werken",
+"en": "Where we work"
+},
+"Non trovi la risposta?": {
+"it": "Non trovi la risposta?",
+"nl": "Staat je antwoord er niet tussen?",
+"en": "Can't find your answer?"
+},
+"Preparazione": {
+"it": "Preparazione",
+"nl": "Voorbereiding",
+"en": "Preparation"
+},
+"Revisioni": {
+"it": "Revisioni",
+"nl": "Revisies",
+"en": "Revisions"
+},
+"Scrivici, ti rispondiamo noi.": {
+"it": "Scrivici, ti rispondiamo noi.",
+"nl": "Schrijf ons, we antwoorden zelf.",
+"en": "Write to us and we'll reply ourselves."
+},
+"Tempi": {
+"it": "Tempi",
+"nl": "Doorlooptijd",
+"en": "Timing"
+},
+"Valentina e Sidney": {
+"it": "Valentina e Sidney",
+"nl": "Valentina en Sidney",
+"en": "Valentina and Sidney"
+},
+"si apre in una nuova scheda": {
+"it": "si apre in una nuova scheda",
+"nl": "opent in een nieuw tabblad",
+"en": "opens in a new tab"
+},
+"Tomorrowland, festival by Brada Media": {
+"it": "Tomorrowland, festival di Brada Media",
+"nl": "Tomorrowland, festival door Brada Media",
+"en": "Tomorrowland, festival by Brada Media"
+},
+"Eurovision, live show by Brada Media": {
+"it": "Eurovision, live show di Brada Media",
+"nl": "Eurovision, liveshow door Brada Media",
+"en": "Eurovision, live show by Brada Media"
+},
+"A State of Trance, festival by Brada Media": {
+"it": "A State of Trance, festival di Brada Media",
+"nl": "A State of Trance, festival door Brada Media",
+"en": "A State of Trance, festival by Brada Media"
+},
+"AMF, festival by Brada Media": {
+"it": "AMF, festival di Brada Media",
+"nl": "AMF, festival door Brada Media",
+"en": "AMF, festival by Brada Media"
+},
+"Dutch Grand Prix, formula 1 by Brada Media": {
+"it": "Dutch Grand Prix, formula 1 di Brada Media",
+"nl": "Dutch Grand Prix, formule 1 door Brada Media",
+"en": "Dutch Grand Prix, formula 1 by Brada Media"
+},
+"TCS Amsterdam Marathon, sports by Brada Media": {
+"it": "TCS Amsterdam Marathon, sport di Brada Media",
+"nl": "TCS Amsterdam Marathon, sport door Brada Media",
+"en": "TCS Amsterdam Marathon, sports by Brada Media"
+},
+"Loreen, artist by Brada Media": {
+"it": "Loreen, artista di Brada Media",
+"nl": "Loreen, artiest door Brada Media",
+"en": "Loreen, artist by Brada Media"
+},
+"Samsung, campaign by Brada Media": {
+"it": "Samsung, campagna di Brada Media",
+"nl": "Samsung, campagne door Brada Media",
+"en": "Samsung, campaign by Brada Media"
+},
+"Formula 1": {
+"it": "Formula 1",
+"nl": "Formule 1",
+"en": "Formula 1"
+},
+"WhatsApp": {
+"it": "WhatsApp",
+"nl": "WhatsApp",
+"en": "WhatsApp"
+},
+"Instagram": {
+"it": "Instagram",
+"nl": "Instagram",
+"en": "Instagram"
 }
 };
