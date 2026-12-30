@@ -1,0 +1,173 @@
+[data-mosaic-reveal],
+[data-mosaic-reveal] * {
+  box-sizing: border-box;
+}
+
+[data-mosaic-reveal] {
+  --mosaic-gap: 12px;
+  --mosaic-radius: 3px;
+  --mosaic-headline-color: #fffdfa;
+  --mosaic-sweep-blur: 3px;
+  --mosaic-sweep-color-1: #ffe0b8;
+  --mosaic-sweep-color-2: #f3bf91;
+  --mosaic-sweep-color-3: #e7a278;
+  --mosaic-sweep-color-4: #d5886b;
+  --mosaic-sweep-color-5: #bd7270;
+  --mosaic-background: rgb(12, 10, 9);
+  --mosaic-tile-background: rgb(32, 30, 29);
+
+  position: relative;
+  height: 400svh;
+  margin: 0;
+  padding: 0;
+  background: var(--mosaic-background);
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] {
+    --mosaic-gap: 4px;
+  }
+}
+
+[data-mosaic-reveal] .camera {
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100svh;
+  overflow: clip;
+}
+
+[data-mosaic-reveal] .camera .collage {
+  --mosaic-scale: 1;
+
+  position: absolute;
+  bottom: 50%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--mosaic-gap);
+  width: 100%;
+  transform: translateY(50%);
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .collage {
+    transform: translateY(50%) scale(calc(1 + (1 - var(--mosaic-scale)) * 0.4));
+  }
+}
+
+[data-mosaic-reveal] .camera .collage .row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--mosaic-gap);
+}
+
+[data-mosaic-reveal] .camera .collage .row.outer {
+  height: calc(25svh - var(--mosaic-gap));
+}
+
+[data-mosaic-reveal] .camera .collage .row .tile {
+  position: relative;
+  width: 100%;
+  border-radius: var(--mosaic-radius);
+  overflow: clip;
+  background: var(--mosaic-tile-background);
+}
+
+[data-mosaic-reveal] .camera .collage .row .tile.featured {
+  flex: none;
+  width: calc(100% * var(--mosaic-scale));
+  height: calc(100svh * var(--mosaic-scale));
+}
+
+[data-mosaic-reveal] .camera .collage .row .tile.featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--mosaic-shade, 0);
+  pointer-events: none;
+}
+
+[data-mosaic-reveal] .camera .collage .row .tile img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-mosaic-reveal] .camera .collage .row:not(.outer) .tile:not(.featured) img {
+  left: 50%;
+  right: auto;
+  width: calc((50cqw - var(--mosaic-gap) * 2) * var(--mosaic-scale));
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+[data-mosaic-reveal] .camera .headline {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 32px);
+  margin: 0;
+  padding: 0;
+  color: var(--mosaic-headline-color);
+  font-size: 56px;
+  line-height: 0.98;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  [data-mosaic-reveal] .camera .headline {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .headline {
+    font-size: 32px;
+  }
+}
+
+[data-mosaic-reveal] .camera .headline .line {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--mosaic-headline-color) 0%,
+    var(--mosaic-headline-color) 33.33%,
+    var(--mosaic-sweep-color-1) 40%,
+    var(--mosaic-sweep-color-2) 45%,
+    var(--mosaic-sweep-color-3) 50%,
+    var(--mosaic-sweep-color-4) 55%,
+    var(--mosaic-sweep-color-5) 60%,
+    transparent 66.67%,
+    transparent 100%
+  );
+  background-position: 100% 0%;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(var(--mosaic-sweep-blur));
+}
+
+/* Host integration: allow ScrollTrigger to measure without smooth scrolling. */
+html.mosaic-refreshing {
+  scroll-behavior: auto !important;
+}
+
+/* Clip horizontal overflow without creating a separate scroll container. */
+body:has([data-mosaic-reveal]) {
+  overflow-x: clip;
+}

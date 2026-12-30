@@ -1,0 +1,102 @@
+function mosaicRevealScroll(scope = document) {
+  gsap.registerPlugin(ScrollTrigger);
+  const selector = "[data-mosaic-reveal]";
+  const roots = scope.matches?.(selector)
+    ? [scope]
+    : [...scope.querySelectorAll(selector)];
+
+  const cleanups = roots.map((root) => {
+    root.mosaicRevealCleanup?.();
+    const camera = root.querySelector(".camera");
+    const collage = root.querySelector("[data-collage]");
+    const featured = root.querySelector("[data-featured]");
+    const headline = root.querySelector("[data-mosaic-headline]");
+    const lines = headline ? [...headline.querySelectorAll(".line")] : [];
+    if (!camera || !collage || !featured || !lines.length) {
+      throw new Error("Mosaic Reveal Scroll requires a camera, collage, featured tile, and headline lines.");
+    }
+
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          // Match the native sticky release, including mobile browser chrome.
+          end: () => `+=${root.clientHeight - camera.clientHeight}`,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+      timeline.fromTo(collage,
+        { "--mosaic-scale": 1 },
+        { "--mosaic-scale": 0.5, duration: 0.752, ease: "none" },
+        0,
+      );
+      timeline.fromTo(lines,
+        {
+          backgroundPosition: "100% 0%",
+          filter: () => `blur(${getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim()})`,
+        },
+        {
+          backgroundPosition: "0% 0%",
+          filter: "blur(0px)",
+          duration: 0.32,
+          stagger: 0.10,
+          ease: "none",
+        },
+        0.18,
+      );
+      timeline.fromTo(featured,
+        { "--mosaic-shade": 0 },
+        { "--mosaic-shade": 0.3, duration: 0.26, ease: "none" },
+        0.18,
+      );
+    }, root);
+
+    const cleanup = () => {
+      context.revert();
+      if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+    };
+    root.mosaicRevealCleanup = cleanup;
+    return cleanup;
+  });
+
+  return () => cleanups.forEach((cleanup) => cleanup());
+}
+
+// The site's CSS smooth scrolling prevents ScrollTrigger from resetting the
+// document instantly while measuring. Disable it only during each refresh.
+(() => {
+  const html = document.documentElement;
+  ScrollTrigger.addEventListener("refreshInit", () => html.classList.add("mosaic-refreshing"));
+  ScrollTrigger.addEventListener("refresh", () => html.classList.remove("mosaic-refreshing"));
+
+  const root = document.querySelector("[data-mosaic-reveal]");
+  if (root && "ResizeObserver" in window) {
+    const preceding = [];
+    for (let node = root; node && node !== document.body; node = node.parentElement) {
+      for (let sibling = node.previousElementSibling; sibling; sibling = sibling.previousElementSibling) {
+        preceding.push(sibling);
+      }
+    }
+    const heights = new Map(preceding.map(el => [el, el.getBoundingClientRect().height]));
+    let timer = null;
+    const observer = new ResizeObserver(() => {
+      let changed = false;
+      preceding.forEach(el => {
+        const height = el.getBoundingClientRect().height;
+        if (Math.abs(height - heights.get(el)) > 0.5) {
+          heights.set(el, height);
+          changed = true;
+        }
+      });
+      if (changed) {
+        clearTimeout(timer);
+        timer = setTimeout(() => ScrollTrigger.refresh(), 100);
+      }
+    });
+    preceding.forEach(el => observer.observe(el));
+  }
+})();
+
+const cleanup = mosaicRevealScroll();
