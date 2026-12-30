@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="css/logo-slider.css?v=3" />
   <link rel="stylesheet" href="css/contact-modal.css?v=3" />
   <link rel="stylesheet" href="css/social-rail.css?v=2" />
-  <link rel="stylesheet" href="css/work-grid.css?v=1" />
+  <link rel="stylesheet" href="css/selected-work.css?v=1" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -216,110 +216,142 @@
       </div>
     </section>
 
-    <!-- Details: Cedar work grid (8e34200d5f12463bab43cc9af66d8470). Placeholder content. -->
-    <section class="work-section" id="work-grid" data-work-grid aria-label="Selected work">
-      <div class="container">
-        <div class="work-filter-row">
-          <div class="w-layout-hflex filter-controls">
-            <div class="search-pill icon">
-              <div class="code-embed w-embed"><svg fill="none" height="19" viewBox="0 0 18 19" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="7.75" cy="8.25" r="6.75" stroke="currentColor" stroke-linecap="round"></circle><path d="M12.53 13.03L17 17.5" stroke="currentColor" stroke-linecap="round"></path></svg></div>
-            </div>
-            <div class="filter-pill icon">
-              <div class="code-embed w-embed"><svg fill="none" height="13.72" viewBox="0 0 13 13.72" width="13" xmlns="http://www.w3.org/2000/svg"><path d="M12.4 1.56C12.4 1.14 12.4 0.93 12.32 0.77C12.24 0.63 12.13 0.52 11.99 0.44C11.83 0.36 11.62 0.36 11.19 0.36H1.56C1.14 0.36 0.93 0.36 0.77 0.44C0.63 0.52 0.52 0.63 0.44 0.77C0.36 0.93 0.36 1.14 0.36 1.56V2.12C0.36 2.3 0.36 2.4 0.38 2.48C0.4 2.56 0.43 2.63 0.47 2.7C0.52 2.78 0.58 2.84 0.71 2.97L4.52 6.78C4.65 6.91 4.72 6.97 4.76 7.05C4.81 7.12 4.84 7.19 4.85 7.27C4.88 7.35 4.88 7.44 4.88 7.62V11.2C4.88 11.85 4.88 12.17 5.01 12.36C5.13 12.53 5.31 12.65 5.52 12.68C5.75 12.71 6.04 12.57 6.62 12.28L7.22 11.98C7.46 11.86 7.58 11.8 7.67 11.71C7.75 11.63 7.81 11.53 7.84 11.43C7.88 11.31 7.88 11.17 7.88 10.9V7.63C7.88 7.45 7.88 7.35 7.91 7.27C7.92 7.19 7.95 7.12 8 7.05C8.04 6.97 8.11 6.91 8.23 6.78L8.24 6.78L12.05 2.97C12.18 2.84 12.24 2.78 12.29 2.7C12.33 2.63 12.36 2.56 12.38 2.48C12.4 2.4 12.4 2.31 12.4 2.13V1.56Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-            </div>
-            <div class="filter-pill">
-              <p class="caption">Filter: All</p>
-            </div>
-          </div>
-          <a href="case-studies.html" class="btn-pill dark-on-hover">All Work</a>
+    <!-- Selected work: adapted from bradamedia.com/home -->
+    <section id="selected-work" aria-labelledby="selected-work-title">
+      <div class="sw-inner">
+        <div class="sw-head">
+          <h2 id="selected-work-title" class="sw-title" data-i18n="Selected work">Selected work</h2>
+          <a class="sw-all" href="case-studies.html" data-i18n="All work on the Grid →">All work on the Grid →</a>
         </div>
-        <div class="work-grid w-dyn-list">
-        <div role="list" class="work-row w-dyn-items">
-          <div data-cedar-crop="" data-industry="Design" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 01 — Web design — view case study"></a>
-            <img src="assets/work-grid/01-workspace.jpg?v=1" loading="lazy" decoding="async" width="1600" height="1067" alt="Laptop on a studio desk with notebooks, a lamp and framed artwork" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 01 — Web design</p>
-              <p class="caption white">Placeholder project: a clear, responsive website for a creative studio.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Web design</div></div>
+        <div class="sw-acc">
+          <article class="sw-item is-open" data-project="Tomorrowland" style="--c: #e57f97; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="true" aria-controls="selected-work-1" aria-label="Tomorrowland">
+              <span class="sw-num sw-mono">01</span><span class="sw-name">Tomorrowland</span>
+              <span class="sw-media"><img src="assets/selected-work/tomorrowland.webp?v=1" alt="Tomorrowland, festival by Brada Media" style="object-position: 85% 30%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Pause"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-1">
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Festival">Festival</span>
+                <div>
+                  <p data-i18n="We shoot as part of Tomorrowland&#x27;s own photo team, on the mainstage and across the festival.">We shoot as part of Tomorrowland&#x27;s own photo team, on the mainstage and across the festival.</p>
+                  <div class="sw-foot"><span>Tomorrowland</span><a class="sw-view" href="case-studies.html" aria-label="View project: Tomorrowland"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div data-cedar-crop="" data-industry="Craft" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 02 — Product photography — view case study"></a>
-            <img src="assets/work-grid/02-ceramics.jpg?v=1" loading="lazy" decoding="async" width="1600" height="1067" alt="Ceramic jugs and a dark vase arranged on a wooden table" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 02 — Product photography</p>
-              <p class="caption white">Placeholder project: a series of still-life photographs showing handmade ceramic objects.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Photography</div></div>
+          </article>
+          <article class="sw-item" data-project="Eurovision" style="--c: #c9c3b8; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-2" aria-label="Eurovision">
+              <span class="sw-num sw-mono">02</span><span class="sw-name">Eurovision</span>
+              <span class="sw-media"><img src="assets/selected-work/eurovision.webp?v=1" alt="Eurovision, live show by Brada Media" style="object-position: 50% 32%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open Eurovision"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-2" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Live show">Live show</span>
+                <div>
+                  <p data-i18n="Five host countries, one crew and one standard, season after season.">Five host countries, one crew and one standard, season after season.</p>
+                  <div class="sw-foot"><span>Eurovision</span><a class="sw-view" href="case-studies.html" aria-label="View project: Eurovision"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div data-cedar-crop="" data-industry="Retail" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 03 — Brand identity — view case study"></a>
-            <img src="assets/work-grid/03-shop.jpg?v=1" loading="lazy" decoding="async" width="1600" height="1117" alt="Patterned ceramic bowl on a wooden shelf in a warmly lit shop" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 03 — Brand identity</p>
-              <p class="caption white">Placeholder project: a warm visual identity for a small independent shop.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Branding</div></div>
+          </article>
+          <article class="sw-item" data-project="A State of Trance" style="--c: #88dcd3; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-3" aria-label="A State of Trance">
+              <span class="sw-num sw-mono">03</span><span class="sw-name">A State of Trance</span>
+              <span class="sw-media"><img src="assets/selected-work/a-state-of-trance.webp?v=1" alt="A State of Trance, festival by Brada Media" style="object-position: 50% 40%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open A State of Trance"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-3" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Festival">Festival</span>
+                <div>
+                  <p data-i18n="Armin van Buuren&#x27;s weekend in Rotterdam Ahoy, with the whole team on the floor.">Armin van Buuren&#x27;s weekend in Rotterdam Ahoy, with the whole team on the floor.</p>
+                  <div class="sw-foot"><span>A State of Trance</span><a class="sw-view" href="case-studies.html" aria-label="View project: A State of Trance"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div data-cedar-crop="" data-industry="Design" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 04 — Editorial photography — view case study"></a>
-            <img src="assets/work-grid/04-camera.jpg?v=1" loading="lazy" decoding="async" width="1600" height="1065" alt="Camera screen displaying a still life among printed photographs" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 04 — Editorial photography</p>
-              <p class="caption white">Placeholder project: an editorial photo story with warm light and printed details.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Photography</div></div>
+          </article>
+          <article class="sw-item" data-project="AMF" style="--c: #9ad7ea; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-4" aria-label="AMF">
+              <span class="sw-num sw-mono">04</span><span class="sw-name">AMF</span>
+              <span class="sw-media"><img src="assets/selected-work/amf.webp?v=1" alt="AMF, festival by Brada Media" style="object-position: 50% 50%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open AMF"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-4" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Festival">Festival</span>
+                <div>
+                  <p data-i18n="Amsterdam Music Festival in the Johan Cruijff ArenA during ADE, from the first set to the last.">Amsterdam Music Festival in the Johan Cruijff ArenA during ADE, from the first set to the last.</p>
+                  <div class="sw-foot"><span>AMF</span><a class="sw-view" href="case-studies.html" aria-label="View project: AMF"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div data-cedar-crop="" data-industry="Hospitality" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 05 — Visual identity — view case study"></a>
-            <img src="assets/work-grid/05-coffee.jpg?v=1" loading="lazy" decoding="async" width="1600" height="1200" alt="Cup of coffee beside two notebooks on a white table" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 05 — Visual identity</p>
-              <p class="caption white">Placeholder project: a simple identity and printed stationery for a neighbourhood café.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Branding</div></div>
+          </article>
+          <article class="sw-item" data-project="Dutch Grand Prix" style="--c: #b9b2ad; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-5" aria-label="Dutch Grand Prix">
+              <span class="sw-num sw-mono">05</span><span class="sw-name">Dutch Grand Prix</span>
+              <span class="sw-media"><img src="assets/selected-work/dutch-grand-prix.webp?v=1" alt="Dutch Grand Prix, formula 1 by Brada Media" style="object-position: 50% 60%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open Dutch Grand Prix"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-5" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Formula 1">Formula 1</span>
+                <div>
+                  <p data-i18n="Four days along the track, on the grid and in the paddock.">Four days along the track, on the grid and in the paddock.</p>
+                  <div class="sw-foot"><span>Dutch Grand Prix</span><a class="sw-view" href="case-studies.html" aria-label="View project: Dutch Grand Prix"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div data-cedar-crop="" data-industry="Craft" role="listitem" class="work-card w-dyn-item">
-            <a href="case-studies.html" class="work-card-link w-inline-block" aria-label="Placeholder 06 — Portfolio website — view case study"></a>
-            <img src="assets/work-grid/06-film-cameras.jpg?v=1" loading="lazy" decoding="async" width="1600" height="855" alt="Three vintage film cameras and a book arranged on a grey surface" class="img-cover" />
-            <div class="card-label hidden">
-              <p class="caption white">Placeholder 06 — Portfolio website</p>
-              <p class="caption white">Placeholder project: a portfolio website presenting a photographer&#x27;s work.</p>
-            </div>
-            <div class="overlay"></div>
-            <div class="collection-list-wrapper-2 w-dyn-list">
-              <div class="collection-list-2 w-dyn-items" role="list">
-                <div class="w-dyn-item" role="listitem"><div class="pt-tag">Web design</div></div>
+          </article>
+          <article class="sw-item" data-project="TCS Amsterdam Marathon" style="--c: #8f8a84; --cf: #f1eee9;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-6" aria-label="TCS Amsterdam Marathon">
+              <span class="sw-num sw-mono">06</span><span class="sw-name">TCS Amsterdam Marathon</span>
+              <span class="sw-media"><img src="assets/selected-work/tcs-amsterdam-marathon.webp?v=1" alt="TCS Amsterdam Marathon, sports by Brada Media" style="object-position: 49% 50%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open TCS Amsterdam Marathon"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-6" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Sports">Sports</span>
+                <div>
+                  <p data-i18n="One long day at the Olympic Stadium, from the warm-up to the elite finish.">One long day at the Olympic Stadium, from the warm-up to the elite finish.</p>
+                  <div class="sw-foot"><span>TCS Amsterdam Marathon</span><a class="sw-view" href="case-studies.html" aria-label="View project: TCS Amsterdam Marathon"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </article>
+          <article class="sw-item" data-project="Loreen" style="--c: #88c5dc; --cf: #0b0b0b;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-7" aria-label="Loreen">
+              <span class="sw-num sw-mono">07</span><span class="sw-name">Loreen</span>
+              <span class="sw-media"><img src="assets/selected-work/loreen.webp?v=1" alt="Loreen, artist by Brada Media" style="object-position: 50% 40%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open Loreen"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-7" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Artist">Artist</span>
+                <div>
+                  <p data-i18n="From the Eurovision stage to her own shows, in light and in silhouette.">From the Eurovision stage to her own shows, in light and in silhouette.</p>
+                  <div class="sw-foot"><span>Loreen</span><a class="sw-view" href="case-studies.html" aria-label="View project: Loreen"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="sw-item" data-project="Samsung" style="--c: #c4483f; --cf: #f1eee9;">
+            <button type="button" class="sw-strip" aria-expanded="false" aria-controls="selected-work-8" aria-label="Samsung">
+              <span class="sw-num sw-mono">08</span><span class="sw-name">Samsung</span>
+              <span class="sw-media"><img src="assets/selected-work/samsung.webp?v=1" alt="Samsung, campaign by Brada Media" style="object-position: 50% 40%" loading="lazy" decoding="async" width="800" height="1200"></span>
+            </button>
+            <button type="button" class="sw-toggle" aria-label="Open Samsung"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"></circle></svg><span class="sw-plus" aria-hidden="true">+</span><span class="sw-pause" aria-hidden="true"><i></i><i></i></span><span class="sw-play" aria-hidden="true"></span></button>
+            <div class="sw-body" id="selected-work-8" inert aria-hidden='true'>
+              <div class="sw-panel">
+                <span class="sw-category sw-mono" data-i18n="Campaign">Campaign</span>
+                <div>
+                  <p data-i18n="A campaign shoot on the streets and stairs of Amsterdam.">A campaign shoot on the streets and stairs of Amsterdam.</p>
+                  <div class="sw-foot"><span>Samsung</span><a class="sw-view" href="case-studies.html" aria-label="View project: Samsung"><span data-i18n="View project">View project</span> →</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -530,6 +562,6 @@
   <script src="js/logo-slider.js?v=1" defer></script>
   <script src="js/contact-modal.js?v=3" defer></script>
   <script src="js/social-rail.js?v=1" defer></script>
-  <script src="js/work-grid.js?v=1" defer></script>
+  <script src="js/selected-work.js?v=1" defer></script>
 </body>
 </html>
