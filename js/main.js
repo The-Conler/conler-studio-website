@@ -1,6 +1,6 @@
 /* =========================================================
    Conler — interaction layer
-   Modules: clock · nav · menu · splitText · hero · ticks · GSAP scroll · carousel
+   Modules: clock · nav · menu · splitText · hero · ticks · GSAP scroll
    Vanilla JS with GSAP enhancement.
    ========================================================= */
 
@@ -434,26 +434,6 @@
       );
     }
 
-    $$('.carousel, .carousel-footer').forEach((el, i) => {
-      gsap.fromTo(el,
-        {
-          autoAlpha: 0,
-          y: 56,
-        },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 1.1,
-          delay: i * 0.12,
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 72%',
-            once: true,
-          },
-        }
-      );
-    });
 
     $$('.portfolio__grid').forEach(grid => {
       const cards = $$('.portfolio__item', grid);
@@ -1289,165 +1269,6 @@
     }
   }
 
-  /* ---------- Carousel (3D + drag + keyboard) ---------- */
-  function initCarousel() {
-    const root = $('[data-carousel]');
-    if (!root) return;
-
-    const stage = $('[data-carousel-stage]', root);
-    const track = $('[data-carousel-track]', root);
-    const items = $$('.carousel__item', track);
-    const arrows = $$('[data-carousel-dir]', root);
-    const dots = $$('[data-carousel-dots] .dot', root);
-    if (!items.length) return;
-
-    const total = items.length;
-    let current = 3;
-    const SPACING = () => Math.min(240, window.innerWidth * 0.175);
-
-    const setDots = () => {
-      dots.forEach((d, i) => {
-        const active = i === current;
-        d.classList.toggle('active', active);
-        d.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-    };
-
-    dots.forEach((dot, i) => {
-      dot.setAttribute('role', 'button');
-      dot.setAttribute('tabindex', '0');
-      dot.setAttribute('aria-label', `Go to slide ${i + 1} of ${items.length}`);
-      dot.addEventListener('click', () => {
-        if (i === current) return;
-        current = i;
-        layout();
-      });
-      dot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (i !== current) {
-            current = i;
-            layout();
-          }
-        }
-      });
-    });
-
-    if (stage) stage.setAttribute('aria-live', 'polite');
-
-    const layout = () => {
-      const spacing = SPACING();
-      items.forEach((item, i) => {
-        let pos = (i - current + total) % total;
-        if (pos > total / 2) pos -= total;
-
-        const abs = Math.abs(pos);
-        const scale = 1 - abs * 0.07;
-        const z = pos === 0 ? 0 : -abs * 60;
-        const rotY = pos * -6;
-        const opacity = abs > 2 ? 0 : 1;
-
-        item.style.transform = `translate(-50%, -50%) translate3d(${pos * spacing}px, 0, ${z}px) scale(${scale}) rotateY(${rotY}deg)`;
-        item.style.opacity = String(opacity);
-        item.style.zIndex = String(10 - abs);
-        item.classList.toggle('is-active', pos === 0);
-      });
-      setDots();
-    };
-
-    // Initial paint without transitions; enable transitions after first frame.
-    items.forEach(item => { item.style.transition = 'none'; });
-    layout();
-    requestAnimationFrame(() => {
-      items.forEach(item => {
-        item.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms cubic-bezier(0.22, 1, 0.36, 1)';
-      });
-    });
-
-    const step = (dir) => {
-      current = (current + dir + total) % total;
-      layout();
-    };
-
-    arrows.forEach(btn => {
-      // Stop pointerdown from bubbling to the stage's drag handler, which would
-      // setPointerCapture on the stage and steal the resulting click.
-      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const dir = parseInt(btn.dataset.carouselDir, 10) || 0;
-        step(dir);
-      });
-    });
-
-    // Keyboard
-    root.tabIndex = 0;
-    root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    });
-
-    // Drag / swipe — pointer events
-    let dragging = false;
-    let startX = 0;
-    let lastX = 0;
-    let movedAt = 0;
-    const DRAG_THRESHOLD = 60;
-
-    const onDown = (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
-      dragging = true;
-      startX = e.clientX;
-      lastX = e.clientX;
-      movedAt = Date.now();
-      stage.classList.add('is-dragging');
-      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
-    };
-    const onMove = (e) => {
-      if (!dragging) return;
-      lastX = e.clientX;
-      const dx = e.clientX - startX;
-      // micro-feedback: nudge track slightly
-      track.style.transform = `translate3d(${Math.max(-40, Math.min(40, dx * 0.18))}px, 0, 0)`;
-    };
-    const onUp = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove('is-dragging');
-      track.style.transform = '';
-      const dx = lastX - startX;
-      const elapsed = Date.now() - movedAt;
-      if (Math.abs(dx) > DRAG_THRESHOLD && elapsed < 700) {
-        step(dx < 0 ? 1 : -1);
-      } else if (Math.abs(dx) > 140) {
-        step(dx < 0 ? 1 : -1);
-      }
-    };
-
-    stage.addEventListener('pointerdown', onDown);
-    stage.addEventListener('pointermove', onMove);
-    stage.addEventListener('pointerup', onUp);
-    stage.addEventListener('pointercancel', onUp);
-    stage.addEventListener('pointerleave', onUp);
-
-    // Click a side item to jump directly to it
-    items.forEach((item, i) => {
-      item.addEventListener('click', () => {
-        if (i === current) return;
-        if (Math.abs(lastX - startX) > 8) return; // suppress click after drag
-        current = i;
-        layout();
-      });
-    });
-
-    // Reflow on resize
-    let resizeRaf;
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(layout);
-    });
-  }
-
   /* ---------- Portfolio archive filters ---------- */
   function initPortfolio() {
     const grid = $('[data-portfolio-grid]');
@@ -1933,7 +1754,6 @@
     initSplitWords();
     if (!initGsapScroll()) initRevealFallback();
     initHeroInteraction();
-    initCarousel();
     initPortfolio();
     initContact();
     initContactPanel();
