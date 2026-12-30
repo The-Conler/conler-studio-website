@@ -1,3 +1,15 @@
+/* Shared by the mosaic headline and the logo slider heading. */
+[data-mosaic-reveal],
+.logos .tk-head .logos__caption {
+  --mosaic-headline-color: #fffdfa;
+  --mosaic-sweep-blur: 3px;
+  --mosaic-sweep-color-1: #ffe0b8;
+  --mosaic-sweep-color-2: #f3bf91;
+  --mosaic-sweep-color-3: #e7a278;
+  --mosaic-sweep-color-4: #d5886b;
+  --mosaic-sweep-color-5: #bd7270;
+}
+
 [data-mosaic-reveal],
 [data-mosaic-reveal] * {
   box-sizing: border-box;
@@ -6,13 +18,6 @@
 [data-mosaic-reveal] {
   --mosaic-gap: 12px;
   --mosaic-radius: 3px;
-  --mosaic-headline-color: #fffdfa;
-  --mosaic-sweep-blur: 3px;
-  --mosaic-sweep-color-1: #ffe0b8;
-  --mosaic-sweep-color-2: #f3bf91;
-  --mosaic-sweep-color-3: #e7a278;
-  --mosaic-sweep-color-4: #d5886b;
-  --mosaic-sweep-color-5: #bd7270;
   --mosaic-background: rgb(12, 10, 9);
   --mosaic-tile-background: rgb(32, 30, 29);
 
@@ -112,7 +117,8 @@
   transform: translateX(-50%);
 }
 
-[data-mosaic-reveal] .camera .headline {
+[data-mosaic-reveal] .camera .headline,
+.logos .tk-head .logos__caption {
   position: relative;
   z-index: 1;
   width: calc(100% - 32px);
@@ -127,7 +133,8 @@
 
 /* Keep the single-line headline clear of the fixed social rail. */
 @media (min-width: 768px) and (max-width: 1100px) {
-  body:has(.conler-social-rail) [data-mosaic-reveal] .camera .headline {
+  body:has(.conler-social-rail) [data-mosaic-reveal] .camera .headline,
+  body:has(.conler-social-rail) .logos .tk-head .logos__caption {
     width: calc(100% - 192px);
     font-size: min(56px, calc((100cqw - 200px) / 12.3));
   }
@@ -140,7 +147,8 @@
   }
 }
 
-[data-mosaic-reveal] .camera .headline .line {
+[data-mosaic-reveal] .camera .headline .line,
+.logos .tk-head .logos__caption .line {
   display: block;
   width: fit-content;
   margin-inline: auto;
@@ -206,7 +214,8 @@ body:has([data-mosaic-reveal]) {
 }
 
 /* Contact call to action */
-[data-mosaic-reveal] .camera .headline .line .highlight-text {
+[data-mosaic-reveal] .camera .headline .line .highlight-text,
+.logos .tk-head .logos__caption .line .highlight-text {
   font-family: 'Migra', serif;
   font-style: italic;
   color: inherit;

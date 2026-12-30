@@ -218,3 +218,47 @@
 .logos .tk-window {
   margin: var(--s-5) 0;
 }
+
+/* Logo slider heading shares the mosaic headline and its gradient sweep. */
+.logos .tk-head {
+  container-type: inline-size;
+}
+.logos .tk-head .logos__caption {
+  display: flow-root;
+  margin: 0 auto var(--s-5);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  pointer-events: auto;
+}
+@media (min-width: 768px) {
+  .logos .tk-head .logos__caption,
+  body:has(.conler-social-rail) .logos .tk-head .logos__caption {
+    /* This heading is longer than the mosaic headline; keep it on one line. */
+    font-size: min(56px, calc((100cqw - 64px) / 17.4));
+  }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  body:has(.conler-social-rail) .logos .tk-head .logos__caption {
+    font-size: min(56px, calc((100cqw - 200px) / 17.4));
+  }
+}
+@media (max-width: 767px) {
+  .logos .tk-head .logos__caption {
+    width: calc(100% - 96px);
+    font-size: clamp(28px, 8.4vw, 36px);
+    line-height: 1.08;
+    margin-bottom: var(--s-5);
+    text-wrap: balance;
+  }
+  .logos .tk-head .logos__caption .line {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logos .tk-head .logos__caption .line {
+    background-position: 0% 0%;
+    filter: none;
+  }
+}

@@ -1,3 +1,13 @@
+// Shared gradient sweep for the mosaic headline and the logo slider heading.
+const mosaicSweepFrom = (root) => ({
+  backgroundPosition: "100% 0%",
+  filter: () => "blur(" + getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim() + ")",
+});
+const MOSAIC_SWEEP_TO = {
+  backgroundPosition: "0% 0%",
+  filter: "blur(0px)",
+};
+
 function mosaicRevealScroll(scope = document) {
   gsap.registerPlugin(ScrollTrigger);
   const selector = "[data-mosaic-reveal]";
@@ -44,16 +54,8 @@ function mosaicRevealScroll(scope = document) {
         0,
       );
       timeline.fromTo(lines,
-        {
-          backgroundPosition: "100% 0%",
-          filter: () => `blur(${getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim()})`,
-        },
-        {
-          backgroundPosition: "0% 0%",
-          filter: "blur(0px)",
-          duration: 0.42,
-          ease: "none",
-        },
+        mosaicSweepFrom(root),
+        { ...MOSAIC_SWEEP_TO, duration: 0.42, ease: "none" },
         0.18,
       );
       timeline.fromTo(featured,
@@ -160,3 +162,59 @@ function mosaicRevealScroll(scope = document) {
 })();
 
 const cleanup = mosaicRevealScroll();
+
+// The logo slider heading plays the same sweep once, when it scrolls into view.
+(() => {
+  const heading = document.querySelector("#tk-heading");
+  const line = heading?.querySelector(".line");
+  if (!line) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let observer = null;
+  let tween = null;
+  const show = () => {
+    observer?.disconnect();
+    tween?.kill();
+    line.style.backgroundPosition = "0% 0%";
+    line.style.filter = "none";
+  };
+
+  const renderTranslation = () => {
+    const i18n = window.conlerI18n;
+    if (!i18n || typeof i18n.t !== "function") return;
+    const translated = i18n.t(heading.getAttribute("data-i18n"));
+    const match = translated.match(/coffee|caffè|caffe|koffie/iu);
+    line.setAttribute("data-no-i18n", "");
+    line.replaceChildren();
+    if (!match) {
+      line.textContent = translated;
+      return;
+    }
+    const em = document.createElement("em");
+    em.className = "highlight-text";
+    em.textContent = match[0];
+    line.append(
+      document.createTextNode(translated.slice(0, match.index)),
+      em,
+      document.createTextNode(translated.slice(match.index + match[0].length))
+    );
+  };
+  renderTranslation();
+  document.addEventListener("conler:langchange", renderTranslation);
+
+  if (reduced.matches || !("IntersectionObserver" in window)) {
+    show();
+    return;
+  }
+  observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    tween = gsap.fromTo(line, mosaicSweepFrom(heading), {
+      ...MOSAIC_SWEEP_TO,
+      duration: 1.2,
+      ease: "power2.inOut",
+      onComplete: () => { line.style.filter = "none"; },
+    });
+  }, { threshold: 1, rootMargin: "0px 0px -10% 0px" });
+  observer.observe(heading);
+  reduced.addEventListener("change", () => { if (reduced.matches) show(); });
+})();
