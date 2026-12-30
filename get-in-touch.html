@@ -27,68 +27,134 @@
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <link rel="stylesheet" href="css/style.css?v=71" />
+  <link rel="stylesheet" href="css/style.css?v=72" />
+  <link rel="stylesheet" href="css/navigation-01.css?v=72" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav" data-nav>
-    <a class="nav__brand" href="index.html#hero" aria-label="Conler — home">
-      <img src="assets/conler-logo.svg" alt="Conler" decoding="async" />
-      <span>Conler</span>
-      <small>est. Sardinia</small>
-    </a>
+  <header class="navigation-01-header">
+    <div class="header-shell">
+      <div class="header-bar" aria-hidden="true"></div>
+      <div class="header-content">
+        <a class="logo" href="index.html" aria-label="Conler — home"><span>Conler</span></a>
 
-    <nav class="nav__links" aria-label="Section navigation">
-      <a href="about-us.html">About us</a>
-      <a href="diary.html">Diary</a>
-      <a href="case-studies.html">Case Studies</a>
-      <a href="consulenze.html">Consulenze</a>
-      <a href="get-in-touch.html">Get in touch</a>
-    </nav>
+        <nav class="navigation-01" id="navigation-01" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a class="nav-item" href="about-us.html">About us</a></li>
+            <li><a class="nav-item" href="diary.html">Diary</a></li>
+            <li>
+              <button type="button" class="nav-item" data-flyout="cases" aria-expanded="false" aria-haspopup="true" aria-controls="nav-panel-cases">
+                Case Studies
+                <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="nav-accordion" data-accordion="cases">
+                <div class="nav-accordion__inner"></div>
+              </div>
+            </li>
+            <li data-contact-slot class="nav-contact">
+              <div class="nav-accordion" data-accordion="contact">
+                <div class="nav-accordion__inner"></div>
+              </div>
+            </li>
+          </ul>
 
-    <div class="nav__meta" aria-hidden="true">
-      <span class="nav__time" data-clock></span>
-      <span class="nav__dot"></span>
-      <span>Cagliari, IT</span>
-    </div>
+          <span class="nav-hover-bg" aria-hidden="true"></span>
 
-    <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="nav__toggle-label">
-        <span data-menu-label-open>Menu</span>
-        <span data-menu-label-close>Close</span>
-      </span>
-      <span class="nav__toggle-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-  </header>
+          <div class="nav-flyout" hidden>
+            <div class="nav-flyout__bg" aria-hidden="true"></div>
+            <div class="nav-flyout__viewport">
+              <div class="nav-flyout__panel nav-flyout__panel--featured" id="nav-panel-cases" data-panel="cases">
+                <div class="nav-dropdown__inner">
+                  <a class="nav-featured__card" href="work-sorelle-carboni.html">
+                    <img class="nav-featured__image" src="assets/sorelle-carboni-hero.jpg" alt="" decoding="async" />
+                    <span class="nav-featured__content">
+                      <span class="nav-dropdown__title">Sorelle Carboni</span>
+                      <span class="nav-dropdown__description">A warm brand identity and digital home for a family-run Sardinian guest house.</span>
+                    </span>
+                  </a>
+                  <a class="nav-featured__card" href="work-abu-dhabi.html">
+                    <img class="nav-featured__image" src="assets/abu-dhabi-1.jpg" alt="" decoding="async" />
+                    <span class="nav-featured__content">
+                      <span class="nav-dropdown__title">Abu Dhabi Desert Challenge</span>
+                      <span class="nav-dropdown__description">Behind-the-scenes content revealing the logistics behind the race.</span>
+                    </span>
+                  </a>
+                </div>
+                <a class="nav-featured__all" href="case-studies.html"><span>All case studies</span><span aria-hidden="true">→</span></a>
+              </div>
 
-  <div class="menu" id="menu" aria-hidden="true" data-menu>
-    <div class="menu__inner">
-      <div class="menu__header">
-        <a class="menu__brand" href="index.html#hero" aria-label="Conler — home">
-          <img src="assets/conler-logo.svg" alt="Conler" decoding="async" />
-          <span>Conler</span>
-        </a>
-        <button class="menu__close" type="button" aria-label="Close menu" data-menu-close>
-          <span class="menu__close-icon" aria-hidden="true"></span>
+              <div class="nav-flyout__panel nav-flyout__panel--simple" id="nav-panel-contact" data-panel="contact">
+                <div class="nav-dropdown__inner">
+                  <span class="nav-dropdown__pill" aria-hidden="true"></span>
+                  <ul class="nav-dropdown__list">
+                    <li><a class="nav-dropdown__item" href="get-in-touch.html"><span class="nav-dropdown__title">Contatto diretto</span><span class="nav-dropdown__description">Telefono, WhatsApp, email o modulo</span></a></li>
+                    <li><a class="nav-dropdown__item" href="consulenze.html"><span class="nav-dropdown__title">Consulenze</span><span class="nav-dropdown__description">Prenota una consulenza</span></a></li>
+                    <li><a class="nav-dropdown__item" href="work-with-us.html"><span class="nav-dropdown__title">Work with us</span><span class="nav-dropdown__description">Per aziende e partner</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <button type="button" class="nav-item cta" data-flyout="contact" aria-expanded="false" aria-haspopup="true" aria-controls="nav-panel-contact">
+          <span>Get in touch</span>
+          <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+
+        <button type="button" class="cta cta--mobile" data-contact-shortcut aria-controls="navigation-01">
+          <span>Get in touch</span>
+        </button>
+
+        <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="navigation-01" aria-label="Open menu">
+          <span class="nav-menu-toggle__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </div>
-      <nav class="menu__nav" aria-label="Primary">
-        <ul class="menu__list">
-          <li><a href="about-us.html" data-menu-link><span class="menu__label"><span class="menu__label-base">About us</span></span><span class="menu__arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="diary.html" data-menu-link><span class="menu__label"><span class="menu__label-base">Diary</span></span><span class="menu__arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="case-studies.html" data-menu-link><span class="menu__label"><span class="menu__label-base">Case Studies</span></span><span class="menu__arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="consulenze.html" data-menu-link><span class="menu__label"><span class="menu__label-base">Consulenze</span></span><span class="menu__arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="get-in-touch.html" data-menu-link><span class="menu__label"><span class="menu__label-base">Get in touch</span></span><span class="menu__arrow" aria-hidden="true">↗</span></a></li>
-        </ul>
-      </nav>
     </div>
-  </div>
+  </header>
+
 
   <main id="main" style="min-height: calc(100vh - 110px); padding: 120px 24px 80px;">
     <h1>Get in touch</h1>
+
+    <h2>Telefono</h2>
+    <p><a href="tel:+393501818209">+39 350 18 18 209</a></p>
+    <p><a href="tel:+31623459248">+31 6 234 59248</a></p>
+
+    <h2>WhatsApp</h2>
+    <p><a href="https://wa.me/393501818209" target="_blank" rel="noopener">WhatsApp</a></p>
+
+    <h2>Email</h2>
+    <p><a href="mailto:conlerstudio@gmail.com">conlerstudio@gmail.com</a></p>
+
+    <h2>Scrivici</h2>
+    <form id="contact-form" action="mailto:conlerstudio@gmail.com" method="post" enctype="text/plain">
+      <p>
+        <label for="contact-name">Nome</label><br />
+        <input id="contact-name" name="nome" type="text" autocomplete="given-name" required />
+      </p>
+      <p>
+        <label for="contact-surname">Cognome</label><br />
+        <input id="contact-surname" name="cognome" type="text" autocomplete="family-name" required />
+      </p>
+      <p>
+        <label for="contact-company">Azienda (facoltativo)</label><br />
+        <input id="contact-company" name="azienda" type="text" autocomplete="organization" />
+      </p>
+      <p>
+        <label for="contact-phone">Numero di telefono</label><br />
+        <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" required />
+      </p>
+      <p>
+        <label for="contact-email">Email</label><br />
+        <input id="contact-email" name="email" type="email" autocomplete="email" required />
+      </p>
+      <p><button type="submit">Invia</button></p>
+      <p id="contact-form-status" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
   <footer class="legal-footer">
@@ -109,6 +175,54 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
-  <script src="js/main.js?v=71" defer></script>
+  <script src="js/main.js?v=72" defer></script>
+  <script src="js/navigation-01.js?v=72" defer></script>
+  <script>
+    (() => {
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+      const status = document.getElementById('contact-form-status');
+      const fields = ['nome', 'cognome', 'azienda', 'telefono', 'email'];
+
+      const validate = () => {
+        fields.forEach((name) => {
+          const field = form.elements.namedItem(name);
+          field.setCustomValidity('');
+          const value = field.value.trim();
+          if (field.required && !value) {
+            field.setCustomValidity('Compila questo campo.');
+          } else if (name === 'telefono') {
+            const digits = value.replace(/\D/g, '');
+            if (!/^[+0-9().\s/-]+$/.test(value) || digits.length < 6 || digits.length > 15) {
+              field.setCustomValidity('Inserisci un numero di telefono valido.');
+            }
+          } else if (name === 'email' && field.validity.typeMismatch) {
+            field.setCustomValidity('Inserisci un indirizzo email valido.');
+          }
+        });
+      };
+
+      form.addEventListener('input', (event) => {
+        if (event.target.setCustomValidity) event.target.setCustomValidity('');
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        validate();
+        if (!form.reportValidity()) return;
+        const data = Object.fromEntries(fields.map((name) => [name, form.elements.namedItem(name).value.trim()]));
+        const subject = encodeURIComponent('Richiesta di contatto Conler — ' + data.nome + ' ' + data.cognome);
+        const body = encodeURIComponent([
+          'Nome: ' + data.nome,
+          'Cognome: ' + data.cognome,
+          'Azienda: ' + (data.azienda || '—'),
+          'Numero di telefono: ' + data.telefono,
+          'Email: ' + data.email
+        ].join('\n'));
+        status.textContent = 'Si sta aprendo la tua app di posta. Invia il messaggio da lì per completare la richiesta.';
+        window.location.href = 'mailto:conlerstudio@gmail.com?subject=' + subject + '&body=' + body;
+      });
+    })();
+  </script>
 </body>
 </html>

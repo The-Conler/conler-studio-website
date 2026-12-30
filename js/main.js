@@ -1,6 +1,6 @@
 /* =========================================================
    Conler — interaction layer
-   Modules: clock · nav · menu · splitText · hero · ticks · GSAP scroll
+   Modules: clock · splitText · hero · ticks · GSAP scroll
    Vanilla JS with GSAP enhancement.
    ========================================================= */
 
@@ -76,168 +76,6 @@
     };
     tick();
     setInterval(tick, 30000);
-  }
-
-  /* ---------- Fullscreen menu ---------- */
-  function initMenu() {
-    const toggle = $('[data-menu-toggle]');
-    const menu = $('[data-menu]');
-    const nav = $('[data-nav]');
-    if (!toggle || !menu) return;
-
-    const links = $$('[data-menu-link]', menu);
-    const closeBtns = $$('[data-menu-close]', menu);
-    const menuHeader = $('.menu__header', menu);
-    let menuTl = null;
-
-    const setOpen = (open) => {
-      if (!window.gsap || prefersReduced) {
-        toggle.setAttribute('aria-expanded', String(open));
-        menu.setAttribute('aria-hidden', String(!open));
-        menu.classList.toggle('is-open', open);
-        document.body.classList.toggle('menu-open', open);
-        if (nav) nav.classList.toggle('menu-active', open);
-        return;
-      }
-
-      if (menuTl) menuTl.kill();
-
-      const menuItems = [menuHeader, ...links].filter(Boolean);
-      toggle.setAttribute('aria-expanded', String(open));
-      document.body.classList.toggle('menu-open', open);
-
-      if (open) {
-        if (nav) nav.classList.add('menu-active');
-        menu.classList.add('is-open');
-        menu.setAttribute('aria-hidden', 'false');
-
-        const measureRect = menu.getBoundingClientRect();
-        const PILL_W = 300;
-        const PILL_H = 54;
-        const rightInset = Math.max(0, ((measureRect.width - PILL_W) / measureRect.width) * 100);
-        const bottomInset = Math.max(0, ((measureRect.height - PILL_H) / measureRect.height) * 100);
-
-        gsap.set(menu, {
-          transition: 'none',
-          autoAlpha: 0,
-          clipPath: `inset(0 ${rightInset}% ${bottomInset}% 0 round 999px)`,
-        });
-        gsap.set(menuHeader, {
-          transition: 'none',
-          autoAlpha: 0,
-          y: 6,
-          filter: 'blur(6px)',
-        });
-        gsap.set(links, {
-          transition: 'none',
-          autoAlpha: 0,
-          x: 44,
-          y: 0,
-          filter: 'blur(8px)',
-        });
-
-        menuTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-        menuTl
-          .to(menu, { autoAlpha: 1, duration: 0.22, ease: 'power2.out' }, 0)
-          .to(menu, {
-            clipPath: 'inset(0 0% 0% 0 round 20px)',
-            duration: 0.85,
-            ease: 'expo.out',
-          }, 0)
-          .to(menuHeader, {
-            autoAlpha: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration: 0.55,
-            ease: 'power3.out',
-          }, 0.28)
-          .to(links, {
-            autoAlpha: 1,
-            x: 0,
-            filter: 'blur(0px)',
-            duration: 0.95,
-            stagger: 0.085,
-            ease: 'expo.out',
-          }, 0.38);
-      } else {
-        const measureRect = menu.getBoundingClientRect();
-        const PILL_W = 300;
-        const PILL_H = 54;
-        const rightInset = Math.max(0, ((measureRect.width - PILL_W) / measureRect.width) * 100);
-        const bottomInset = Math.max(0, ((measureRect.height - PILL_H) / measureRect.height) * 100);
-
-        menuTl = gsap.timeline({
-          defaults: { ease: 'expo.inOut' },
-          onComplete: () => {
-            menu.classList.remove('is-open');
-            menu.setAttribute('aria-hidden', 'true');
-            if (nav) nav.classList.remove('menu-active');
-            gsap.set([menu, ...menuItems], { clearProps: 'all' });
-          },
-        });
-
-        menuTl
-          .to(links.slice().reverse(), {
-            autoAlpha: 0,
-            x: 36,
-            filter: 'blur(5px)',
-            duration: 0.45,
-            stagger: 0.05,
-            ease: 'expo.in',
-          }, 0)
-          .to(menuHeader, {
-            autoAlpha: 0,
-            y: -4,
-            filter: 'blur(4px)',
-            duration: 0.3,
-            ease: 'power2.in',
-          }, 0.12)
-          .to(menu, {
-            clipPath: `inset(0 ${rightInset}% ${bottomInset}% 0 round 999px)`,
-            duration: 0.95,
-            ease: 'expo.inOut',
-          }, 0.18)
-          .add(() => {
-            if (nav) nav.classList.remove('menu-active');
-          }, 0.7)
-          .to(menu, {
-            autoAlpha: 0,
-            duration: 0.32,
-            ease: 'power2.in',
-          }, 0.78);
-      }
-    };
-
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isOpen);
-    });
-
-    closeBtns.forEach(b => b.addEventListener('click', () => setOpen(false)));
-
-    links.forEach(link => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menu.classList.contains('is-open')) return;
-      if (menu.contains(e.target) || toggle.contains(e.target)) return;
-      setOpen(false);
-    });
-
-    if (nav) {
-      const onScroll = () => {
-        nav.classList.toggle('is-scrolled', window.scrollY > 40);
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-    }
   }
 
   /* ---------- Split heading lines into reveal-wrappers ---------- */
@@ -1432,7 +1270,6 @@
     const marqueeTrack = $('.contact-panel__marquee-track', panel);
     const form = $('[data-cp-form]', panel);
     const formInputs = form ? $$('input[required], textarea[required]', form) : [];
-    const menu = $('[data-menu]');
 
     const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -1500,11 +1337,6 @@
       panel.setAttribute('aria-hidden', 'false');
       setBodyLock(true);
       document.addEventListener('keydown', trapFocus);
-
-      if (menu && menu.classList.contains('is-open')) {
-        const toggle = $('[data-menu-toggle]');
-        if (toggle) toggle.click();
-      }
 
       if (prefersReduced || !window.gsap) {
         const firstInput = $('input, textarea', panel);
@@ -1651,7 +1483,6 @@
   const boot = () => {
     initIntro();
     initClock();
-    initMenu();
     initSplitHero();
     initSplitWords();
     if (!initGsapScroll()) initRevealFallback();
