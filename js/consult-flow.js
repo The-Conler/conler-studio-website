@@ -421,6 +421,17 @@
   let pdfBusy = false;
   function downloadPdf(statusEl) {
     if (pdfBusy) return;
+    if ((!window.ConlerBriefPdf || !window.jspdf || !window.jspdf.jsPDF || !window.CONLER_PDF_FONTS) && window.ConlerConsultPdfLoader) {
+      const activeSession = session;
+      pdfBusy = true;
+      window.ConlerConsultPdfLoader().catch(err => console.error(err)).finally(() => {
+        pdfBusy = false;
+        if (activeSession !== session) return;
+        if (window.ConlerBriefPdf && window.jspdf && window.jspdf.jsPDF && window.CONLER_PDF_FONTS) downloadPdf(statusEl);
+        else if (statusEl) statusEl.textContent = 'Il generatore PDF non è pronto.';
+      });
+      return;
+    }
     if (!window.ConlerBriefPdf || !window.jspdf || !window.jspdf.jsPDF) { if (statusEl) statusEl.textContent = 'Il generatore PDF non è pronto.'; return; }
     pdfBusy = true;
     try {
@@ -1069,8 +1080,10 @@
     if (screen && screen.wlValidate && !screen.wlValidate()) return;
     advance();
   }
+  let session = 0;
   async function advance() {
     if (busy) return;
+    const activeSession = session;
     refresh();
     const s = current();
     if (s.kind === 'review' || s.kind === 'done') return;
@@ -1079,6 +1092,7 @@
     const from = screen;
     setBusy(true);
     await new Promise(r => later(r, delay));
+    if (activeSession !== session) return;
     busy = false;
     if (from !== screen) return;
     refresh();
@@ -1086,12 +1100,15 @@
   }
   async function send() {
     if (busy) return;
+    const activeSession = session;
     const btn = screen.querySelector('[data-consult-send]');
     busy = true;
     btn.setAttribute('data-send-state', 'busy');
     await new Promise(r => later(r, 700));
+    if (activeSession !== session) return;
     btn.setAttribute('data-send-state', 'done');
     await new Promise(r => later(r, reduced.matches ? 0 : 550));
+    if (activeSession !== session) return;
     busy = false;
     sendMail();
     go(steps.length - 1);
@@ -1100,33 +1117,87 @@
 
   /* ---------------- open / close ---------------- */
   let closing = 0, opener = null;
-  const cover = document.querySelector('[data-consult-cover]');
+  const standalone = document.body.classList.contains('consult-page');
+  let overflow = '', bodyOverflow = '';
+
+  function reset() {
+    session++;
+    state = freshState();
+    steps = buildSteps();
+    index = 0; reachedId = null; history = [];
+    busy = false; sentBrief = null;
+    screen = null;
+    body.textContent = '';
+    asBox.hidden = true;
+    asName.textContent = '';
+    delete root.dataset.lastMailto;
+    delete root.dataset.lastPdf;
+  }
+
   function open(trigger) {
+    /* Every new opening starts with an empty form. Nothing is saved as a draft. */
+    if (dialog.open && dialog.hasAttribute('data-shown')) return;
     clearTimeout(closing);
     opener = trigger || null;
-    if (current() && current().kind === 'done') { state = freshState(); steps = buildSteps(); index = 0; reachedId = null; sentBrief = null; }
+    reset();
     if (!dialog.open) {
+      overflow = document.documentElement.style.overflow;
+      bodyOverflow = document.body.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      /* The nav closes its mobile menu on the same click and resets the scroll lock afterwards. */
+      later(() => {
+        if (dialog.open) {
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+        }
+      }, 0);
       dialog.showModal();
-      document.body.classList.remove('is-cover');
-      if (screen) { screen.remove(); screen = null; }
-      body.textContent = '';
-      render();
+      if (standalone) document.body.classList.remove('is-cover');
     }
+    stopSweep();
+    render();
     void dialog.offsetWidth;
     dialog.setAttribute('data-shown', '');
     focusStep();
   }
   function close() {
-    if (!dialog.open) return;
+    if (!dialog.open || !dialog.hasAttribute('data-shown')) return;
+    session++;
+    busy = false;
     dialog.removeAttribute('data-shown');
     closing = later(() => {
       dialog.close();
-      document.body.classList.add('is-cover');
-      document.documentElement.classList.remove('consult-skip-cover');
-      if (location.hash === '#brief') window.history.replaceState(null, '', location.pathname + location.search);
-      busy = false; stopSweep();
-      const start = document.querySelector('[data-consult-start]');
-      if (start) start.focus({ preventScroll: true });
+      document.documentElement.style.overflow = overflow;
+      document.body.style.overflow = bodyOverflow;
+      reset();
+      stopSweep();
+      if (standalone) {
+        document.body.classList.add('is-cover');
+        document.documentElement.classList.remove('consult-skip-cover');
+        if (location.hash === '#brief') window.history.replaceState(null, '', location.pathname + location.search);
+      }
+      const visible = el => !!el && document.contains(el) && el.getClientRects().length &&
+        getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]');
+      let target = visible(opener) ? opener : null;
+      if (!target && opener) {
+        const li = opener.closest('li');
+        const trig = li && li.querySelector('[data-flyout]');
+        if (visible(trig)) target = trig;
+      }
+      if (!target && standalone) {
+        const start = document.querySelector('[data-consult-start]');
+        if (visible(start)) target = start;
+      }
+      if (!target) {
+        const t = document.querySelector('.navigation-01 [data-flyout="contact"]');
+        if (visible(t)) target = t;
+      }
+      if (!target && matchMedia('(max-width: 900px)').matches) {
+        const toggle = document.querySelector('.nav-menu-toggle');
+        if (visible(toggle)) target = toggle;
+      }
+      if (target) target.focus({ preventScroll: true });
     }, reduced.matches ? 0 : 150);
   }
 
@@ -1168,7 +1239,8 @@
     raf = requestAnimationFrame(frame);
   }
 
-  document.querySelector('[data-consult-start]').addEventListener('click', e => open(e.currentTarget));
+  const startButton = document.querySelector('[data-consult-start]');
+  if (startButton) startButton.addEventListener('click', e => open(e.currentTarget));
   $('[data-wl-close]').addEventListener('click', close);
   back.addEventListener('click', () => { if (index === 0 || current().kind === 'done') return; busy = false; refresh(); go(index - 1); });
   forward.addEventListener('click', () => {
@@ -1191,9 +1263,22 @@
   });
 
   /* Preserve direct links to consulenze.html#brief. */
-  if (location.hash === '#brief') open(null);
-  else document.documentElement.classList.remove('consult-skip-cover');
-  window.addEventListener('hashchange', () => { if (location.hash === '#brief') open(null); });
+  if (standalone) {
+    if (location.hash === '#brief') open(null);
+    else document.documentElement.classList.remove('consult-skip-cover');
+    window.addEventListener('hashchange', () => { if (location.hash === '#brief') open(null); });
+  }
+  /* A page restored from the back/forward cache must also start with an empty form. */
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    const wasOpen = dialog.open;
+    if (wasOpen) {
+      clearTimeout(closing);
+      dialog.setAttribute('data-shown', '');
+      reset();
+      render();
+    } else reset();
+  });
 
   /* debug/testing hook */
   window.ConsulenzeFlow = { steps: () => steps.map(s => ({ id: s.id, kind: s.kind, group: s.group })), index: () => index, state: () => state, open };
