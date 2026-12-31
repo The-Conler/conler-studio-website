@@ -76,6 +76,63 @@
     });
   });
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let hoverTimer = null;
+  let hoverIndex = -1;
+  let lastX = null;
+  let lastY = null;
+
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    hoverTimer = null;
+    hoverIndex = -1;
+  }
+
+  function hoverPanel(target) {
+    const item = target && target.closest ? target.closest(".sw-item") : null;
+    return item ? items.indexOf(item) : -1;
+  }
+
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    const moved = lastX !== event.clientX || lastY !== event.clientY;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    if (!canHover.matches || mobile.matches) {
+      cancelHover();
+      return;
+    }
+    if (!acc.contains(event.target)) {
+      cancelHover();
+      return;
+    }
+    // Panels sliding under a stationary cursor must not open another panel.
+    if (!moved) return;
+    const index = hoverPanel(event.target);
+    if (index === hoverIndex && index !== -1) return;
+    cancelHover();
+    if (index === -1 || index === current) return;
+    hoverIndex = index;
+    hoverTimer = setTimeout(() => {
+      hoverTimer = null;
+      hoverIndex = -1;
+      if (!canHover.matches || mobile.matches || index === current) return;
+      if (hoverPanel(document.elementFromPoint(lastX, lastY)) !== index) return;
+      if (!hovered) {
+        hovered = true;
+        sync();
+      }
+      open(index, true);
+    }, 140);
+  }, { passive: true });
+
+  acc.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") cancelHover();
+  });
+  acc.addEventListener("click", cancelHover, true);
+  canHover.addEventListener("change", cancelHover);
+  mobile.addEventListener("change", cancelHover);
+
   acc.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse" && !hovered) {
       hovered = true;

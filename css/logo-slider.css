@@ -109,8 +109,7 @@
   --tk-spring: linear(0, .0234, .0803, .1589, .2493, .3442, .4381, .5274, .6097, .6836, .7486, .8046, .8519, .8912, .9232, .9488, .9688, .9841, .9955, 1.0036, 1.0091, 1.0125, 1.0144, 1.0151, 1.015, 1.0142, 1.0131, 1.0118, 1.0104, 1.0089, 1.0074, 1.006, 1.0048, 1.0037, 1.0028, 1.002, 1.0014, 1.0009, 1.0005, 1.0002, 1);
   background: #3b2619;
 }
-.tk-image,
-.tk-fluted {
+.tk-image {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -129,34 +128,21 @@
     linear-gradient(180deg, rgb(18 10 5 / 0.16) 0%, rgb(18 10 5 / 0.42) 40%, rgb(18 10 5 / 0.44) 60%, rgb(18 10 5 / 0.28) 78%, rgb(18 10 5 / 0.58) 100%);
   pointer-events: none;
 }
-/* Pre-rendered refraction avoids running blur or displacement filters while the row drifts. */
-.tk-fluted {
-  z-index: 1;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity .6s var(--tk-spring), transform .6s var(--tk-spring);
-}
 .tk-image {
   transform: scale(1.04);
   transition: transform .6s var(--tk-spring);
 }
 @media (hover: hover) and (pointer: fine) {
-  .tk-card:hover .tk-fluted,
-  .tk-card:focus-visible .tk-fluted {
-    opacity: 0;
-    transform: scale(1.035);
-  }
   .tk-card:hover .tk-image,
   .tk-card:focus-visible .tk-image {
     transform: scale(1);
   }
 }
 @media (hover: none), (pointer: coarse) {
-  .tk-card:focus-visible .tk-fluted { opacity: 1; transform: none; }
   .tk-card:focus-visible .tk-image { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tk-image, .tk-fluted { transition: none; }
+  .tk-image { transition: none; }
 }
 
 .tk-logo {
