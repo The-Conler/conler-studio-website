@@ -258,3 +258,12 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-contact-modal] .q-icon svg, [data-consult-modal] .q-icon svg, [data-recover-modal] .q-icon svg { display: block; width: 100%; height: 100%; }
 .q-icon__circle { transform-box: fill-box; transform-origin: center; }
 .q-icon__lines > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* Login sent step — design-only preview link to the client area. */
+[data-login-modal] .wl-login-preview {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px 14px;
+  border-radius: 9999px; background: var(--site-button-background); color: var(--wl-primary);
+  font-size: 13px; line-height: 18px; text-decoration: none; transition: filter .2s;
+}
+[data-login-modal] .wl-login-preview:hover { filter: brightness(.96); }
+[data-login-modal] .wl-login-preview:focus-visible { outline: 1px solid #000; outline-offset: 2px; }

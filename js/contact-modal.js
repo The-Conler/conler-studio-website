@@ -550,6 +550,7 @@ void main(){
             '<button type="button" data-login-change>Cambia email</button>' +
           '</div>' +
           '<div class="wl-login-status" data-login-status role="status" aria-live="polite"></div>' +
+          '<a class="wl-login-preview" href="area-clienti.html" data-wl-in data-login-preview>Anteprima area clienti <span aria-hidden="true">→</span></a>' +
         '</div>');
         $('[data-login-resend]', el).addEventListener('click', () => send(true));
         $('[data-login-change]', el).addEventListener('click', goBack);

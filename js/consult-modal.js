@@ -84,6 +84,7 @@
     if (!a || !a.getAttribute) return false;
     const href = a.getAttribute('href') || '';
     if (!/(^|\/)consulenze\.html(#[^]*)?$/.test(href)) return false;
+    if (a.hasAttribute('data-consult-open')) return true; // client area tile
     return !!a.closest('.navigation-01, .navigation-01-header, .nav-flyout, .nav-accordion, #nav-panel-contact, [data-panel="contact"], [data-accordion="contact"]');
   }
 

@@ -6894,5 +6894,220 @@ window.CONLER_I18N_DICT = {
 "it": "Location",
 "nl": "Locatie",
 "en": "Location"
+},
+"Area clienti — Conler": {
+"it": "Area clienti — Conler",
+"nl": "Klantenomgeving — Conler",
+"en": "Client area — Conler"
+},
+"Area clienti CONLER: file, fatture, preventivi e prossimi passi del tuo progetto.": {
+"it": "Area clienti CONLER: file, fatture, preventivi e prossimi passi del tuo progetto.",
+"nl": "CONLER-klantenomgeving: bestanden, facturen, offertes en de volgende stappen van je project.",
+"en": "CONLER client area: files, invoices, quotes and the next steps of your project."
+},
+"Area clienti": {
+"it": "Area clienti",
+"nl": "Klantenomgeving",
+"en": "Client area"
+},
+"Bentornato,": {
+"it": "Bentornato,",
+"nl": "Welkom terug,",
+"en": "Welcome back,"
+},
+"Anteprima di design con dati di esempio.": {
+"it": "Anteprima di design con dati di esempio.",
+"nl": "Ontwerpvoorbeeld met voorbeeldgegevens.",
+"en": "Design preview with example data."
+},
+"Cliente CONLER · Brand + Web": {
+"it": "Cliente CONLER · Brand + Web",
+"nl": "CONLER-klant · Brand + Web",
+"en": "CONLER client · Brand + Web"
+},
+"Progetto attivo": {
+"it": "Progetto attivo",
+"nl": "Actief project",
+"en": "Active project"
+},
+"Brand identity + sito web": {
+"it": "Brand identity + sito web",
+"nl": "Brand identity + website",
+"en": "Brand identity + website"
+},
+"I tuoi strumenti": {
+"it": "I tuoi strumenti",
+"nl": "Jouw tools",
+"en": "Your tools"
+},
+"File": {
+"it": "File",
+"nl": "Bestanden",
+"en": "Files"
+},
+"Fatture": {
+"it": "Fatture",
+"nl": "Facturen",
+"en": "Invoices"
+},
+"Preventivi": {
+"it": "Preventivi",
+"nl": "Offertes",
+"en": "Quotes"
+},
+"Calendario": {
+"it": "Calendario",
+"nl": "Agenda",
+"en": "Calendar"
+},
+"Galleria shooting": {
+"it": "Galleria shooting",
+"nl": "Shootgalerij",
+"en": "Shoot gallery"
+},
+"Contratti": {
+"it": "Contratti",
+"nl": "Contracten",
+"en": "Contracts"
+},
+"Messaggi": {
+"it": "Messaggi",
+"nl": "Berichten",
+"en": "Messages"
+},
+"File recenti": {
+"it": "File recenti",
+"nl": "Recente bestanden",
+"en": "Recent files"
+},
+"NAS · Cartella Studio Esempio": {
+"it": "NAS · Cartella Studio Esempio",
+"nl": "NAS · Map Studio Esempio",
+"en": "NAS · Studio Esempio folder"
+},
+"Shooting marzo — selezione": {
+"it": "Shooting marzo — selezione",
+"nl": "Shoot maart — selectie",
+"en": "March shoot — selection"
+},
+"Fattura 2026-031": {
+"it": "Fattura 2026-031",
+"nl": "Factuur 2026-031",
+"en": "Invoice 2026-031"
+},
+"Contratto firmato": {
+"it": "Contratto firmato",
+"nl": "Ondertekend contract",
+"en": "Signed contract"
+},
+"Mostra tutti i file": {
+"it": "Mostra tutti i file",
+"nl": "Toon alle bestanden",
+"en": "Show all files"
+},
+"Promemoria": {
+"it": "Promemoria",
+"nl": "Herinneringen",
+"en": "Reminders"
+},
+"Prossimi passi · 2 di 5 completati": {
+"it": "Prossimi passi · 2 di 5 completati",
+"nl": "Volgende stappen · 2 van 5 voltooid",
+"en": "Next steps · 2 of 5 completed"
+},
+"Brief approvato": {
+"it": "Brief approvato",
+"nl": "Briefing goedgekeurd",
+"en": "Brief approved"
+},
+"Prima bozza del brand book": {
+"it": "Prima bozza del brand book",
+"nl": "Eerste versie van het brand book",
+"en": "First draft of the brand book"
+},
+"Revisione delle proposte logo": {
+"it": "Revisione delle proposte logo",
+"nl": "Review van de logovoorstellen",
+"en": "Review of the logo proposals"
+},
+"Shooting fotografico": {
+"it": "Shooting fotografico",
+"nl": "Fotoshoot",
+"en": "Photo shoot"
+},
+"Consegna del sito web": {
+"it": "Consegna del sito web",
+"nl": "Oplevering van de website",
+"en": "Website delivery"
+},
+"Completato": {
+"it": "Completato",
+"nl": "Voltooid",
+"en": "Completed"
+},
+"Il tuo piano": {
+"it": "Il tuo piano",
+"nl": "Jouw pakket",
+"en": "Your plan"
+},
+"Cliente CONLER": {
+"it": "Cliente CONLER",
+"nl": "CONLER-klant",
+"en": "CONLER client"
+},
+"Brand + Web · progetto in corso": {
+"it": "Brand + Web · progetto in corso",
+"nl": "Brand + Web · project loopt",
+"en": "Brand + Web · project in progress"
+},
+"Spazio NAS": {
+"it": "Spazio NAS",
+"nl": "NAS-opslag",
+"en": "NAS storage"
+},
+"120 GB usati": {
+"it": "120 GB usati",
+"nl": "120 GB gebruikt",
+"en": "120 GB used"
+},
+"120 GB usati di 500 GB": {
+"it": "120 GB usati di 500 GB",
+"nl": "120 GB gebruikt van 500 GB",
+"en": "120 GB used of 500 GB"
+},
+"24% di 500 GB": {
+"it": "24% di 500 GB",
+"nl": "24% van 500 GB",
+"en": "24% of 500 GB"
+},
+"Siamo qui per te": {
+"it": "Siamo qui per te",
+"nl": "We zijn er voor je",
+"en": "We're here for you"
+},
+"Contattaci": {
+"it": "Contattaci",
+"nl": "Neem contact op",
+"en": "Contact us"
+},
+"Anteprima area clienti": {
+"it": "Anteprima area clienti",
+"nl": "Voorbeeld klantenomgeving",
+"en": "Client area preview"
+},
+"Logo principale": {
+"it": "Logo principale",
+"nl": "Hoofdlogo",
+"en": "Main logo"
+},
+"Preventivo 2026-014": {
+"it": "Preventivo 2026-014",
+"nl": "Offerte 2026-014",
+"en": "Quote 2026-014"
+},
+"Revisioni": {
+"it": "Revisioni",
+"nl": "Revisies",
+"en": "Revisions"
 }
 };
