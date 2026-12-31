@@ -6910,11 +6910,6 @@ window.CONLER_I18N_DICT = {
 "nl": "Klantenomgeving",
 "en": "Client area"
 },
-"Bentornato,": {
-"it": "Bentornato,",
-"nl": "Welkom terug,",
-"en": "Welcome back,"
-},
 "Anteprima di design con dati di esempio.": {
 "it": "Anteprima di design con dati di esempio.",
 "nl": "Ontwerpvoorbeeld met voorbeeldgegevens.",
