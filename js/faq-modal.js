@@ -117,10 +117,8 @@
     ['Lavorate anche fuori dalla Sardegna?', 'Sì. Lavoriamo in Sardegna e nei Paesi Bassi, e possiamo seguirti anche da remoto. Collaboriamo con comuni, associazioni, aziende, hotel, B&B e organizzatori di eventi.']
   ];
 
-// Copy for the FAQ sidebar (topics and contact card).
+// Copy for the FAQ contact card.
   const faqSidebarCopy = {
-    topicsLabel: 'Argomenti',
-    topics: ['Collaborazione', 'Tempi', 'Costi', 'Preparazione', 'Revisioni', 'Dove lavoriamo'],
     people: 'Valentina e Sidney',
     title: 'Non trovi la risposta?',
     text: 'Scrivici, ti rispondiamo noi.',
@@ -162,17 +160,10 @@
         <div class="faq-modal__body">
           <section class="accordion" aria-labelledby="faq-modal-title">
             <header class="section-header">
-              <h2 id="faq-modal-title">Domande<br />frequenti</h2>
-              <p>Tutto quello che serve sapere prima di iniziare. Hai ancora dubbi? Scrivici.</p>
+              <h2 id="faq-modal-title">Domande frequenti</h2>
             </header>
             <hr class="divider" />
             <div class="content">
-              <p class="label">FAQ</p>
-              <nav class="faq-modal__topics" aria-label="${faqSidebarCopy.topicsLabel}">
-                <ul>
-                  ${faqSidebarCopy.topics.map((topic, i) => { const id = 'faq-modal-' + String(i + 1).padStart(2, '0'); return '<li><button type="button" data-faq-topic="' + i + '" aria-controls="' + id + '">' + topic + '</button></li>'; }).join('')}
-                </ul>
-              </nav>
               <div class="list">
                 ${items}
               </div>
@@ -197,92 +188,12 @@
 </div>`);
 
     const body = root.querySelector('.faq-modal__body');
-    const faqItems = [...root.querySelectorAll('.accordion .item')];
-    const topicButtons = [...root.querySelectorAll('[data-faq-topic]')];
-    const topicList = root.querySelector('.faq-modal__topics ul');
-    let highlightTimer = 0, scrollFrame = 0;
 
-    function setActive(index) {
-      topicButtons.forEach((button, i) => {
-        if (i === index) button.setAttribute('aria-current', 'true');
-        else button.removeAttribute('aria-current');
-      });
-      if (index >= 0 && topicList.scrollWidth > topicList.clientWidth) {
-        const lr = topicList.getBoundingClientRect(), br = topicButtons[index].getBoundingClientRect();
-        if (br.left < lr.left) topicList.scrollLeft -= lr.left - br.left;
-        else if (br.right > lr.right) topicList.scrollLeft += br.right - lr.right;
-      }
-    }
-    function clearHighlight() {
-      clearTimeout(highlightTimer);
-      faqItems.forEach(item => item.classList.remove('is-highlighted'));
-    }
-    function scrollToItem(item) {
-      cancelAnimationFrame(scrollFrame);
-      const answer = item.querySelector('.answer');
-      const inner = item.querySelector('.answer-inner');
-      const question = item.querySelector('.question');
-      const start = performance.now();
-      function distance() {
-        const bodyRect = body.getBoundingClientRect();
-        const itemRect = item.getBoundingClientRect();
-        const remaining = Math.max(0, inner.getBoundingClientRect().height - answer.getBoundingClientRect().height);
-        const paddingDiff = Math.max(0, parseFloat(getComputedStyle(question).paddingBottom) - 8);
-        const height = itemRect.height + remaining - paddingDiff;
-        const top = itemRect.top - bodyRect.top;
-        if (top < 8) return top - 12;
-        if (top + height > body.clientHeight - 8) return Math.min(top - 12, top + height - body.clientHeight + 12);
-        return 0;
-      }
-      // Follow the accordion as it expands, scrolling only the modal body.
-      function step(now) {
-        const elapsed = now - start;
-        const delta = distance();
-        if (Math.abs(delta) >= 1) {
-          body.scrollTop += reduced.matches || Math.abs(delta) < 3 ? delta : delta * .18;
-        }
-        if (elapsed < 850) scrollFrame = requestAnimationFrame(step);
-      }
-      if (reduced.matches) body.scrollTop += distance();
-      scrollFrame = requestAnimationFrame(step);
-    }
-    ['wheel', 'touchstart', 'pointerdown'].forEach(type => {
-      body.addEventListener(type, e => {
-        if (!e.target.closest('[data-faq-topic]')) cancelAnimationFrame(scrollFrame);
-      }, { passive: true });
-    });
-
-    topicButtons.forEach((button, i) => {
-      button.addEventListener('click', () => {
-        const item = faqItems[i], input = item.querySelector('.toggle');
-        input.checked = true;
-        setActive(i);
-        clearHighlight();
-        void item.offsetWidth;
-        item.classList.add('is-highlighted');
-        highlightTimer = setTimeout(clearHighlight, 1600);
-        scrollToItem(item);
-      });
-    });
-    faqItems.forEach((item, i) => {
-      item.querySelector('.toggle').addEventListener('change', e => {
-        if (e.target.checked) setActive(i);
-        else if (topicButtons[i].hasAttribute('aria-current')) {
-          let last = -1;
-          faqItems.forEach((other, n) => { if (other.querySelector('.toggle').checked) last = n; });
-          setActive(last);
-        }
-      });
-    });
 
     const modal = createDialog(root, {
       onOpened() { body.scrollTop = 0; },
       onClosed() {
         root.querySelectorAll('.accordion .toggle').forEach(input => { input.checked = false; });
-        clearHighlight();
-        cancelAnimationFrame(scrollFrame);
-        setActive(-1);
-        topicList.scrollLeft = 0;
       }
     });
     bindTrigger('[data-faq-open]', trigger => modal.open(trigger));

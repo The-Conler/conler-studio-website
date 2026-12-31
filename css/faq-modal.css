@@ -58,32 +58,16 @@
   padding-bottom: 32px !important; margin-inline: -8px !important; padding-inline: 8px !important;
   outline: none;
 }
-/* FAQ sidebar: topics and contact card. */
+/* FAQ sidebar: contact card aligned with the bottom of the questions. */
 @media (min-width: 768px) {
   [data-faq-modal] .accordion .content {
-    grid-template-areas: "label list" "topics list" "card list";
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "card list";
+    grid-template-rows: auto;
     row-gap: 0;
   }
-  [data-faq-modal] .accordion .content > .label { grid-area: label; }
-  [data-faq-modal] .accordion .content > .faq-modal__topics { grid-area: topics; }
   [data-faq-modal] .accordion .content > .list { grid-area: list; }
-  [data-faq-modal] .accordion .content > .faq-modal__card { grid-area: card; align-self: start; }
+  [data-faq-modal] .accordion .content > .faq-modal__card { grid-area: card; align-self: end; }
 }
-[data-faq-modal] .faq-modal__topics { width: 100%; min-width: 0; margin-top: 12px !important; margin-bottom: 24px !important; }
-[data-faq-modal] .faq-modal__topics ul { display: flex; flex-direction: column; list-style: none; }
-[data-faq-modal] .faq-modal__topics button {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px;
-  padding: 4px 0 !important; border: 0; background: transparent; color: var(--faq-muted);
-  font: 400 16px/1.35 "Inter", ui-sans-serif, system-ui, sans-serif; text-align: left; cursor: pointer; transition: color .2s ease;
-}
-[data-faq-modal] .faq-modal__topics button::before {
-  content: ""; flex: none; width: 16px; height: 2px; border-radius: 999px; background: #c8c8c8;
-  transition: width .25s ease, background-color .2s ease;
-}
-[data-faq-modal] .faq-modal__topics button:hover { color: var(--faq-text); }
-[data-faq-modal] .faq-modal__topics button[aria-current="true"] { color: var(--faq-text); font-weight: 500; }
-[data-faq-modal] .faq-modal__topics button[aria-current="true"]::before { background: var(--faq-text); }
 [data-faq-modal] .faq-modal__card {
   width: 100%; min-width: 0; padding: 20px !important; border-radius: var(--accordion-radius);
   background: var(--accordion-surface); color: var(--accordion-text);
@@ -111,33 +95,11 @@
 [data-faq-modal] .faq-modal__contact--email { background: #fff; color: #222; border: 1px solid #dadce0; }
 [data-faq-modal] .faq-modal__contact--email:hover { background: #f8f9fa; }
 [data-faq-modal] .faq-modal__contact:active { scale: .97; }
-[data-faq-modal] .faq-modal__topics button:focus-visible { outline: 2px solid var(--faq-focus); outline-offset: 2px; border-radius: 4px; }
-[data-faq-modal] .accordion .item.is-highlighted { animation: faq-highlight 1600ms ease-out; }
-@keyframes faq-highlight {
-  0%, 30% { background-color: #e8e8e8; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); }
-  100% { background-color: var(--accordion-surface); box-shadow: inset 0 0 0 1px transparent; }
-}
 @media (min-width: 768px) and (max-width: 1024px) {
-  [data-faq-modal] .faq-modal__topics ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
-  [data-faq-modal] .faq-modal__topics button { font-size: 14px; gap: 6px; }
   [data-faq-modal] .faq-modal__card { padding: 16px !important; }
 }
 @media (max-width: 767px) {
   [data-faq-modal] .accordion .content { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  [data-faq-modal] .faq-modal__topics { margin-top: 10px !important; margin-bottom: 16px !important; }
-  [data-faq-modal] .faq-modal__topics ul {
-    flex-direction: row; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
-    scrollbar-width: none; padding: 3px 0 !important; -webkit-overflow-scrolling: touch;
-  }
-  [data-faq-modal] .faq-modal__topics ul::-webkit-scrollbar { display: none; }
-  [data-faq-modal] .faq-modal__topics li { flex: none; }
-  [data-faq-modal] .faq-modal__topics button {
-    min-height: 36px; padding: 6px 14px !important; border: 1px solid var(--faq-line);
-    border-radius: 9999px; background: #fff; font-size: 14px; white-space: nowrap;
-  }
-  [data-faq-modal] .faq-modal__topics button::before { display: none; }
-  [data-faq-modal] .faq-modal__topics button[aria-current="true"] { background: #111; border-color: #111; color: #fff; }
-  [data-faq-modal] .accordion .content > .faq-modal__topics button:focus-visible { outline-offset: -3px; }
   [data-faq-modal] .faq-modal__card { margin-top: 20px !important; padding: 18px !important; }
 }
 
@@ -211,68 +173,40 @@
   }
 }
 
-.accordion .section-header {
-  display: grid;
-  grid-template-columns: var(--accordion-columns);
-  grid-template-areas: "text title";
-  column-gap: 56px;
-  align-items: start;
+[data-faq-modal] .accordion .section-header {
+  display: block;
+  container-type: inline-size;
   margin-bottom: 32px;
 }
 
+[data-faq-modal] .accordion .section-header h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--accordion-text);
+  font-size: min(56px, 7.3cqi);
+  line-height: 0.98;
+  white-space: nowrap;
+  text-align: left;
+}
+
 @media (max-width: 1024px) {
-  .accordion .section-header {
-    column-gap: 32px;
+  [data-faq-modal] .accordion .section-header {
     margin-bottom: 24px;
   }
 }
 
 @media (max-width: 767px) {
-  .accordion .section-header {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "title" "text";
-    row-gap: 12px;
+  [data-faq-modal] .accordion .section-header {
     margin-bottom: 20px;
   }
-}
 
-.accordion .section-header h2 {
-  grid-area: title;
-  max-width: 15em;
-  margin: 0;
-  color: var(--accordion-text);
-  font-size: 56px;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-@media (max-width: 1024px) {
-  .accordion .section-header h2 {
-    font-size: 36px;
-  }
-}
-
-@media (max-width: 767px) {
-  .accordion .section-header h2 {
+  [data-faq-modal] .accordion .section-header h2 {
     font-size: 32px;
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
-.accordion .section-header p {
-  grid-area: text;
-  max-width: 34ch;
-  margin: 0;
-  color: var(--accordion-muted);
-  font-size: 20px;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-@media (max-width: 1024px) {
-  .accordion .section-header p {
-    font-size: 19px;
-  }
-}
 
 .accordion .divider {
   margin: 0 0 32px;
@@ -312,12 +246,6 @@
   }
 }
 
-.accordion .label {
-  margin: 0;
-  color: var(--accordion-muted);
-  font-size: 15px;
-  line-height: 1.35;
-}
 
 .accordion .list {
   display: grid;

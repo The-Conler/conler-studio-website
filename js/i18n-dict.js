@@ -790,20 +790,10 @@ window.CONLER_I18N_DICT = {
 "nl": "Link verzonden naar",
 "en": "Link sent to"
 },
-"Domande": {
-"it": "Domande",
-"nl": "Veelgestelde",
-"en": "Frequently"
-},
-"frequenti": {
-"it": "frequenti",
-"nl": "vragen",
-"en": "asked questions"
-},
-"Tutto quello che serve sapere prima di iniziare. Hai ancora dubbi? Scrivici.": {
-"it": "Tutto quello che serve sapere prima di iniziare. Hai ancora dubbi? Scrivici.",
-"nl": "Alles wat je moet weten voordat we beginnen. Nog vragen? Schrijf ons.",
-"en": "Everything you need to know before we start. Still have questions? Write to us."
+"Domande frequenti": {
+"it": "Domande frequenti",
+"nl": "Veelgestelde vragen",
+"en": "Frequently asked questions"
 },
 "Come funziona una collaborazione?": {
 "it": "Come funziona una collaborazione?",
@@ -6095,40 +6085,10 @@ window.CONLER_I18N_DICT = {
 "nl": "Openen",
 "en": "Open"
 },
-"Argomenti": {
-"it": "Argomenti",
-"nl": "Onderwerpen",
-"en": "Topics"
-},
-"Collaborazione": {
-"it": "Collaborazione",
-"nl": "Samenwerking",
-"en": "Working together"
-},
-"Costi": {
-"it": "Costi",
-"nl": "Kosten",
-"en": "Costs"
-},
-"Dove lavoriamo": {
-"it": "Dove lavoriamo",
-"nl": "Waar we werken",
-"en": "Where we work"
-},
 "Non trovi la risposta?": {
 "it": "Non trovi la risposta?",
 "nl": "Staat je antwoord er niet tussen?",
 "en": "Can't find your answer?"
-},
-"Preparazione": {
-"it": "Preparazione",
-"nl": "Voorbereiding",
-"en": "Preparation"
-},
-"Revisioni": {
-"it": "Revisioni",
-"nl": "Revisies",
-"en": "Revisions"
 },
 "Scrivici, ti rispondiamo noi.": {
 "it": "Scrivici, ti rispondiamo noi.",
