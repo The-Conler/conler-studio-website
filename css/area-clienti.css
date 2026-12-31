@@ -64,15 +64,15 @@
 
 /* profile */
 .ac-profile { align-items: center; justify-content: center; text-align: center; gap: 0; }
-.ac-avatar {
-  display: grid; place-items: center;
-  width: 112px; height: 112px; border-radius: 50%;
-  background: #131313; color: #fff;
-  font: 500 38px/1 "Inter", sans-serif; letter-spacing: -.02em;
-  box-shadow: 0 0 0 6px rgba(0, 0, 0, .04);
+.ac-client-logo {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; max-width: 340px;
+  padding: 18px 14px; border-radius: 18px;
+  background: #fff; box-shadow: 0 0 0 1px var(--ac-border);
 }
+.ac-client-logo img { display: block; width: 100%; height: auto; }
 .ac-profile__id { margin-top: 18px; }
-.ac-profile__name { font: 500 26px/31px "Inter", sans-serif; letter-spacing: -.02em; color: var(--ac-text); }
+.ac-profile__name { overflow-wrap: anywhere; text-wrap: balance; font: 500 26px/31px "Inter", sans-serif; letter-spacing: -.02em; color: var(--ac-text); }
 .ac-profile__email { margin-top: 4px !important; font-size: 14px; line-height: 20px; color: var(--ac-muted); overflow-wrap: anywhere; }
 .ac-profile__plan {
   display: inline-flex; align-items: center; gap: 8px;
@@ -190,7 +190,7 @@ a.ac-stat:hover .ac-stat__title span { transform: translateX(2px); }
   .ac-card { padding: 20px; }
   .ac-heading { font-size: 26px; line-height: 32px; }
   .ac-demo { margin-left: 0 !important; flex-basis: 100%; }
-  .ac-avatar { width: 88px; height: 88px; font-size: 30px; }
+  .ac-client-logo { padding: 14px 10px; }
   .ac-profile__name { font-size: 24px; line-height: 29px; }
   .ac-apps { padding: 22px 10px; }
   /* 4 columns: 4 + 4 + 2, the last two tiles stretch so the row has no empty cells */
@@ -200,6 +200,7 @@ a.ac-stat:hover .ac-stat__title span { transform: translateX(2px); }
   .ac-tile__icon { width: 58px; height: 58px; }
   .ac-filelist { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .ac-file__go { opacity: .6; }
+  .ac-file__name { white-space: normal; overflow-wrap: break-word; }
 }
 
 /* keep cards clear of the fixed social rail on the right edge */

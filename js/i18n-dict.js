@@ -7109,5 +7109,80 @@ window.CONLER_I18N_DICT = {
 "it": "Revisioni",
 "nl": "Revisies",
 "en": "Revisions"
+},
+"Cliente di prova · anteprima con dati di esempio.": {
+"it": "Cliente di prova · anteprima con dati di esempio.",
+"nl": "Testklant · voorbeeld met fictieve gegevens.",
+"en": "Test client · preview with example data."
+},
+"Logo Hotel Ristorante Edera": {
+"it": "Logo Hotel Ristorante Edera",
+"nl": "Logo Hotel Ristorante Edera",
+"en": "Hotel Ristorante Edera logo"
+},
+"Hotel Ristorante Edera": {
+"it": "Hotel Ristorante Edera",
+"nl": "Hotel Ristorante Edera",
+"en": "Hotel Ristorante Edera"
+},
+"NAS · Cartella Hotel Ristorante Edera": {
+"it": "NAS · Cartella Hotel Ristorante Edera",
+"nl": "NAS · Map Hotel Ristorante Edera",
+"en": "NAS · Hotel Ristorante Edera folder"
+},
+"Hotel e ristorante · Brand + Web": {
+"it": "Hotel e ristorante · Brand + Web",
+"nl": "Hotel en restaurant · Brand + Web",
+"en": "Hotel and restaurant · Brand + Web"
+},
+"Questionario hotel approvato": {
+"it": "Questionario hotel approvato",
+"nl": "Hotelformulier goedgekeurd",
+"en": "Hotel questionnaire approved"
+},
+"Logo Edera approvato": {
+"it": "Logo Edera approvato",
+"nl": "Edera-logo goedgekeurd",
+"en": "Edera logo approved"
+},
+"Revisione del menu 2027": {
+"it": "Revisione del menu 2027",
+"nl": "Review van het menu 2027",
+"en": "Review of the 2027 menu"
+},
+"Shooting camere e ristorante": {
+"it": "Shooting camere e ristorante",
+"nl": "Shoot van kamers en restaurant",
+"en": "Rooms and restaurant photo shoot"
+},
+"Lancio del sito con prenotazioni": {
+"it": "Lancio del sito con prenotazioni",
+"nl": "Lancering van de website met reserveringen",
+"en": "Launch of the website with bookings"
+},
+"Brand + Web · hotel, ristorante e prenotazioni": {
+"it": "Brand + Web · hotel, ristorante e prenotazioni",
+"nl": "Brand + Web · hotel, restaurant en reserveringen",
+"en": "Brand + Web · hotel, restaurant and bookings"
+},
+"68 GB usati": {
+"it": "68 GB usati",
+"nl": "68 GB gebruikt",
+"en": "68 GB used"
+},
+"68 GB usati di 200 GB": {
+"it": "68 GB usati di 200 GB",
+"nl": "68 GB gebruikt van 200 GB",
+"en": "68 GB used of 200 GB"
+},
+"34% di 200 GB": {
+"it": "34% di 200 GB",
+"nl": "34% van 200 GB",
+"en": "34% of 200 GB"
+},
+"Supporto per Hotel Edera": {
+"it": "Supporto per Hotel Edera",
+"nl": "Ondersteuning voor Hotel Edera",
+"en": "Support for Hotel Edera"
 }
 };
