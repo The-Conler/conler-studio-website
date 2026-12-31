@@ -7115,11 +7115,6 @@ window.CONLER_I18N_DICT = {
 "nl": "Logo Hotel Ristorante Edera",
 "en": "Hotel Ristorante Edera logo"
 },
-"Hotel Ristorante Edera": {
-"it": "Hotel Ristorante Edera",
-"nl": "Hotel Ristorante Edera",
-"en": "Hotel Ristorante Edera"
-},
 "NAS · Cartella Hotel Ristorante Edera": {
 "it": "NAS · Cartella Hotel Ristorante Edera",
 "nl": "NAS · Map Hotel Ristorante Edera",

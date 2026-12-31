@@ -1,20 +1,13 @@
 /* CONLER client area (area-clienti.html) — design only.
-   Headline and icon reveals, placeholder links, Contatto diretto pop-up from the Supporto card. */
+   Icon reveals, placeholder links, Contatto diretto pop-up from the Supporto card. */
 (function () {
   'use strict';
 
-  /* Cards and photo use the home page .reveal scroll animation from main.js.
-     The headline uses the same gradient sweep as the home page headlines. */
+  /* Cards and photo use the home page .reveal scroll animation from main.js. */
   function entrance() {
-    var lines = document.querySelectorAll('.ac-heading .line');
     var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!window.gsap || reduced) return;
     var gsap = window.gsap;
-    gsap.fromTo(lines,
-      { backgroundPosition: '100% 0%', filter: 'blur(3px)' },
-      { backgroundPosition: '0% 0%', filter: 'blur(0px)', duration: 1.2, ease: 'power2.inOut', delay: .15,
-        onComplete: function () { lines.forEach(function (l) { l.style.filter = 'none'; }); } });
-
     if (window.ScrollTrigger) {
       gsap.registerPlugin(window.ScrollTrigger);
       var tiles = document.querySelectorAll('.ac-tiles > li');
