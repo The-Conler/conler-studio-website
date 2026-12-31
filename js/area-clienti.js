@@ -1,19 +1,34 @@
 /* CONLER client area (area-clienti.html) — design only.
-   Entrance stagger, placeholder links, Contatto diretto pop-up from the Supporto card. */
+   Headline and icon reveals, placeholder links, Contatto diretto pop-up from the Supporto card. */
 (function () {
   'use strict';
 
+  /* Cards and photo use the home page .reveal scroll animation from main.js.
+     The headline uses the same gradient sweep as the home page headlines. */
   function entrance() {
-    var items = document.querySelectorAll('[data-ac-in]');
-    if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var lines = document.querySelectorAll('.ac-heading .line');
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!window.gsap || reduced) return;
     var gsap = window.gsap;
-    gsap.set(items, { opacity: 0, y: 18 });
-    gsap.to(items, { opacity: 1, y: 0, duration: .75, ease: 'power3.out', stagger: .08, delay: .1, clearProps: 'transform' });
-    gsap.from(document.querySelectorAll('.ac .ac-ico__circle'), {
-      scale: .6, opacity: 0, duration: .35, ease: 'back.out(1.8)', stagger: .025, delay: .3, transformOrigin: '50% 50%'
-    });
-    var fill = document.querySelector('.ac-bar__fill');
-    if (fill) gsap.from(fill, { width: 0, duration: .9, ease: 'power2.out', delay: .6 });
+    gsap.fromTo(lines,
+      { backgroundPosition: '100% 0%', filter: 'blur(3px)' },
+      { backgroundPosition: '0% 0%', filter: 'blur(0px)', duration: 1.2, ease: 'power2.inOut', delay: .15,
+        onComplete: function () { lines.forEach(function (l) { l.style.filter = 'none'; }); } });
+
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(window.ScrollTrigger);
+      var tiles = document.querySelectorAll('.ac-tiles > li');
+      gsap.from(tiles, {
+        autoAlpha: 0, y: 30, scale: .94, duration: .8, ease: 'power3.out', stagger: .06,
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: '.ac-apps', start: 'top 82%', once: true }
+      });
+      var fill = document.querySelector('.ac-bar__fill');
+      if (fill) gsap.from(fill, {
+        width: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.ac-storage', start: 'top 82%', once: true }
+      });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', entrance);
   else entrance();

@@ -7184,5 +7184,10 @@ window.CONLER_I18N_DICT = {
 "it": "Supporto per Hotel Edera",
 "nl": "Ondersteuning voor Hotel Edera",
 "en": "Support for Hotel Edera"
+},
+"Interno di un ristorante con tavoli apparecchiati e piante": {
+"it": "Interno di un ristorante con tavoli apparecchiati e piante",
+"nl": "Interieur van een restaurant met gedekte tafels en planten",
+"en": "Restaurant interior with set tables and plants"
 }
 };
