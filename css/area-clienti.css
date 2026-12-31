@@ -343,3 +343,9 @@ a.ac-stat:hover .ac-stat__title span { transform: translateX(2px); }
 @media (max-width: 767px) {
   .ac-support__actions { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The project photo is shown on mobile only. */
+@media (min-width: 768px) {
+  .ac .ac-photo { display: none; }
+  .ac .ac-intro { margin-bottom: 24px; }
+}
