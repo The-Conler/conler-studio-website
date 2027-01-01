@@ -1,0 +1,438 @@
+[data-footer-1] {
+  --page-surface: #131313;
+  --footer-surface: #0b0b0b;
+  --surface-0: #131313;
+  --text-1: #f5f5f5;
+  --button-accent: #0bcc29;
+  --button-accent-ink: #ffffff;
+  background: var(--footer-surface);
+}
+
+[data-footer-1] [data-footer-page] {
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+  background: var(--page-surface);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+[data-footer-1] [data-footer] {
+  --gutter: 56px;
+  --content-width: 1440px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  color: var(--text-1);
+  background: var(--footer-surface);
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+}
+
+@media (max-width: 1024px) {
+  [data-footer-1] [data-footer] {
+    --gutter: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-footer-1] [data-footer] {
+    --gutter: 20px;
+  }
+}
+
+[data-footer-1] [data-footer],
+
+[data-footer-1] [data-footer] *,
+
+[data-footer-1] [data-footer] *::before,
+
+[data-footer-1] [data-footer] *::after {
+  box-sizing: border-box;
+}
+
+[data-footer-1] [data-footer] h2,
+
+[data-footer-1] [data-footer] ul {
+  margin: 0;
+}
+
+[data-footer-1] [data-footer] ul {
+  padding: 0;
+  list-style: none;
+}
+
+[data-footer-1] [data-footer] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-footer-1] [data-footer] .frame {
+  max-width: calc(var(--content-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 72px var(--gutter) 224px;
+}
+
+@media (max-width: 1024px) {
+  [data-footer-1] [data-footer] .frame {
+    padding-bottom: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-footer-1] [data-footer] .frame {
+    padding-block: 56px 96px;
+  }
+}
+
+[data-footer-1] [data-footer] .top {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: start;
+  gap: 40px 16px;
+}
+
+@media (max-width: 900px) {
+  [data-footer-1] [data-footer] .top {
+    row-gap: 64px;
+  }
+}
+
+[data-footer-1] [data-footer] .cta {
+  grid-column: 1/8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  [data-footer-1] [data-footer] .cta {
+    grid-column: 1/-1;
+  }
+}
+
+[data-footer-1] [data-footer] .cta h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+[data-footer-1] [data-footer] .cta h2 em {
+  font-family: "Migra", "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  [data-footer-1] [data-footer] .cta h2 {
+    font-size: 20px;
+  }
+}
+
+[data-footer-1] [data-footer] .button {
+  --button-ease: cubic-bezier(0.68, -0.54, 0.27, 1.54);
+  --arrow-width: 62px;
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  height: 52px;
+  color: var(--surface-0);
+  font-size: 17px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: scale 0.25s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+[data-footer-1] [data-footer] .button::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+}
+
+[data-footer-1] [data-footer] .button .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% - var(--arrow-width));
+  border-radius: 60px;
+  background: var(--text-1);
+  pointer-events: none;
+  transition: width 0.33s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+[data-footer-1] [data-footer] .button .label {
+  position: relative;
+  left: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  white-space: nowrap;
+  transition: left 0.44s var(--button-ease);
+}
+
+[data-footer-1] [data-footer] .button .arrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  overflow: hidden;
+  width: var(--arrow-width);
+  margin: 0;
+  border-radius: 48px;
+  color: var(--button-accent-ink);
+  background: var(--button-accent);
+  transition: margin 0.44s var(--button-ease), border-radius 0.44s var(--button-ease);
+}
+
+[data-footer-1] [data-footer] .button .icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  transition: transform 0.66s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-footer-1] [data-footer] .button .icon.ghost {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 12px);
+  height: 100%;
+}
+
+@media (hover: hover) {
+  [data-footer-1] [data-footer] .button:hover .fill {
+    width: 100%;
+  }
+  [data-footer-1] [data-footer] .button:hover .label {
+    left: 4px;
+  }
+  [data-footer-1] [data-footer] .button:hover .arrow {
+    margin: 4px 4px 4px -4px;
+    border-radius: 60px;
+  }
+  [data-footer-1] [data-footer] .button:hover .icon {
+    transform: translateX(calc(100% + 12px));
+  }
+}
+
+[data-footer-1] [data-footer] .button:active {
+  scale: 0.98;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-footer-1] [data-footer] .button:focus-visible {
+  outline: 2px solid var(--text-1);
+  outline-offset: 4px;
+  border-radius: 60px;
+}
+
+[data-footer-1] [data-footer] .menu {
+  --link-size: 28px;
+  --small-link-size: 20px;
+  --link-gap: 12px;
+  grid-column: 9/13;
+  display: grid;
+  grid-template-columns: 5fr 3fr;
+  column-gap: 16px;
+}
+
+@media (max-width: 1279px) {
+  [data-footer-1] [data-footer] .menu {
+    --link-size: 26px;
+    --small-link-size: 18px;
+  }
+}
+
+@media (max-width: 1200px) {
+  [data-footer-1] [data-footer] .menu {
+    grid-column: 8/13;
+  }
+}
+
+@media (max-width: 900px) {
+  [data-footer-1] [data-footer] .menu {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-footer-1] [data-footer] .menu {
+    --link-size: 24px;
+    --small-link-size: 16px;
+  }
+}
+
+[data-footer-1] [data-footer] .menu ul {
+  justify-self: start;
+  margin-block: calc(var(--link-gap) / -2);
+}
+
+@media (hover: hover) {
+  [data-footer-1] [data-footer] .menu ul:has(a:hover) a:not(:hover) span,
+  [data-footer-1] [data-footer] .menu ul:has(button:hover) :is(a, button):not(:hover) span {
+    opacity: 0.4;
+  }
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button) {
+  position: relative;
+  display: block;
+  padding-block: calc(var(--link-gap) / 2);
+  font-size: var(--link-size);
+  line-height: 1.15;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--link-size) * 0.45);
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition: transform 500ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button) span {
+  display: inline-block;
+  border-radius: 2px;
+  transition: transform 500ms cubic-bezier(0.19, 1, 0.22, 1), opacity 200ms ease;
+}
+
+@media (hover: hover) {
+  [data-footer-1] [data-footer] .menu :is(a, button):hover::before {
+    transform: translateY(-50%) scaleX(1);
+  }
+  [data-footer-1] [data-footer] .menu :is(a, button):hover span {
+    transform: translateX(calc(var(--link-size) * 0.7));
+  }
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button):focus-visible {
+  outline: none;
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button):focus-visible::before {
+  transform: translateY(-50%) scaleX(1);
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button):focus-visible span {
+  transform: translateX(calc(var(--link-size) * 0.7));
+}
+
+[data-footer-1] [data-footer] .menu :is(a, button):focus-visible span {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+[data-footer-1] [data-footer] .menu .secondary :is(a, button)::before {
+  top: calc(50% + (var(--link-size) - var(--small-link-size)) * 0.36);
+  height: 1px;
+}
+
+[data-footer-1] [data-footer] .menu .secondary :is(a, button) span {
+  font-size: var(--small-link-size);
+  line-height: 1;
+}
+
+[data-footer-1] [data-footer] .closing {
+  padding-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+  [data-footer-1] [data-footer] .closing {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-footer-1] [data-footer] .closing {
+    padding-bottom: 16px;
+  }
+}
+
+[data-footer-1] [data-footer] .marquee {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding-top: 0.06em;
+  font-size: 11vw;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  white-space: nowrap;
+  text-transform: uppercase;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 991px) {
+  [data-footer-1] [data-footer] .marquee {
+    font-size: 15vw;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-footer-1] [data-footer] .marquee {
+    font-size: 20vw;
+  }
+}
+
+[data-footer-1] [data-footer] .marquee .track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+[data-footer-1] [data-footer] .marquee .copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.24em;
+  padding-right: 0.24em;
+}
+
+[data-footer-1] [data-footer] .marquee .mask {
+  display: block;
+  overflow: hidden;
+  margin: -0.15em -0.06em;
+}
+
+[data-footer-1] [data-footer] .marquee .word {
+  display: block;
+  padding: 0.15em 0.06em;
+  will-change: transform;
+}
+
+[data-footer-1] [data-footer] .marquee .word em {
+  font-family: "Migra", "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+[data-footer-1] [data-footer] .marquee .picture img {
+  display: inline-block;
+  vertical-align: baseline;
+  width: auto;
+  max-width: none;
+  height: 0.72em;
+  height: 1cap;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 0.06em;
+}
+
+/* Lenis smooth scroll and the site's native smooth anchor scrolling would fight. */
+html.lenis {
+  scroll-behavior: auto;
+}

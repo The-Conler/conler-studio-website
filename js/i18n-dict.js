@@ -7234,5 +7234,24 @@ window.CONLER_I18N_DICT = {
 "it": "Interno di un ristorante con tavoli apparecchiati e piante",
 "nl": "Interieur van een restaurant met gedekte tafels en planten",
 "en": "Restaurant interior with set tables and plants"
+},"Let’s make something": {
+"it": "Creiamo qualcosa",
+"nl": "Laten we iets maken",
+"en": "Let’s make something"
+},
+"people": {
+"it": "che la gente",
+"nl": "dat mensen",
+"en": "people"
+},
+"remember.": {
+"it": "ricorda.",
+"nl": "onthouden.",
+"en": "remember."
+},
+"Start a project": {
+"it": "Inizia un progetto",
+"nl": "Start een project",
+"en": "Start a project"
 }
-};
+}
