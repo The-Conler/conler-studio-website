@@ -303,3 +303,171 @@ body.consult-page { background: #0b0b0b; color: #f5f5f5; font-family: "DM Sans",
     clip: rect(0 0 0 0); white-space: nowrap; margin-left: 0;
   }
 }
+
+/* Compact mobile layout for browsers with toolbars. Leave room for selection rings. */
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-screen {
+    inset: 0 -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+  [data-consult-modal] .wl-form { min-width: 0; }
+  [data-consult-modal] .wl-form > [data-wl-in] { min-width: 0; }
+  [data-consult-modal] .cz-body { min-width: 0; width: 100%; }
+  [data-consult-modal] .cz-group {
+    padding: 6px;
+    margin: -6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 6px;
+  }
+  [data-consult-modal] .cz-body > .cz-group { max-width: none; }
+  [data-consult-modal] .cz-group > .cz-options { width: 100%; flex: none; }
+  [data-consult-modal] .cz-opt { max-width: 100%; min-width: 0; }
+  [data-consult-modal] .cz-opt__txt { overflow-wrap: anywhere; }
+  [data-consult-modal] .cz-body > .cz-note-center:empty { display: none; }
+}
+
+@media (max-width: 767px) and (max-height: 780px) {
+  [data-consult-modal] .wl-popup { padding: 12px 18px 10px !important; }
+  [data-consult-modal] .wl-form,
+  [data-consult-modal] .wl-form:has(> .q-heading) { gap: 12px; }
+  [data-consult-modal] .wl-form:has(> .q-heading) .cz-body { gap: 8px; }
+  [data-consult-modal] .q-heading { gap: 6px; }
+  [data-consult-modal] .q-heading .wl-head-block { gap: 4px; }
+  [data-consult-modal] .wl-screen.cz-top { padding-top: 4px; }
+  [data-consult-modal] .wl-title { font-size: 20px; line-height: 24px; }
+  [data-consult-modal] .cz-sub { font-size: 13px; line-height: 17px; }
+  [data-consult-modal] .wl-foot { padding-top: 6px; padding-bottom: 2px !important; }
+  [data-consult-modal] .cz-actions { min-height: 40px; }
+  [data-consult-modal] .cz-actions .wl-btn.wl-arrow { width: 40px; height: 40px; min-width: 40px; }
+  [data-consult-modal] .cz-note-center { min-height: 0; font-size: 12px; line-height: 16px; }
+
+  [data-consult-modal] .cz-options.cz-tiles,
+  [data-consult-modal] [data-step-id="services"] .cz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt,
+  [data-consult-modal] [data-step-id="services"] .cz-options .cz-opt {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 42px;
+    padding: 5px 8px;
+    gap: 6px;
+    border-radius: 22px;
+    font-size: 13px;
+    line-height: 16px;
+  }
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt__txt,
+  [data-consult-modal] [data-step-id="services"] .cz-options .cz-opt__txt { line-height: 16px; gap: 0; }
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt__ico,
+  [data-consult-modal] [data-step-id="services"] .cz-options .cz-opt__ico {
+    width: 22px; height: 22px; font-size: 11px;
+  }
+  [data-consult-modal] [data-step-id="services"] .cz-opt__txt small { font-size: 11px; line-height: 13px; }
+  [data-consult-modal] [data-step-id="services"] .cz-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt:is([aria-checked="true"], [aria-pressed="true"]),
+  [data-consult-modal] [data-step-id="services"] .cz-opt:is([aria-checked="true"], [aria-pressed="true"]) {
+    padding-right: 27px;
+  }
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt__check,
+  [data-consult-modal] [data-step-id="services"] .cz-opt__check {
+    position: absolute; top: 50%; right: 6px; translate: 0 -50%;
+    width: 16px; height: 16px; font-size: 8px;
+  }
+
+  [data-consult-modal] .cz-options:not(.cz-tiles):not(.cz-pills) { gap: 5px; }
+  [data-consult-modal] .cz-options:not(.cz-tiles):not(.cz-pills) .cz-opt {
+    min-height: 38px; padding: 4px 10px; gap: 8px; font-size: 13px; line-height: 17px;
+  }
+  [data-consult-modal] .cz-options:not(.cz-tiles):not(.cz-pills) .cz-opt__ico { width: 24px; height: 24px; font-size: 11px; }
+  [data-consult-modal] .cz-options:not(.cz-tiles):not(.cz-pills) .cz-opt__txt { line-height: 16px; gap: 0; }
+
+  [data-consult-modal] .cz-options.cz-pills { gap: 5px; }
+  [data-consult-modal] .cz-options.cz-pills .cz-opt {
+    min-height: 34px; padding: 4px 11px; gap: 5px;
+    border-radius: 20px; font-size: 13px; line-height: 16px;
+  }
+  [data-consult-modal] .cz-options.cz-pills .cz-opt__ico { width: 22px; height: 22px; font-size: 11px; }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  [data-consult-modal] .wl-popup { padding: 10px 16px 8px !important; }
+  [data-consult-modal] .wl-form,
+  [data-consult-modal] .wl-form:has(> .q-heading) { gap: 8px; }
+  [data-consult-modal] .q-heading { gap: 4px; }
+  [data-consult-modal] .q-icon { width: 36px; height: 36px; }
+  [data-consult-modal] .wl-title { font-size: 18px; line-height: 22px; }
+  [data-consult-modal] [data-step-id="category"] .cz-sub { display: none; }
+
+  [data-consult-modal] .cz-options.cz-tiles,
+  [data-consult-modal] [data-step-id="services"] .cz-options { gap: 5px; }
+  [data-consult-modal] .cz-options.cz-tiles .cz-opt,
+  [data-consult-modal] [data-step-id="services"] .cz-options .cz-opt {
+    min-height: 40px; padding-block: 3px;
+  }
+  [data-consult-modal] [data-step-id="services"] .cz-opt__txt small { display: none; }
+}
+
+/* Fallback for content that cannot fit: whole rows, with a fade and a scroll hint. */
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-screen[data-tight] .q-heading .cz-sub { display: none; }
+  [data-consult-modal] .wl-screen[data-tight] .wl-form { gap: 8px; }
+  [data-consult-modal] .wl-screen[data-tight] .cz-body { gap: 6px; }
+  [data-consult-modal] .wl-screen[data-tight] .q-heading { gap: 4px; }
+  [data-consult-modal] .wl-screen[data-tight] .cz-options { gap: 4px; }
+  [data-consult-modal] .wl-screen[data-tight] .cz-opt { padding-block: 3px; }
+  [data-consult-modal] .cz-scroll-hint {
+    flex: none; align-self: center; border: 0; background: transparent;
+    padding: 3px 8px; color: var(--wl-tertiary); font: 500 12px/18px var(--site-font-body);
+    text-align: center; cursor: pointer;
+  }
+  [data-consult-modal] .cz-recap { padding: 4px; margin: -4px; overflow-x: hidden; overscroll-behavior: contain; }
+  [data-consult-modal] .cz-recap__sec { flex: none; }
+  [data-consult-modal] .cz-review .wl-form { gap: 10px; }
+  [data-consult-modal] .wl-screen.cz-review { padding-top: 6px; }
+}
+
+@media (max-width: 767px) and (max-height: 780px) {
+  [data-consult-modal] .cz-review .cz-sub { display: none; }
+  [data-consult-modal] .cz-recap dl { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 6px 10px; font-size: 13px; line-height: 18px; }
+  [data-consult-modal] .cz-recap dd { margin-bottom: 0; }
+  [data-consult-modal] .cz-recap__sec { padding: 10px 12px; }
+  [data-consult-modal] .cz-recap__head { margin-bottom: 6px; }
+  [data-consult-modal] .cz-review__actions { gap: 6px; flex-wrap: nowrap; }
+  [data-consult-modal] .cz-review__actions .wl-btn { height: 42px; padding-inline: 12px; flex: 1; min-width: 0; }
+  [data-consult-modal] .cz-review__actions .wl-btn--dark { min-width: 0; }
+  [data-consult-modal] .cz-review .cz-pdf-status:empty { display: none; }
+}
+
+@media (max-width: 767px) {
+  [data-consult-modal] .cz-review > .wl-form > * { flex-shrink: 0; }
+  [data-consult-modal] .cz-review > .wl-form > .cz-recap { flex-shrink: 1; }
+  [data-consult-modal] .cz-review__actions { flex-wrap: wrap; }
+  [data-consult-modal] .cz-review__actions .wl-btn { flex: 1 1 140px; min-width: 0; }
+  [data-consult-modal] .cz-scroll-hint {
+    align-self: stretch; position: relative;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .06), rgba(0, 0, 0, 0) 12px);
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* Restore stable review buttons; give the remaining space to the summary. */
+@media (max-width: 767px) and (max-height: 780px) {
+  [data-consult-modal] .cz-review > .wl-form > .cz-review__actions {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  [data-consult-modal] .cz-review > .wl-form > .cz-review__actions .wl-btn {
+    width: 100%; height: 42px; min-width: 0; padding: 0 8px;
+    font-size: 13px; white-space: normal; line-height: 16px;
+  }
+}

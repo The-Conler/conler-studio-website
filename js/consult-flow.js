@@ -794,6 +794,191 @@
       '</div>');
   }
 
+  /* ---------------- mobile fit and whole-row scrolling ---------------- */
+  const mobileFit = matchMedia('(max-width: 767px)');
+  let fitObserver = null;
+
+  function mobileRows(c) {
+    const cr = c.getBoundingClientRect();
+    const rel = e => {
+      const r = e.getBoundingClientRect();
+      return { top: r.top - cr.top - c.clientTop + c.scrollTop, bottom: r.bottom - cr.top - c.clientTop + c.scrollTop };
+    };
+    let ranges = [];
+    if (c.classList.contains('cz-recap')) {
+      /* Each summary entry keeps its label and value together. Section edges belong to the first and last entries. */
+      c.querySelectorAll('.cz-recap__sec').forEach(sec => {
+        const units = [];
+        const head = sec.querySelector('.cz-recap__head');
+        if (head) units.push({ ...rel(head), head: true });
+        sec.querySelectorAll('dl > *').forEach(e => {
+          const r = rel(e);
+          if (r.bottom <= r.top) return;
+          if (e.tagName === 'DD' && e.previousElementSibling && e.previousElementSibling.tagName === 'DT' && units.length) {
+            const last = units[units.length - 1];
+            last.top = Math.min(last.top, r.top);
+            last.bottom = Math.max(last.bottom, r.bottom);
+          } else units.push({ ...r, head: false });
+        });
+        if (!units.length) return;
+        const whole = rel(sec);
+        /* Keep the section heading with its first entry. */
+        if (units[0].head && units.length > 1) {
+          units[1].top = units[0].top;
+          units.shift();
+        }
+        units[0].top = whole.top;
+        units[units.length - 1].bottom = whole.bottom + 1;
+        ranges.push(...units);
+      });
+    } else {
+      ranges = [...c.querySelectorAll('.cz-opt, .cz-extra:not([hidden])')].filter(e => !e.hidden).map(rel);
+    }
+    ranges = ranges.filter(r => r.bottom > r.top).sort((a, b) => a.top - b.top);
+    const rows = [];
+    ranges.forEach(r => {
+      const last = rows[rows.length - 1];
+      if (last && r.top < last.bottom - 2) last.bottom = Math.max(last.bottom, r.bottom);
+      else rows.push({ top: r.top, bottom: r.bottom });
+    });
+    return rows;
+  }
+
+  function updateMobileMask(c) {
+    if (!c.hasAttribute('data-mobile-scroll')) {
+      c.style.removeProperty('mask-image');
+      c.style.removeProperty('-webkit-mask-image');
+      return;
+    }
+    const rows = mobileRows(c), h = c.clientHeight, y = c.scrollTop;
+    let top = 0, bottom = h;
+    rows.forEach((r, i) => {
+      const t = r.top - y, b = r.bottom - y;
+      if (t < -1 && b > 1) {
+        top = Math.max(top, b);
+      }
+      if (t < h - 1 && b > h + 1) {
+        const prev = i > 0 ? rows[i - 1].bottom - y : 0;
+        bottom = Math.min(bottom, Math.max(0, Math.min(t - 1, prev + 3)));
+      }
+    });
+    const more = y + h < c.scrollHeight - 2;
+    /* Fade every partially visible edge completely, keeping whole rows readable. */
+    let mask;
+    if (bottom < h) {
+      mask = 'linear-gradient(to bottom, transparent ' + top + 'px, #000 ' + top + 'px, #000 ' + bottom + 'px, transparent ' + Math.min(h, bottom + 14) + 'px, transparent 100%)';
+    } else if (more) {
+      mask = 'linear-gradient(to bottom, transparent ' + top + 'px, #000 ' + top + 'px, #000 ' + Math.max(top, h - 6) + 'px, transparent ' + h + 'px)';
+    } else {
+      mask = 'linear-gradient(to bottom, transparent ' + top + 'px, #000 ' + top + 'px)';
+    }
+    c.style.setProperty('mask-image', mask);
+    c.style.setProperty('-webkit-mask-image', mask);
+    const hint = c.nextElementSibling && c.nextElementSibling.classList.contains('cz-scroll-hint') ? c.nextElementSibling : null;
+    if (hint) {
+      const lang = document.documentElement.lang;
+      const labels = lang === 'en' ? ['Scroll to see more ↓', 'Back to top ↑']
+        : lang === 'nl' ? ['Scrol om meer te zien ↓', 'Terug naar boven ↑']
+        : ['Scorri per vedere altro ↓', 'Torna all’inizio ↑'];
+      const label = more ? labels[0] : labels[1];
+      if (hint.textContent !== label) hint.textContent = label;
+    }
+  }
+
+  function fitMobile(el) {
+    if (!el || !el.isConnected || !dialog.open) return;
+    el.removeAttribute('data-tight');
+    const containers = [...el.querySelectorAll('.cz-group, .cz-recap')];
+    el.querySelectorAll('.cz-scroll-hint').forEach(h => h.remove());
+    const positions = containers.map(c => c.scrollTop);
+    containers.forEach((c, i) => {
+      c.scrollTop = 0;
+      c.removeAttribute('data-mobile-scroll');
+      ['height', 'flex', 'max-height', 'mask-image', '-webkit-mask-image'].forEach(p => c.style.removeProperty(p));
+    });
+    if (!mobileFit.matches) return;
+
+    const overflowing = c => c.scrollHeight > c.clientHeight + 2;
+    /* If a question still doesn't fit, hide its description and tighten spacing first. */
+    if (containers.some(c => c.classList.contains('cz-group') && overflowing(c))) el.setAttribute('data-tight', '');
+
+    containers.forEach(c => {
+      if (!overflowing(c)) return;
+      const hint = document.createElement('button');
+      hint.type = 'button';
+      hint.className = 'cz-scroll-hint';
+      hint.setAttribute('data-no-translate', '');
+      hint.textContent = 'Scorri per vedere altro ↓';
+      c.after(hint);
+      c.setAttribute('data-mobile-scroll', '');
+
+      const available = c.clientHeight;
+      const rows = mobileRows(c);
+      let end = 0;
+      rows.forEach((r, i) => {
+        const next = rows[i + 1];
+        const boundary = next ? Math.min(next.top, r.bottom + 3) : r.bottom + 4;
+        if (r.top - c.scrollTop >= 0 && boundary <= available + c.scrollTop + .5) end = boundary;
+      });
+      if (end > 0) {
+        const height = Math.floor(end - c.scrollTop);
+        c.style.flex = '0 0 ' + height + 'px';
+        c.style.height = height + 'px';
+        c.style.maxHeight = height + 'px';
+      }
+      hint.addEventListener('click', () => {
+        const down = c.scrollTop + c.clientHeight < c.scrollHeight - 2;
+        const rs = mobileRows(c);
+        let target = 0;
+        if (down) {
+          /* Start at the first row that is not fully visible. */
+          const next = rs.find(r => r.bottom > c.scrollTop + c.clientHeight + 1);
+          target = next ? Math.max(0, next.top - 4) : c.scrollHeight;
+          if (target <= c.scrollTop + 1) target = c.scrollTop + Math.max(40, c.clientHeight / 2);
+        }
+        c.scrollTop = target;
+        updateMobileMask(c);
+      });
+      if (!c.__mobileScroll) {
+        c.__mobileScroll = true;
+        c.addEventListener('scroll', () => {
+          c.scrollLeft = 0;
+          updateMobileMask(c);
+        }, { passive: true });
+      }
+      updateMobileMask(c);
+    });
+    containers.forEach((c, i) => {
+      c.scrollTop = positions[i];
+      updateMobileMask(c);
+    });
+  }
+
+  function watchMobileFit(el) {
+    if (fitObserver) { fitObserver.disconnect(); fitObserver = null; }
+    fitMobile(el);
+    if (!window.MutationObserver) return;
+    let queued = 0;
+    fitObserver = new MutationObserver(records => {
+      const relevant = records.some(r => {
+        const t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        if (t && t.closest('.cz-scroll-hint')) return false;
+        if (r.type === 'childList') {
+          return [...r.addedNodes, ...r.removedNodes].some(n => !(n.nodeType === 1 && n.classList.contains('cz-scroll-hint')));
+        }
+        return true;
+      });
+      if (!relevant) return;
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(() => {
+        if (el === screen && el.isConnected) fitMobile(el);
+      });
+    });
+    fitObserver.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  window.addEventListener('resize', () => { if (screen && dialog.open) fitMobile(screen); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (screen && dialog.open) fitMobile(screen); });
+
   /* ---------------- render ---------------- */
   function render() {
     const s = current();
@@ -814,6 +999,7 @@
       anim(p, { opacity: [0, 1] }, { duration: 120, delay: 400 });
     } else blocks.forEach(b => enter(b, { wait: .1, move: SETTLE }));
     chrome();
+    watchMobileFit(el);
     if (dialog.open) focusStep();
   }
   function focusStep() {

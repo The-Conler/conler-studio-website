@@ -60,7 +60,7 @@
     loading = (async () => {
       await Promise.all([
         document.querySelector('link[rel="stylesheet"][href*="css/contact-modal.css"]') ? null : style('css/contact-modal.css', 4),
-        style('css/consult-redesign.css', 3),
+        style('css/consult-redesign.css', 4),
         window.ConlerQuestionIcons ? null : script('js/question-icons.js', 1),
         window.CONSULT_DATA ? null : script('js/consult-data.js', 1)
       ]);
@@ -73,7 +73,7 @@
         document.body.appendChild(root);
       }
       window.ConlerConsultPdfLoader = loadPdf;
-      await script('js/consult-flow.js', 3);
+      await script('js/consult-flow.js', 4);
       if (!window.ConsulenzeFlow) throw new Error('Consulenze flow did not initialise');
       loadPdf().catch(() => {});
     })().catch(err => { loading = null; throw err; });
