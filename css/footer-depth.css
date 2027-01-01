@@ -69,18 +69,19 @@
 [data-footer-1] [data-footer] .frame {
   max-width: calc(var(--content-width) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: 72px var(--gutter) 224px;
+  padding: 160px var(--gutter) 224px;
 }
 
 @media (max-width: 1024px) {
   [data-footer-1] [data-footer] .frame {
     padding-bottom: 160px;
+    padding-top: 120px;
   }
 }
 
 @media (max-width: 600px) {
   [data-footer-1] [data-footer] .frame {
-    padding-block: 56px 96px;
+    padding-block: 96px 96px;
   }
 }
 
