@@ -895,3 +895,30 @@ body.consult-page .navigation-01-header {
     justify-self: end;
   }
 }
+
+/* Scroll fade copied from bradamedia.com/home: after 60% of the viewport height
+   the fixed header gets a translucent background (88% of #0b0b0b) with blur(14px),
+   fading in over 0.3s. The reference does not change height, scale or padding,
+   and does not hide on scroll down, so neither does this. */
+.navigation-01-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgba(11, 11, 11, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.navigation-01-header.is-solid::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-01-header::before {
+    transition: none;
+  }
+}

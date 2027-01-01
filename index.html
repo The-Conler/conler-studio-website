@@ -59,7 +59,7 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css?v=73" />
-  <link rel="stylesheet" href="css/navigation-01.css?v=74" />
+  <link rel="stylesheet" href="css/navigation-01.css?v=75" />
   <link rel="stylesheet" href="css/account-menu.css?v=75" />
   <link rel="stylesheet" href="css/faq-modal.css?v=4" />
   <link rel="stylesheet" href="css/recover-modal.css?v=1" />
@@ -71,6 +71,9 @@
   <link rel="stylesheet" href="css/selected-work.css?v=1" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter+Tight:wght@400;500&display=swap" />
   <link rel="stylesheet" href="css/intro-statement.css?v=2" />
+  <link rel="preload" as="image" href="assets/hero/loreen-paaspop-02.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/loreen-paaspop-01-m.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="stylesheet" href="css/hero-brada.css?v=2" />
   <link rel="stylesheet" href="css/i18n.css?v=2" />
   <script>
     /* Language: saved choice, else browser language (it/nl/en), else English. Hides the page until translated to avoid a flash. */
@@ -203,43 +206,61 @@
 
   <main id="main">
 
-    <section class="hero" id="hero">
-      <div class="hero__media" data-parallax>
-        <video autoplay muted loop playsinline preload="auto" poster="">
-          <!-- Placeholder stock clip (Sardinia aerial, Pexels) — swap for your own footage -->
-          <source src="https://videos.pexels.com/video-files/17801497/17801497-hd_1920_1080_25fps.mp4" type="video/mp4" />
-        </video>
-        <div class="hero__media-fade" aria-hidden="true"></div>
+    <section class="hero-brada" id="hero" data-hero-brada aria-roledescription="carousel" aria-label="Conler">
+      <div class="hero-brada__slides" aria-hidden="true">
+        <div class="hero-brada__parallax">
+        <div class="hero-brada__slide is-active"  style="--hb-pos: 50% 50%; --hb-pos-m: 50% 72%;">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/hero/loreen-paaspop-01-m.webp" type="image/webp" />
+            <img src="assets/hero/loreen-paaspop-02.webp" alt="Loreen live at Paaspop" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-brada__slide" aria-hidden="true" style="--hb-pos: 50% 50%; --hb-pos-m: 50% 50%;">
+          <picture>
+            <source media="(max-width: 767px)" data-srcset="assets/hero/eurovision-07-m.webp" type="image/webp" />
+            <img src="assets/hero/eurovision-07.webp" alt="Eurovision stage" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-brada__slide" aria-hidden="true" style="--hb-pos: 85% 30%; --hb-pos-m: 70% 35%;">
+          <picture>
+            <source media="(max-width: 767px)" data-srcset="assets/hero/tomorrowland-03-m.webp" type="image/webp" />
+            <img src="assets/hero/tomorrowland-03.webp" alt="Tomorrowland stage with fireworks" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-brada__slide" aria-hidden="true" style="--hb-pos: 50% 45%; --hb-pos-m: 50% 45%;">
+          <picture>
+            <source media="(max-width: 767px)" data-srcset="assets/hero/amf-m.webp" type="image/webp" />
+            <img src="assets/hero/amf.webp" alt="AMF festival crowd" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-brada__slide" aria-hidden="true" style="--hb-pos: 50% 50%; --hb-pos-m: 50% 50%;">
+          <picture>
+            <source media="(max-width: 767px)" data-srcset="assets/hero/dutch-grand-prix-08-m.webp" type="image/webp" />
+            <img src="assets/hero/dutch-grand-prix-08.webp" alt="Formula 1 car at the Dutch Grand Prix" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        </div>
       </div>
+      <div class="hero-brada__shade" aria-hidden="true"></div>
 
-      <h1 class="hero__heading" data-split>
-        <span class="hero__line">We don't shoot <em>content</em></span>
-        <span class="hero__line">we direct <em>experiences.</em></span>
+      <h1 class="hero-brada__title">
+        <span class="hero-brada__line">Your long-term</span>
+        <span class="hero-brada__line">creative partner.</span>
       </h1>
 
-      <div class="hero__footer">
-        <div class="hero__footer-block">
-          <span class="hero__footer-label">our latest project</span>
-          <span class="hero__footer-value">CCN Gadoni</span>
-        </div>
-
-        <div class="ticks" aria-hidden="true">
-          <span class="tick"></span>
-          <span class="tick"></span>
-          <span class="tick"></span>
-          <span class="tick"></span>
-          <span class="tick"></span>
-        </div>
-
-        <div class="hero__footer-block hero__footer-block--right">
-          <span class="hero__footer-label">creative production</span>
-          <span class="hero__footer-value">studio based in <em>sardinia</em></span>
+      <div class="hero-brada__cap">
+        <div class="hero-brada__cap-inner">
+          <p class="hero-brada__text">Brand identity, web design and visual storytelling for brands, events and places. A design studio from Sardinia, working between Italy and the Netherlands.</p>
+          <a class="button-02 hero-brada__cta" href="consulenze.html" data-consult-open aria-haspopup="dialog"><span class="inner"><span class="label">Plan your project</span> <span class="arrow" aria-hidden="true">→</span></span><span class="circle" aria-hidden="true"><span>→</span></span></a>
         </div>
       </div>
 
-      <div class="hero__scroll-cue" aria-hidden="true">
-        <span>scroll</span>
-        <span class="hero__scroll-line"></span>
+      <div class="hero-brada__dots" role="group" aria-label="Slides">
+      <button type="button" class="hero-brada__dot is-active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" class="hero-brada__dot"  aria-label="Slide 2"></button>
+      <button type="button" class="hero-brada__dot"  aria-label="Slide 3"></button>
+      <button type="button" class="hero-brada__dot"  aria-label="Slide 4"></button>
+      <button type="button" class="hero-brada__dot"  aria-label="Slide 5"></button>
       </div>
     </section>
 
@@ -588,12 +609,12 @@
 
   </main>
 
-  <script src="js/i18n-dict.js?v=9"></script>
+  <script src="js/i18n-dict.js?v=10"></script>
   <script src="js/i18n.js?v=3"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
   <script src="js/main.js?v=74" defer></script>
-  <script src="js/navigation-01.js?v=74" defer></script>
+  <script src="js/navigation-01.js?v=75" defer></script>
   <script src="js/account-menu.js?v=75" defer></script>
   <script src="js/faq-modal.js?v=3" defer></script>
   <script src="js/question-icons.js?v=1" defer></script>
@@ -604,5 +625,6 @@
   <script src="js/consult-modal.js?v=4" defer></script>
   <script src="js/social-rail.js?v=1" defer></script>
   <script src="js/selected-work.js?v=2" defer></script>
+  <script src="js/hero-brada.js?v=1" defer></script>
 </body>
 </html>

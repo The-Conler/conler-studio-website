@@ -1,0 +1,349 @@
+/* =========================================================
+   Home hero — modelled on the bradamedia.com/home hero.
+   Measured at 1440x900: pad 4vw (57.6px), h1 clamp(48px,7vw,120px)
+   weight 300, line-height .95, letter-spacing -.05em, top calc(96px + 6vh);
+   caption bottom clamp(28px,6vh,64px), text block 340px, p 17px/1.55
+   rgba(241,238,233,.78) weight 300, 20px above a 44px white pill.
+   Dots: 6px, gap 10px, inactive opacity .25, active opacity 1 scale 1.4,
+   transition opacity/transform .3s. Picture bleeds 8% above and below.
+   ========================================================= */
+
+.hero-brada {
+  --hb-pad: max(4vw, 18px);
+  --hb-fg: #f1eee9;
+  --hb-bg: #0b0b0b;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #131313;
+  color: var(--hb-fg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 300;
+}
+
+.hero-brada__slides,
+.hero-brada__slide,
+.hero-brada__parallax {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-brada__parallax {
+  inset: -8% 0;
+  will-change: transform, opacity;
+}
+
+.hero-brada__slide {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+}
+
+.hero-brada__slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-brada__slide picture,
+.hero-brada__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-brada__slide img {
+  object-fit: cover;
+  object-position: var(--hb-pos, 50% 50%);
+}
+
+/* Legibility: soft darkening at the top-left and bottom, no hard edges */
+.hero-brada__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(11, 11, 11, 0.42) 0%, rgba(11, 11, 11, 0) 32%),
+    linear-gradient(to top, rgba(11, 11, 11, 0.5) 0%, rgba(11, 11, 11, 0) 34%),
+    linear-gradient(to right, rgba(11, 11, 11, 0.22) 0%, rgba(11, 11, 11, 0) 55%);
+}
+
+.hero-brada__title {
+  position: absolute;
+  z-index: 3;
+  left: var(--hb-pad);
+  top: calc(96px + 6vh);
+  max-width: min(900px, calc(100% - 2 * var(--hb-pad)));
+  margin: 0;
+  color: var(--hb-fg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+/* Longer Italian and Dutch headlines: allow the two lines to stay whole on desktop */
+html[lang="it"] .hero-brada__title,
+html[lang="nl"] .hero-brada__title {
+  max-width: calc(100% - 2 * var(--hb-pad) - 80px);
+}
+
+html[lang="it"] .hero-brada__line,
+html[lang="nl"] .hero-brada__line {
+  white-space: nowrap;
+}
+
+.hero-brada__line {
+  display: block;
+}
+
+.hero-brada__cap {
+  position: absolute;
+  z-index: 3;
+  left: var(--hb-pad);
+  right: var(--hb-pad);
+  bottom: clamp(28px, 6vh, 64px);
+  display: flex;
+  justify-content: flex-end;
+  color: var(--hb-fg);
+}
+
+.hero-brada__cap-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 340px;
+}
+
+.hero-brada__text {
+  margin: 0 0 20px;
+  color: rgba(241, 238, 233, 0.78);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* White pill, with the site's button-02 arrow reveal on hover */
+.hero-brada .hero-brada__cta.button-02 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hb-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-brada .hero-brada__cta .inner,
+.hero-brada .hero-brada__cta .circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--hb-fg);
+  color: var(--hb-bg);
+  white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.165, 0.84, 0.44, 1),
+    scale 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hero-brada .hero-brada__cta .inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: 20px;
+  gap: 8px;
+}
+
+.hero-brada .hero-brada__cta .inner .arrow {
+  display: inline-block;
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hero-brada .hero-brada__cta .circle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  scale: 0;
+  transform-origin: left center;
+}
+
+.hero-brada .hero-brada__cta .circle span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s;
+}
+
+@media (hover: hover) {
+  .hero-brada .hero-brada__cta:hover .inner,
+  .hero-brada .hero-brada__cta:focus-visible .inner {
+    width: calc(100% - 48px);
+  }
+  .hero-brada .hero-brada__cta:hover .inner .arrow,
+  .hero-brada .hero-brada__cta:focus-visible .inner .arrow {
+    opacity: 0;
+  }
+  .hero-brada .hero-brada__cta:hover .circle,
+  .hero-brada .hero-brada__cta:focus-visible .circle {
+    scale: 1;
+  }
+  .hero-brada .hero-brada__cta:hover .circle span,
+  .hero-brada .hero-brada__cta:focus-visible .circle span {
+    transform: translateX(0);
+  }
+}
+
+.hero-brada .hero-brada__cta:focus-visible {
+  outline: 2px solid #fffdfa;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* Vertical dots. The social rail sits on the right edge, centred
+   (desktop rail starts ~68px from the edge), so the dots sit just left of it. */
+.hero-brada__dots {
+  position: absolute;
+  z-index: 4;
+  right: 92px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-brada__dot {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hb-fg);
+  opacity: 0.25;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.hero-brada__dot::before {
+  content: "";
+  position: absolute;
+  inset: -7px -9px;
+}
+
+.hero-brada__dot:hover {
+  opacity: 0.7;
+}
+
+.hero-brada__dot.is-active,
+.hero-brada__dot[aria-current="true"] {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+.hero-brada__dot:focus-visible {
+  outline: 2px solid #fffdfa;
+  outline-offset: 4px;
+  opacity: 1;
+}
+
+/* Tablet */
+@media (max-width: 1024px), (max-aspect-ratio: 1/1) {
+  .hero-brada__slide img {
+    object-position: var(--hb-pos-m, 50% 60%);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .hero-brada__dots { right: 86px; }
+}
+
+/* Mobile: headline stays top-left, text + button stack bottom-left,
+   dots shrink and sit on the left edge so they never meet the rail. */
+@media (max-width: 767px) {
+  .hero-brada {
+    --hb-pad: 20px;
+    min-height: 520px;
+  }
+
+  html[lang="it"] .hero-brada__line,
+  html[lang="nl"] .hero-brada__line {
+    white-space: normal;
+  }
+
+  html[lang="it"] .hero-brada__title,
+  html[lang="nl"] .hero-brada__title {
+    max-width: calc(100% - 2 * var(--hb-pad));
+  }
+
+  .hero-brada__title {
+    top: calc(80px + 6vh);
+    max-width: calc(100% - 2 * var(--hb-pad));
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .hero-brada__cap {
+    right: 64px;
+    bottom: calc(clamp(28px, 6vh, 64px) + env(safe-area-inset-bottom, 0px));
+    justify-content: flex-start;
+  }
+
+  .hero-brada__cap-inner {
+    max-width: 340px;
+  }
+
+  .hero-brada__text {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .hero-brada__dots {
+    right: auto;
+    left: 8px;
+    gap: 8px;
+  }
+
+  .hero-brada__dot {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero-brada__title { font-size: clamp(36px, 10.5vw, 48px); }
+  .hero-brada__text { margin-bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-brada__slide,
+  .hero-brada__dot,
+  .hero-brada .hero-brada__cta .inner,
+  .hero-brada .hero-brada__cta .circle,
+  .hero-brada .hero-brada__cta .circle span,
+  .hero-brada .hero-brada__cta .inner .arrow {
+    transition: none;
+  }
+}

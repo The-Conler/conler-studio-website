@@ -764,6 +764,8 @@ function navigation01(scope = document) {
 
     const updateHeaderScrolled = () => {
       header.classList.toggle("is-scrolled", window.scrollY > scrollThreshold);
+      // bradamedia.com: solid blurred header once scrolled past 60% of the viewport.
+      header.classList.toggle("is-solid", window.scrollY > window.innerHeight * 0.6);
       scrollTicking = false;
     };
 
@@ -776,7 +778,10 @@ function navigation01(scope = document) {
     syncHeaderShellMax();
     updateHeaderScrolled();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", syncHeaderShellMax);
+    window.addEventListener("resize", () => {
+      syncHeaderShellMax();
+      updateHeaderScrolled();
+    });
     mobileMq.addEventListener("change", syncHeaderShellMax);
   }
 }

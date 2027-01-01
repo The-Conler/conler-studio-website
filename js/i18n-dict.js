@@ -1,5 +1,60 @@
 /* CONLER translations. Keys are source strings (normalised whitespace). */
 window.CONLER_I18N_DICT = {
+"Your long-term": {
+"it": "Il vostro partner creativo,",
+"nl": "Jullie creatieve partner",
+"en": "Your long-term"
+},
+"creative partner.": {
+"it": "a lungo termine.",
+"nl": "voor de lange termijn.",
+"en": "creative partner."
+},
+"Your long-term creative partner.": {
+"it": "Il vostro partner creativo, a lungo termine.",
+"nl": "Jullie creatieve partner voor de lange termijn.",
+"en": "Your long-term creative partner."
+},
+"Brand identity, web design and visual storytelling for brands, events and places. A design studio from Sardinia, working between Italy and the Netherlands.": {
+"it": "Identità di brand, web design e visual storytelling per brand, eventi e luoghi. Uno studio di design dalla Sardegna, tra Italia e Paesi Bassi.",
+"nl": "Merkidentiteit, webdesign en visuele storytelling voor merken, evenementen en plekken. Een designstudio uit Sardinië, actief tussen Italië en Nederland.",
+"en": "Brand identity, web design and visual storytelling for brands, events and places. A design studio from Sardinia, working between Italy and the Netherlands."
+},
+"Plan your project": {
+"it": "Pianifica il progetto",
+"nl": "Plan je project",
+"en": "Plan your project"
+},
+"Slides": {
+"it": "Slide",
+"nl": "Dia's",
+"en": "Slides"
+},
+"Slide 1": {
+"it": "Slide 1",
+"nl": "Dia 1",
+"en": "Slide 1"
+},
+"Slide 2": {
+"it": "Slide 2",
+"nl": "Dia 2",
+"en": "Slide 2"
+},
+"Slide 3": {
+"it": "Slide 3",
+"nl": "Dia 3",
+"en": "Slide 3"
+},
+"Slide 4": {
+"it": "Slide 4",
+"nl": "Dia 4",
+"en": "Slide 4"
+},
+"Slide 5": {
+"it": "Slide 5",
+"nl": "Dia 5",
+"en": "Slide 5"
+},
 "Skip to content": {
 "it": "Vai al contenuto",
 "nl": "Naar de inhoud",
